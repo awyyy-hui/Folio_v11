@@ -121,7 +121,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   return (
     <div className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] transition-colors animate-page-enter">
       {/* Frosted Sticky Top Bar */}
-      <header className="sticky top-0 z-30 h-[52px] px-2.5 folio-glass-bar flex items-center gap-1">
+      <header className="sticky top-0 z-30 min-h-[52px] px-2.5 folio-glass-bar flex items-center gap-1">
         <button
           type="button"
           onClick={onBack}

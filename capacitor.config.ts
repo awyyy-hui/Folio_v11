@@ -10,14 +10,11 @@ const config: CapacitorConfig = {
   android: {
     allowMixedContent: false,
   },
-  plugins: {
-    SystemBars: {
-      // Native inset padding keeps every sticky header and fixed bar clear of
-      // the status/navigation bars on Android edge-to-edge WebViews.
-      insetsHandling: 'native',
-      style: 'LIGHT',
-    },
-  },
+  // No plugins.SystemBars here on purpose: the project has no status-bar /
+  // system-bars plugin dependency, so that config never took effect.
+  // Edge-to-edge is handled natively by MainActivity (EdgeToEdge.enable)
+  // plus transparent system bars in values/styles.xml, and in CSS via
+  // env(safe-area-inset-*) (see .folio-glass-bar / .pt-safe / .pb-safe).
 };
 
 export default config;

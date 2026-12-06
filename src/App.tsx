@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import type {
   AppStoreData,
@@ -41,11 +41,23 @@ import { HomeView } from './components/HomeView';
 import { StudyView } from './components/StudyView';
 import { AllWordsView } from './components/AllWordsView';
 import { PersonalSpaceView } from './components/PersonalSpaceView';
-import { SettingsView } from './components/SettingsView';
-import { CalendarView } from './components/CalendarView';
-import { AgentView } from './components/AgentView';
-import { QuizView } from './components/QuizView';
-import { PrintSheetView } from './components/PrintSheetView';
+// Non-primary routes are lazy: Home/Study/AllWords/PersonalSpace stay
+// synchronous (first paint + main study path); Agent/Quiz/Print/Calendar/
+// Settings load on demand. AgentView has a default export; the other four
+// are named exports, hence the .then(m => ({ default: m.X })) mapping.
+const SettingsView = lazy(() =>
+  import('./components/SettingsView').then((m) => ({ default: m.SettingsView })),
+);
+const CalendarView = lazy(() =>
+  import('./components/CalendarView').then((m) => ({ default: m.CalendarView })),
+);
+const AgentView = lazy(() => import('./components/AgentView'));
+const QuizView = lazy(() =>
+  import('./components/QuizView').then((m) => ({ default: m.QuizView })),
+);
+const PrintSheetView = lazy(() =>
+  import('./components/PrintSheetView').then((m) => ({ default: m.PrintSheetView })),
+);
 import { PlanSetupPanel } from './components/PlanSetupModal';
 import { ExportSheet } from './components/ExportSheet';
 import { BottomTabBar, type PrimaryTab } from './components/BottomTabBar';
@@ -92,6 +104,23 @@ interface ExportPayload {
   words: WordItem[];
   canShare: boolean;
   returnRoute: { view: 'home' } | { view: 'study'; listId: string } | { view: 'allWords' };
+}
+
+/** Shared loading state: the pre-hydration screen and every lazy route's
+ * Suspense fallback use the same FolioLogo + text, so a chunk load never
+ * flashes a blank page. */
+function AppLoadingFallback({ label = '正在加载…' }: { label?: string }) {
+  return (
+    <div
+      className="min-h-dvh flex flex-col items-center justify-center gap-4 bg-[#F6F4EE] dark:bg-[#0E1210]"
+      role="status"
+      aria-live="polite"
+      aria-label={label}
+    >
+      <FolioLogo className="w-14 h-14 rounded-[15px] animate-logo-breathe shadow-[0_12px_28px_-10px_rgba(17,71,54,0.45)]" />
+      <span className="text-sm text-[#6E7772] dark:text-[#8E9B95]">{label}</span>
+    </div>
+  );
 }
 
 export default function App() {
@@ -172,8 +201,20 @@ export default function App() {
       const message = (event as CustomEvent<string>).detail;
       if (message) showToast(message);
     };
+    // Missing-voice failures fire right after 'folio-tts-error', so this
+    // toast replaces the raw error with a pointer at system TTS settings.
+    // Toasts here are text-only (no button), so this is guidance, not a
+    // deep link — openTtsSettings() in utils/speech.ts is the native call
+    // for a future settings entry point.
+    const onTtsMissingVoice = () => {
+      showToast('手机缺少英文语音包，点设置去安装');
+    };
     window.addEventListener('folio-tts-error', onTtsError);
-    return () => window.removeEventListener('folio-tts-error', onTtsError);
+    window.addEventListener('folio-tts-missing-voice', onTtsMissingVoice);
+    return () => {
+      window.removeEventListener('folio-tts-error', onTtsError);
+      window.removeEventListener('folio-tts-missing-voice', onTtsMissingVoice);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -497,17 +538,7 @@ export default function App() {
           } min-h-dvh relative transition-colors`}
         >
           {!hydrated ? (
-            <div
-              className="min-h-dvh flex flex-col items-center justify-center gap-4 bg-[#F6F4EE] dark:bg-[#0E1210]"
-              role="status"
-              aria-live="polite"
-              aria-label="正在加载本地词书进度"
-            >
-              <FolioLogo className="w-14 h-14 rounded-[15px] animate-logo-breathe shadow-[0_12px_28px_-10px_rgba(17,71,54,0.45)]" />
-              <span className="text-sm text-[#6E7772] dark:text-[#8E9B95]">
-                正在加载本地词书进度…
-              </span>
-            </div>
+            <AppLoadingFallback label="正在加载本地词书进度…" />
         ) : route.view === 'study' && activeStudyList ? (
           <StudyView
             key={`${activeBookId}:${activeStudyList.id}`}
@@ -580,81 +611,91 @@ export default function App() {
             onNotify={showToast}
           />
         ) : route.view === 'settings' ? (
-          <SettingsView
-            preferences={store.preferences}
-            aiSettings={aiSettings}
-            books={store.books}
-            today={today}
-            focusSection={route.focusSection}
-            onUpdatePreferences={handleUpdatePreferences}
-            onUpdateAiSettings={handleUpdateAiSettings}
-            onResetBook={handleResetBook}
-            onNotify={showToast}
-            onBack={() => {
-              setRoute(route.returnTo ?? { view: 'profile' });
-              window.scrollTo({ top: 0 });
-            }}
-          />
+          <Suspense fallback={<AppLoadingFallback />}>
+            <SettingsView
+              preferences={store.preferences}
+              aiSettings={aiSettings}
+              books={store.books}
+              today={today}
+              focusSection={route.focusSection}
+              onUpdatePreferences={handleUpdatePreferences}
+              onUpdateAiSettings={handleUpdateAiSettings}
+              onResetBook={handleResetBook}
+              onNotify={showToast}
+              onBack={() => {
+                setRoute(route.returnTo ?? { view: 'profile' });
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          </Suspense>
         ) : route.view === 'agent' ? (
-          <AgentView
-            profile={agentProfile}
-            aiSettings={aiSettings}
-            preferences={store.preferences}
-            today={today}
-            books={store.books}
-            activeBookId={activeBookId}
-            seedList={agentSeed}
-            onConsumeSeed={() => setAgentSeed(null)}
-            onChangeProfile={handleUpdateAgentProfile}
-            onOpenAiSettings={handleOpenAiSettingsFromCurrentRoute}
-            onNotify={showToast}
-          />
+          <Suspense fallback={<AppLoadingFallback />}>
+            <AgentView
+              profile={agentProfile}
+              aiSettings={aiSettings}
+              preferences={store.preferences}
+              today={today}
+              books={store.books}
+              activeBookId={activeBookId}
+              seedList={agentSeed}
+              onConsumeSeed={() => setAgentSeed(null)}
+              onChangeProfile={handleUpdateAgentProfile}
+              onOpenAiSettings={handleOpenAiSettingsFromCurrentRoute}
+              onNotify={showToast}
+            />
+          </Suspense>
         ) : route.view === 'calendar' ? (
-          <CalendarView
-            activeBookId={activeBookId}
-            books={store.books}
-            today={today}
-            onSelectBook={handleSelectBook}
-            onOpenList={(bookId, listId) => {
-              if (bookId !== activeBookId) {
-                handleSelectBook(bookId);
-              }
-              setRoute({ view: 'study', listId, returnTo: 'calendar' });
-              window.scrollTo({ top: 0 });
-            }}
-            onBack={() => {
-              setRoute({ view: 'home' });
-              window.scrollTo({ top: 0 });
-            }}
-          />
+          <Suspense fallback={<AppLoadingFallback />}>
+            <CalendarView
+              activeBookId={activeBookId}
+              books={store.books}
+              today={today}
+              onSelectBook={handleSelectBook}
+              onOpenList={(bookId, listId) => {
+                if (bookId !== activeBookId) {
+                  handleSelectBook(bookId);
+                }
+                setRoute({ view: 'study', listId, returnTo: 'calendar' });
+                window.scrollTo({ top: 0 });
+              }}
+              onBack={() => {
+                setRoute({ view: 'home' });
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          </Suspense>
         ) : route.view === 'quiz' ? (
-          <QuizView
-            bookId={route.bookId}
-            sourceTitle={route.sourceTitle}
-            targetWords={route.words}
-            progress={store.books[route.bookId]}
-            preferences={store.preferences}
-            onUpdateFamiliarity={(wordId, nextScore) =>
-              handleUpdateFamiliarityForBook(route.bookId, wordId, nextScore)
-            }
-            onBack={() => {
-              setRoute(route.returnRoute);
-              window.scrollTo({ top: 0 });
-            }}
-          />
+          <Suspense fallback={<AppLoadingFallback />}>
+            <QuizView
+              bookId={route.bookId}
+              sourceTitle={route.sourceTitle}
+              targetWords={route.words}
+              progress={store.books[route.bookId]}
+              preferences={store.preferences}
+              onUpdateFamiliarity={(wordId, nextScore) =>
+                handleUpdateFamiliarityForBook(route.bookId, wordId, nextScore)
+              }
+              onBack={() => {
+                setRoute(route.returnRoute);
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          </Suspense>
         ) : route.view === 'print' ? (
-          <PrintSheetView
-            title={route.title}
-            subtitle={route.subtitle}
-            words={route.words}
-            initialMode={route.initialMode}
-            today={today}
-            onNotify={showToast}
-            onBack={() => {
-              setRoute(route.returnRoute);
-              window.scrollTo({ top: 0 });
-            }}
-          />
+          <Suspense fallback={<AppLoadingFallback />}>
+            <PrintSheetView
+              title={route.title}
+              subtitle={route.subtitle}
+              words={route.words}
+              initialMode={route.initialMode}
+              today={today}
+              onNotify={showToast}
+              onBack={() => {
+                setRoute(route.returnRoute);
+                window.scrollTo({ top: 0 });
+              }}
+            />
+          </Suspense>
         ) : (
           <HomeView
             store={store}

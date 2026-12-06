@@ -40,7 +40,8 @@
 @layer base {
   :root {
     --font-display: "Fraunces", "Folio Serif SC", Georgia, "Songti SC", serif;
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "OPPO Sans",
+      "ColorOS Sans", "PingFang SC",
       "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 
     --folio-canvas: #F6F4EE;
@@ -52,6 +53,10 @@
     --folio-pine: #114736;
     --folio-pine-deep: #0B3024;
     --folio-brass: #B87D2F;
+    /* Bottom-tab colors, derived from --folio-pine / --folio-muted so the tab
+       bar follows the theme token instead of hardcoded hex in BottomTabBar. */
+    --folio-tab-active: #114736;
+    --folio-tab-inactive: #616B66;
   }
 
   html {
@@ -71,6 +76,8 @@
     --folio-pine: #6BD0A3;
     --folio-pine-deep: #1E5D46;
     --folio-brass: #E6B971;
+    --folio-tab-active: #74D5AA;
+    --folio-tab-inactive: #899690;
 
     background-color: var(--folio-desk);
     color: var(--folio-ink);
@@ -183,8 +190,14 @@ html[data-word-font="sans"] .folio-word-text {
     0 10px 26px -18px rgba(0, 0, 0, 0.55);
 }
 
-/* Frosted Translucent Top Header */
+/* Frosted Translucent Top Header.
+   padding-top: safe-area-inset-top keeps the bar clear of the status bar /
+   punch-hole on edge-to-edge Android (OPPO/ColorOS gesture nav). No fixed
+   height here: the bar is sized by its content, and every 52px header using
+   it was switched from h-[52px] to min-h-[52px] so the safe-area padding
+   grows the bar instead of squeezing its content. */
 .folio-glass-bar {
+  padding-top: env(safe-area-inset-top, 0px);
   background-color: rgba(246, 244, 238, 0.86);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -402,6 +415,15 @@ html[data-font-size="large"] .folio-meaning-text {
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 /* Swipe Action Row Mechanics */

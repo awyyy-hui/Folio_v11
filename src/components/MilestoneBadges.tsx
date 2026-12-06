@@ -86,7 +86,7 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
         {milestones.map((m) => (
           <li key={m.id} className="flex flex-col items-center text-center gap-1.5">
             <div
-              className={`relative rounded-2xl p-1 transition-all duration-300 ${
+              className={`relative rounded-2xl p-1 transition-[background-color,box-shadow] duration-300 ${
                 m.achieved
                   ? 'bg-[#F8F3E8] dark:bg-[#202923] ring-1 ring-[#C8923E]/30 dark:ring-[#E6B971]/25 shadow-[0_4px_12px_-6px_rgba(184,125,47,0.35)]'
                   : ''
@@ -118,7 +118,7 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
             </span>
             <div className="w-full max-w-[54px] h-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-300 ${
+                className={`h-full rounded-full transition-[width,background-color] duration-300 ${
                   m.achieved
                     ? 'bg-[#B87D2F] dark:bg-[#E6B971]'
                     : 'bg-[#114736]/55 dark:bg-[#6BD0A3]/55'

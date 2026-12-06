@@ -209,7 +209,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
     >
       {/* Frosted Sticky Header with Custom Book Picker */}
       <header className="sticky top-0 z-30 folio-glass-bar">
-        <div className="h-[52px] px-3.5 flex items-center justify-between gap-2">
+        <div className="min-h-[52px] px-3.5 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setShowBookPicker(true)}

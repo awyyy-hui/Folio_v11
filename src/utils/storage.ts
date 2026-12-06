@@ -45,6 +45,9 @@ function writeLocalStorageFallback(data: AppStoreData): void {
 }
 
 export async function loadAppStore(): Promise<AppStoreData> {
+  // A save may still be inside the debounce window; the pending snapshot
+  // is newer than anything on disk, so it wins.
+  if (pendingSave !== null) return pendingSave;
   try {
     const db = await openDatabase();
     const record = await new Promise<unknown>((resolve, reject) => {
@@ -67,7 +70,30 @@ export async function loadAppStore(): Promise<AppStoreData> {
   return readLocalStorageFallback() ?? createInitialStoreData();
 }
 
-export async function saveAppStore(data: AppStoreData): Promise<void> {
+/**
+ * Debounced persistence: every study tap used to JSON.stringify the whole
+ * store and write it twice (localStorage mirror + IndexedDB). Consecutive
+ * saves within SAVE_DEBOUNCE_MS now collapse into one write of the latest
+ * snapshot; the page-hide flush below covers tab close / backgrounding.
+ * Crash caveat: at most ~400ms of progress can be lost if the WebView is
+ * killed before the timer fires — the in-memory store (storeRef in App)
+ * is unaffected, only the on-disk copy lags.
+ */
+const SAVE_DEBOUNCE_MS = 400;
+
+let pendingSave: AppStoreData | null = null;
+let saveTimer: number | null = null;
+
+function clearSaveTimer(): void {
+  if (saveTimer !== null) {
+    window.clearTimeout(saveTimer);
+    saveTimer = null;
+  }
+}
+
+async function writeAppStore(data: AppStoreData): Promise<void> {
+  // The localStorage mirror joins the same debounced queue — it is no
+  // longer written synchronously on every save.
   writeLocalStorageFallback(data);
   try {
     const db = await openDatabase();
@@ -82,6 +108,35 @@ export async function saveAppStore(data: AppStoreData): Promise<void> {
   } catch {
     // localStorage mirror already saved
   }
+}
+
+/** Writes the newest pending snapshot now, if any (timer or page-hide). */
+function flushPendingSave(): void {
+  clearSaveTimer();
+  if (pendingSave === null) return;
+  const data = pendingSave;
+  pendingSave = null;
+  void writeAppStore(data);
+}
+
+// Flush on hide so a backgrounded/killed tab does not wait out the timer.
+// Registered once at module load; harmless in Node/test (no window).
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushPendingSave();
+  });
+  window.addEventListener('pagehide', flushPendingSave);
+}
+
+export async function saveAppStore(data: AppStoreData): Promise<void> {
+  // Signature unchanged: resolves immediately, callers never wait on the
+  // debounce. Only the latest snapshot is kept, so a burst of taps costs
+  // one disk write instead of one per tap.
+  pendingSave = data;
+  if (saveTimer === null) {
+    saveTimer = window.setTimeout(flushPendingSave, SAVE_DEBOUNCE_MS);
+  }
+  return Promise.resolve();
 }
 
 /** Triggers a standard browser file download from string content */

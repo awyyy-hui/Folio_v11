@@ -1,6 +1,18 @@
 import { useRef, type MouseEvent, type PointerEvent } from 'react';
 import { getWordSwipeAxis, getWordTrayOffset, settleWordSwipe } from '../utils/wordSwipe';
 
+/**
+ * Edge guard for ColorOS/Realme UI: a touch/pen press starting within this
+ * many CSS pixels of the left or right screen edge belongs to the system
+ * edge-back gesture, not to the word-row swipe tray. Yield it by not
+ * starting a drag (and not capturing the pointer) in onPointerDown.
+ * Mouse is exempt — desktop has no edge-back gesture.
+ * NOTE: this lives in the hook, not in the pure functions in
+ * utils/wordSwipe.ts, so it has no unit test yet; EDGE_GUARD_PX is exported
+ * so a hook-level test can assert on the threshold later.
+ */
+export const EDGE_GUARD_PX = 24;
+
 interface WordDrag {
   pointerId: number;
   x: number;
@@ -16,6 +28,14 @@ export function useWordSwipe(isOpen: boolean, width: number, onOpenChange: (open
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || event.button !== 0) return;
+    // Yield the screen-edge strip to the OS back gesture (touch/pen only).
+    if (
+      event.pointerType !== 'mouse' &&
+      (event.clientX < EDGE_GUARD_PX ||
+        event.clientX > window.innerWidth - EDGE_GUARD_PX)
+    ) {
+      return;
+    }
     suppressClickRef.current = false;
     dragRef.current = {
       pointerId: event.pointerId,

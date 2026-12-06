@@ -1,6 +1,9 @@
 package com.folio.kaoyan;
 
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
+import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -134,6 +137,28 @@ public class FolioTtsPlugin extends Plugin implements TextToSpeech.OnInitListene
             tts.stop();
         }
         call.resolve();
+    }
+
+    /**
+     * Opens the system text-to-speech settings so the user can install a
+     * missing English voice pack (common on OPPO/Realme phones, which often
+     * ship without a Google English TTS voice). Rejects when no activity
+     * can handle the intent instead of crashing on startActivity.
+     */
+    @PluginMethod
+    public void openTtsSettings(PluginCall call) {
+        Intent intent = new Intent(Settings.ACTION_TEXT_TO_SPEECH_SETTINGS);
+        PackageManager pm = getActivity().getPackageManager();
+        if (pm.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY) == null) {
+            call.reject("系统没有可用的语音设置页面");
+            return;
+        }
+        try {
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (Exception error) {
+            call.reject(error.getMessage() == null ? "无法打开系统语音设置" : error.getMessage());
+        }
     }
 
     @Override

@@ -179,7 +179,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
     >
       {/* Frosted Sticky Study Header */}
       <header className="sticky top-0 z-30 folio-glass-bar">
-        <div className="h-[52px] pl-1 pr-2.5 flex items-center justify-between gap-1.5">
+        <div className="min-h-[52px] pl-1 pr-2.5 flex items-center justify-between gap-1.5">
           <div className="flex items-center gap-0.5 flex-1 min-w-0">
             <button
               type="button"

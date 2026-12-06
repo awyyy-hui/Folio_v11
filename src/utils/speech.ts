@@ -9,6 +9,7 @@ export interface SpeakOptions {
 interface FolioTtsPlugin {
   speak(options: { text: string; lang: string; rate: number }): Promise<void>;
   stop(): Promise<void>;
+  openTtsSettings(): Promise<void>;
 }
 
 const FolioTts = registerPlugin<FolioTtsPlugin>('FolioTts');
@@ -93,13 +94,38 @@ export function speakWord(word: string, options: SpeakOptions = {}): boolean {
   if (Capacitor.isNativePlatform() && !nativeTtsDisabled) {
     void FolioTts.speak({ text, lang: accent, rate }).catch((error) => {
       nativeTtsDisabled = true;
-      reportNativeTtsError(error);
+      const message = reportNativeTtsError(error);
+      // Missing-voice failures (no English voice pack / engine init failure)
+      // get their own event so the app can point the user at system TTS
+      // settings; the generic 'folio-tts-error' above is unchanged.
+      if (
+        typeof window !== 'undefined' &&
+        /缺少英文语音包|系统语音引擎/.test(message)
+      ) {
+        window.dispatchEvent(
+          new CustomEvent('folio-tts-missing-voice', { detail: message }),
+        );
+      }
       speakWithWebSpeech(text, accent, rate);
     });
     return true;
   }
 
   return speakWithWebSpeech(text, accent, rate);
+}
+
+/**
+ * Opens the system text-to-speech settings (native only) so the user can
+ * install a missing English voice pack. Returns false off-device; the
+ * async open itself is fire-and-forget, so true only means "attempted".
+ */
+export function openTtsSettings(): boolean {
+  if (!Capacitor.isNativePlatform()) return false;
+  void FolioTts.openTtsSettings().catch(() => {
+    // The settings page could not be opened; the caller already told the
+    // user where to look, so there is nothing else to surface here.
+  });
+  return true;
 }
 
 /** Sentence/passage variant used by the AI sheets. */

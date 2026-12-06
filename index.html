@@ -2,7 +2,12 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover: let CSS env(safe-area-inset-*) see the OPPO/ColorOS
+         punch-hole + gesture-nav insets instead of collapsing them to 0.
+         interactive-widget=resizes-content keeps the keyboard from pushing the
+         fixed bottom dock up. Deliberately no user-scalable=no / maximum-scale:
+         pinch-zoom is an accessibility feature. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#F5F5F2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)" />
     <!-- Icons: folio-icon.svg is the master; every bitmap below is generated from it

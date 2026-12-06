@@ -50,8 +50,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
                 aria-current={active ? 'page' : undefined}
                 className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[18px] min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#114736] dark:focus-visible:ring-[#6BD0A3] ${
                   active
-                    ? 'text-[#114736] dark:text-[#74D5AA]'
-                    : 'text-[#616B66] dark:text-[#899690] hover:text-[#1D2521] dark:hover:text-[#D8DFDC]'
+                    ? 'text-(--folio-tab-active)'
+                    : 'text-(--folio-tab-inactive) hover:text-[#1D2521] dark:hover:text-[#D8DFDC]'
                 }`}
               >
                 {active && (
@@ -83,7 +83,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
                   )}
                 </motion.span>
                 <span
-                  className={`relative z-10 text-[10.5px] leading-none tracking-[0.02em] transition-colors ${
+                  className={`relative z-10 text-[11px] leading-none tracking-[0.02em] transition-colors ${
                     active ? 'font-semibold' : 'font-medium'
                   }`}
                 >

@@ -193,7 +193,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] relative transition-colors animate-page-enter">
       {/* Editorial Top Masthead: Brand + Quick Theme Toggle + Search */}
-      <header className="sticky top-0 z-30 h-[52px] px-4 folio-glass-bar flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 min-h-[52px] px-4 folio-glass-bar flex items-center justify-between gap-2">
         <h1 className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
           <FolioLogo className="w-[28px] h-[28px] shrink-0 rounded-[8px] shadow-[0_3px_10px_-3px_rgba(17,71,54,0.4)]" />
           <span className="font-display text-[21.5px] font-semibold tracking-[-0.03em] text-[#161C19] dark:text-[#EEF1EE] leading-none">
@@ -617,7 +617,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         className="flex flex-col items-center gap-1.5"
                       >
                         <span
-                          className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                          className={`w-8 h-8 rounded-full flex items-center justify-center transition-[background-color,border-color,color,box-shadow] ${
                             isDone
                               ? 'bg-gradient-to-b from-[#175B45] to-[#104232] dark:from-[#2A8060] dark:to-[#1F654B] text-white shadow-[0_4px_10px_-4px_rgba(17,71,54,0.45)]'
                               : isTodayCell

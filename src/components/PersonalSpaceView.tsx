@@ -329,7 +329,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
   return (
     <div className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] transition-colors animate-page-enter">
       {/* Frosted Sticky Top Bar */}
-      <header className="sticky top-0 z-30 h-[52px] px-4 folio-glass-bar flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 min-h-[52px] px-4 folio-glass-bar flex items-center justify-between gap-2">
         <h1 className="folio-section-title text-[17px] text-[#161C19] dark:text-[#EEF1EE]">
           个人空间
         </h1>

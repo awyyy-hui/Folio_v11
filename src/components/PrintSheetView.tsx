@@ -54,8 +54,8 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
   return (
     <div className="min-h-dvh flex flex-col bg-[#F5F5F2] dark:bg-[#111312] print-shell">
       {/* Screen-only Frosted Sticky Controls */}
-      <header className="no-print sticky top-0 z-30 bg-[#F5F5F2]/88 dark:bg-[#111312]/88 backdrop-blur-xl border-b border-black/[0.05] dark:border-white/[0.06]">
-        <div className="h-[52px] px-2.5 flex items-center justify-between gap-2">
+      <header className="no-print sticky top-0 z-30 pt-safe bg-[#F5F5F2]/88 dark:bg-[#111312]/88 backdrop-blur-xl border-b border-black/[0.05] dark:border-white/[0.06]">
+        <div className="min-h-[52px] px-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1 min-w-0">
             <button
               type="button"

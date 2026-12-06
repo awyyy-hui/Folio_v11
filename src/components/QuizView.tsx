@@ -182,7 +182,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   return (
     <div className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] transition-colors animate-page-enter">
       {/* Frosted Sticky Top Bar */}
-      <header className="sticky top-0 z-30 h-[52px] px-2.5 folio-glass-bar flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 min-h-[52px] px-2.5 folio-glass-bar flex items-center justify-between gap-2">
         <div className="flex items-center gap-1 min-w-0">
           <button
             type="button"
@@ -261,7 +261,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     whileTap={{ scale: 0.98 }}
                     aria-pressed={mode === 'choice'}
                     onClick={() => setMode('choice')}
-                    className={`min-h-[92px] p-3.5 rounded-2xl text-left flex flex-col justify-between transition-all ${
+                    className={`min-h-[92px] p-3.5 rounded-2xl text-left flex flex-col justify-between transition-[background-color,box-shadow] ${
                       mode === 'choice'
                         ? 'bg-[#EAF4EF] dark:bg-[#182E25] ring-1.5 ring-[#114736] dark:ring-[#6BD0A3] shadow-[0_6px_16px_-10px_rgba(17,71,54,0.3)]'
                         : 'bg-[#F3F0E8] dark:bg-white/[0.04] hover:bg-[#ECE8DD] dark:hover:bg-white/[0.07]'
@@ -295,7 +295,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     whileTap={{ scale: 0.98 }}
                     aria-pressed={mode === 'spelling'}
                     onClick={() => setMode('spelling')}
-                    className={`min-h-[92px] p-3.5 rounded-2xl text-left flex flex-col justify-between transition-all ${
+                    className={`min-h-[92px] p-3.5 rounded-2xl text-left flex flex-col justify-between transition-[background-color,box-shadow] ${
                       mode === 'spelling'
                         ? 'bg-[#EAF4EF] dark:bg-[#182E25] ring-1.5 ring-[#114736] dark:ring-[#6BD0A3] shadow-[0_6px_16px_-10px_rgba(17,71,54,0.3)]'
                         : 'bg-[#F3F0E8] dark:bg-white/[0.04] hover:bg-[#ECE8DD] dark:hover:bg-white/[0.07]'
