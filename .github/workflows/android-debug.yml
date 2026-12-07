@@ -32,6 +32,8 @@ jobs:
       # NOTE: Node 24, not 22. The Capacitor CLI (cap sync) requires
       # Node >= 24.0.0; run #3 failed with "[fatal] The Capacitor CLI
       # requires NodeJS >=24.0.0" while still on Node 22 (2026-12-07).
+      # Run #5 trigger: FolioTtsPlugin TTS-settings intent fixed (action
+      # string instead of the nonexistent Settings constant).
       - name: Set up Node.js 24
         uses: actions/setup-node@v4
         with:
