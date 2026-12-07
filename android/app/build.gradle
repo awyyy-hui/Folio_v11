@@ -41,6 +41,19 @@ dependencies {
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
 }
 
+// androidx.core:core / core-ktx 1.19.1 require compileSdk 37 (run #5 failed
+// checkDebugAarMetadata on both), but CI only has platform-36, so the
+// workflow patches compileSdk 37 -> 36. Pin both to 1.18.0, whose AAR
+// metadata declares minCompileSdk=36 (verified against Google Maven).
+// androidxCoreVersion in variables.gradle is also 1.18.0 for the same
+// reason; the force below covers core-ktx, which arrives transitively.
+configurations.all {
+    resolutionStrategy {
+        force "androidx.core:core:1.18.0"
+        force "androidx.core:core-ktx:1.18.0"
+    }
+}
+
 apply from: 'capacitor.build.gradle'
 
 try {
