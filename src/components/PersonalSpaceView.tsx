@@ -44,7 +44,7 @@ const BUCKET_COLORS: Record<string, string> = {
   weak: 'bg-[#DCDFD9] dark:bg-[#2F3734]',
   learning: 'bg-[#C59B94] dark:bg-[#5E312A]',
   familiar: 'bg-[#854136] dark:bg-[#84443A]',
-  mastered: 'bg-[#b3352b] dark:bg-[#B86B5F]',
+  mastered: 'bg-[#41546E] dark:bg-[#B86B5F]',
 };
 
 const HEATMAP_CELL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
@@ -155,7 +155,7 @@ const StatRing: React.FC<StatRingProps> = ({
             strokeLinecap={clamped < 5 ? 'butt' : 'round'}
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
-            className="stroke-[#b3352b] dark:stroke-[#B86B5F] transition-colors duration-500"
+            className="stroke-[#41546E] dark:stroke-[#B86B5F] transition-colors duration-500"
           />
         )}
       </svg>
@@ -327,10 +327,10 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] transition-colors animate-page-enter">
+    <div className="min-h-dvh flex flex-col bg-[#F6F2E9] dark:bg-[#12151A] transition-colors animate-page-enter">
       {/* Frosted Sticky Top Bar */}
       <header className="sticky top-0 z-30 min-h-[52px] px-4 folio-glass-bar flex items-center justify-between gap-2">
-        <h1 className="folio-section-title text-[17px] text-[#161C19] dark:text-[#EEF1EE]">
+        <h1 className="folio-section-title text-[17px] text-[#262420] dark:text-[#EDEAE3]">
           个人空间
         </h1>
 
@@ -362,7 +362,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                 bookId={selectedBookId}
                 className="w-4 h-4 text-[#B87D2F] dark:text-[#E6B971] shrink-0"
               />
-              <span className="text-[14.5px] font-semibold text-[#161C19] dark:text-[#EEF1EE] truncate font-num">
+              <span className="text-[14.5px] font-semibold text-[#262420] dark:text-[#EDEAE3] truncate font-num">
                 {bookMeta.name}（{totalWords} 词）
               </span>
             </span>
@@ -662,7 +662,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                     <span
                       className={`text-[13.5px] font-semibold ${
                         active
-                          ? 'text-[#b3352b] dark:text-[#D96A54]'
+                          ? 'text-[#41546E] dark:text-[#8FA1B8]'
                           : 'text-[#161918] dark:text-[#EAECEB]'
                       }`}
                     >
@@ -679,7 +679,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#b3352b] dark:bg-[#B86B5F] transition-colors duration-300"
+                      className="h-full rounded-full bg-[#41546E] dark:bg-[#B86B5F] transition-colors duration-300"
                       style={{ width: `${row.pct}%` }}
                     />
                   </div>
@@ -740,7 +740,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
               role="status"
               className={`text-xs font-medium pt-1 ${
                 importStatus.type === 'success'
-                  ? 'text-[#b3352b] dark:text-[#D96A54]'
+                  ? 'text-[#41546E] dark:text-[#8FA1B8]'
                   : 'text-[#B42318] dark:text-[#F49C96]'
               }`}
             >

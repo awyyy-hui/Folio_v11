@@ -44,7 +44,7 @@ function SectionTitle({
 }): React.ReactElement {
   return (
     <h3 className="flex items-center gap-1.5 text-[12px] font-semibold text-[#2A312E] dark:text-[#CFD7D3]">
-      <span className="text-[#b3352b] dark:text-[#D96A54]">{icon}</span>
+      <span className="text-[#41546E] dark:text-[#8FA1B8]">{icon}</span>
       <span>{children}</span>
     </h3>
   );
@@ -53,7 +53,7 @@ function SectionTitle({
 function LoadingBody({ word }: { word: string }): React.ReactElement {
   return (
     <div className="px-5 py-6 space-y-5" aria-live="polite">
-      <div className="flex items-center gap-2.5 text-[12.5px] text-[#b3352b] dark:text-[#D96A54]">
+      <div className="flex items-center gap-2.5 text-[12.5px] text-[#41546E] dark:text-[#8FA1B8]">
         <LoaderCircle className="w-4 h-4 animate-spin" />
         <span>DeepSeek 正在拆解「{word}」的词源与考点…</span>
       </div>
@@ -169,16 +169,16 @@ export const WordInsightSheet: React.FC<WordInsightSheetProps> = ({
         <div className="px-5 pb-3.5 border-b border-black/[0.055] dark:border-white/[0.065] shrink-0">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 min-w-0">
-              <span className="w-10 h-10 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#D96A54] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-[#E9EBEF] dark:bg-[#232A33] text-[#41546E] dark:text-[#8FA1B8] flex items-center justify-center shrink-0">
                 <BookOpenText className="w-5 h-5" />
               </span>
               <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
-                  <h2 className="folio-section-title text-[16.5px] text-[#161C19] dark:text-[#EEF1EE] truncate">
+                  <h2 className="folio-section-title text-[16.5px] text-[#262420] dark:text-[#EDEAE3] truncate">
                     AI 考研精讲
                   </h2>
                   {result && (
-                    <span className="shrink-0 text-[10.5px] font-medium text-[#b3352b] dark:text-[#E0785F]">
+                    <span className="shrink-0 text-[10.5px] font-medium text-[#41546E] dark:text-[#93A5BB]">
                       {result.providerLabel}
                     </span>
                   )}
@@ -233,7 +233,7 @@ export const WordInsightSheet: React.FC<WordInsightSheetProps> = ({
                 <AlertCircle className="w-6 h-6" />
               </span>
               <div className="space-y-1.5">
-                <h3 className="text-[14px] font-semibold text-[#161C19] dark:text-[#EEF1EE]">
+                <h3 className="text-[14px] font-semibold text-[#262420] dark:text-[#EDEAE3]">
                   生成失败
                 </h3>
                 <p className="text-xs leading-relaxed text-[#6E6564] dark:text-[#988F8E]">
@@ -295,7 +295,7 @@ export const WordInsightSheet: React.FC<WordInsightSheetProps> = ({
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-[7px] w-1 h-1 rounded-full bg-[#b3352b] dark:bg-[#D96A54] shrink-0"
+                          className="mt-[7px] w-1 h-1 rounded-full bg-[#41546E] dark:bg-[#8FA1B8] shrink-0"
                         />
                         <span>{item}</span>
                       </li>
@@ -312,7 +312,7 @@ export const WordInsightSheet: React.FC<WordInsightSheetProps> = ({
                   <div className="rounded-xl border border-black/[0.05] dark:border-white/[0.06] divide-y divide-black/[0.045] dark:divide-white/[0.055] overflow-hidden">
                     {result.synonyms.map((item) => (
                       <div key={item.word} className="px-3 py-2.5 flex items-start gap-2.5">
-                        <span className="font-display text-[13px] font-semibold text-[#b3352b] dark:text-[#D96A54] shrink-0 pt-0.5 min-w-[64px]">
+                        <span className="font-display text-[13px] font-semibold text-[#41546E] dark:text-[#8FA1B8] shrink-0 pt-0.5 min-w-[64px]">
                           {item.word}
                         </span>
                         <span className="text-[12px] leading-relaxed text-[#4A524E] dark:text-[#BDB5B4]">
@@ -348,7 +348,7 @@ export const WordInsightSheet: React.FC<WordInsightSheetProps> = ({
                               })
                             }
                             aria-label="朗读例句"
-                            className="min-h-[44px] min-w-[44px] -mr-1 -mt-1 rounded-lg flex items-center justify-center text-[#6E6564] dark:text-[#988F8E] hover:text-[#b3352b] dark:hover:text-[#D96A54] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] shrink-0 transition-colors"
+                            className="min-h-[44px] min-w-[44px] -mr-1 -mt-1 rounded-lg flex items-center justify-center text-[#6E6564] dark:text-[#988F8E] hover:text-[#41546E] dark:hover:text-[#8FA1B8] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] shrink-0 transition-colors"
                           >
                             <Volume2 className="w-3.5 h-3.5" />
                           </button>
@@ -371,7 +371,7 @@ export const WordInsightSheet: React.FC<WordInsightSheetProps> = ({
                 <button
                   type="button"
                   onClick={() => load(true)}
-                  className="min-h-[44px] px-3 rounded-xl text-[11.5px] font-medium text-[#b3352b] dark:text-[#D96A54] hover:bg-[#F9E9E5] dark:hover:bg-[#2E1512] inline-flex items-center gap-1 transition-colors"
+                  className="min-h-[44px] px-3 rounded-xl text-[11.5px] font-medium text-[#41546E] dark:text-[#8FA1B8] hover:bg-[#E9EBEF] dark:hover:bg-[#232A33] inline-flex items-center gap-1 transition-colors"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   重新生成

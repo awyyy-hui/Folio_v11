@@ -2,18 +2,18 @@
 <svg id="svg-checkin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320">
             <defs>
               <radialGradient id="p3-aura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#4C1C15" stop-opacity="0.075"/>
-                <stop offset="70%" stop-color="#4C1C15" stop-opacity="0.025"/>
-                <stop offset="100%" stop-color="#4C1C15" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#1F2A38" stop-opacity="0.075"/>
+                <stop offset="70%" stop-color="#1F2A38" stop-opacity="0.025"/>
+                <stop offset="100%" stop-color="#1F2A38" stop-opacity="0"/>
               </radialGradient>
               <radialGradient id="p3-ground" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#2C0F0B" stop-opacity="0.16"/>
-                <stop offset="65%" stop-color="#2C0F0B" stop-opacity="0.05"/>
-                <stop offset="100%" stop-color="#2C0F0B" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#1F2A38" stop-opacity="0.16"/>
+                <stop offset="65%" stop-color="#1F2A38" stop-opacity="0.05"/>
+                <stop offset="100%" stop-color="#1F2A38" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="p3-header" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#59221A"/>
-                <stop offset="55%" stop-color="#451a13"/>
+                <stop offset="0%" stop-color="#1F2A38"/>
+                <stop offset="55%" stop-color="#1F2A38"/>
                 <stop offset="100%" stop-color="#2F110C"/>
               </linearGradient>
               <linearGradient id="p3-paper" x1="0%" y1="0%" x2="90%" y2="100%">
@@ -53,17 +53,17 @@
 
             <g filter="url(#p3-soft-sh)">
               <!-- 左下垂落的深墨绿丝带书签 -->
-              <path d="M 168 232 L 182 232 L 182 258 L 175 251.5 L 168 258 Z" fill="#451a13"/>
+              <path d="M 168 232 L 182 232 L 182 258 L 175 251.5 L 168 258 Z" fill="#1F2A38"/>
               <line x1="171" y1="236" x2="171" y2="253" stroke="#E5B870" stroke-opacity="0.45" stroke-width="1"/>
 
               <!-- 底层叠放纸页（体现书本厚度，并在右下翘角下显露） -->
-              <rect x="152" y="86" width="182" height="158" rx="12" fill="#E3DCD0" stroke="#4C1C15" stroke-opacity="0.18" stroke-width="1.2"/>
+              <rect x="152" y="86" width="182" height="158" rx="12" fill="#E3DCD0" stroke="#1F2A38" stroke-opacity="0.18" stroke-width="1.2"/>
 
               <!-- 主体顶页：右下角如 Logo 1 般柔弧轻翘 -->
-              <path d="M 148 112 L 330 112 L 330 202 C 322 224, 304 238, 282 238 L 158 238 Q 148 238, 148 228 Z" fill="url(#p3-paper)" stroke="#4C1C15" stroke-opacity="0.2" stroke-width="1.3"/>
+              <path d="M 148 112 L 330 112 L 330 202 C 322 224, 304 238, 282 238 L 158 238 Q 148 238, 148 228 Z" fill="url(#p3-paper)" stroke="#1F2A38" stroke-opacity="0.2" stroke-width="1.3"/>
 
               <!-- 翘角投在底层纸页上的柔影 -->
-              <path d="M 282 238 C 304 238, 322 224, 330 202 L 330 230 Q 330 238, 322 238 Z" fill="#2C0F0B" fill-opacity="0.06"/>
+              <path d="M 282 238 C 304 238, 322 224, 330 202 L 330 230 Q 330 238, 322 238 Z" fill="#1F2A38" fill-opacity="0.06"/>
 
               <!-- 深墨绿精装顶部封面头 -->
               <path d="M 148 84 Q 148 72, 160 72 L 318 72 Q 330 72, 330 84 L 330 115 L 148 115 Z" fill="url(#p3-header)"/>
@@ -103,7 +103,7 @@
               </g>
 
               <!-- 右下柔弧翻翘纸角背面（呼应 Logo 1） -->
-              <path d="M 282 238 C 292 226, 296 213, 295 203 C 308 205.5, 320 205, 330 202 C 322 224, 304 238, 282 238 Z" fill="url(#p3-curl)" stroke="#4C1C15" stroke-opacity="0.22" stroke-width="1.2"/>
+              <path d="M 282 238 C 292 226, 296 213, 295 203 C 308 205.5, 320 205, 330 202 C 322 224, 304 238, 282 238 Z" fill="url(#p3-curl)" stroke="#1F2A38" stroke-opacity="0.22" stroke-width="1.2"/>
               <path d="M 296 204 C 307 206, 319 205.5, 328.5 203" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.1"/>
             </g>
           </svg>

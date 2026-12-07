@@ -2,8 +2,8 @@
 <svg id="svg-spine-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
               <defs>
                 <linearGradient id="sp4-pri" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#59221A"/>
-                  <stop offset="100%" stop-color="#36130E"/>
+                  <stop offset="0%" stop-color="#1F2A38"/>
+                  <stop offset="100%" stop-color="#1F2A38"/>
                 </linearGradient>
                 <linearGradient id="sp4-acc" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#F0CB88"/>

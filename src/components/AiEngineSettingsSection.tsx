@@ -73,13 +73,13 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
       data-highlighted={highlighted ? 'true' : undefined}
       className={`folio-card rounded-2xl p-4 space-y-4 transition-shadow ${
         highlighted
-          ? 'ring-2 ring-[#b3352b]/25 dark:ring-[#D96A54]/30 shadow-[0_10px_30px_-18px_rgba(73, 25, 18, 0.35)]'
+          ? 'ring-2 ring-[#41546E]/25 dark:ring-[#8FA1B8]/30 shadow-[0_10px_30px_-18px_rgba(73, 25, 18, 0.35)]'
           : ''
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
-          <span className="w-9 h-9 rounded-xl bg-[#b3352b] dark:bg-[#B3352B] text-white flex items-center justify-center shrink-0">
+          <span className="w-9 h-9 rounded-xl bg-[#41546E] dark:bg-[#41546E] text-white flex items-center justify-center shrink-0">
             <Sparkles className="w-[17px] h-[17px]" strokeWidth={2.1} />
           </span>
           <div className="min-w-0">
@@ -97,7 +97,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
         <span
           className={`shrink-0 mt-1 text-[11px] font-semibold tracking-[0.02em] ${
             hasDraftKey
-              ? 'text-[#b3352b] dark:text-[#E0785F]'
+              ? 'text-[#41546E] dark:text-[#93A5BB]'
               : 'text-[#B87D2F] dark:text-[#E6B971]'
           }`}
         >
@@ -107,7 +107,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
 
       <div className="rounded-xl bg-[#F4F1E9] dark:bg-[#111714] border border-black/[0.05] dark:border-white/[0.06] px-3 py-2.5 flex items-center justify-between gap-2">
         <span className="text-[11.5px] text-[#635B5A] dark:text-[#A29998]">当前引擎</span>
-        <span className="text-[11.5px] font-semibold text-[#b3352b] dark:text-[#D96A54] font-num truncate">
+        <span className="text-[11.5px] font-semibold text-[#41546E] dark:text-[#8FA1B8] font-num truncate">
           {formatActiveAiLabel(draft)}
         </span>
       </div>
@@ -126,7 +126,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
             href="https://platform.deepseek.com/api_keys"
             target="_blank"
             rel="noreferrer"
-            className="text-[11px] font-medium text-[#b3352b] dark:text-[#D96A54] inline-flex items-center gap-0.5 hover:underline"
+            className="text-[11px] font-medium text-[#41546E] dark:text-[#8FA1B8] inline-flex items-center gap-0.5 hover:underline"
           >
             获取 Key
             <ExternalLink className="w-3 h-3" />
@@ -141,7 +141,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
             placeholder="sk-..."
             autoComplete="off"
             spellCheck={false}
-            className="w-full min-h-[44px] rounded-xl bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.07] px-3 pr-11 text-[13px] font-num text-[#14171A] dark:text-[#ECEFEA] placeholder:text-[#A0A8A4] dark:placeholder:text-[#736A69] focus:outline-none focus:ring-2 focus:ring-[#b3352b]/30 dark:focus:ring-[#D96A54]/30"
+            className="w-full min-h-[44px] rounded-xl bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.07] px-3 pr-11 text-[13px] font-num text-[#14171A] dark:text-[#ECEFEA] placeholder:text-[#A0A8A4] dark:placeholder:text-[#736A69] focus:outline-none focus:ring-2 focus:ring-[#41546E]/30 dark:focus:ring-[#8FA1B8]/30"
           />
           <button
             type="button"
@@ -168,7 +168,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
               {DEFAULT_DEEPSEEK_MODEL}
             </div>
           </div>
-          <span className="text-[11px] text-[#b3352b] dark:text-[#E0785F] font-medium shrink-0">
+          <span className="text-[11px] text-[#41546E] dark:text-[#93A5BB] font-medium shrink-0">
             内置默认
           </span>
         </div>
@@ -201,7 +201,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
               placeholder={DEFAULT_DEEPSEEK_BASE_URL}
               autoComplete="off"
               spellCheck={false}
-              className="w-full min-h-[44px] rounded-xl bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.07] px-3 text-[12px] font-num text-[#14171A] dark:text-[#ECEFEA] placeholder:text-[#A0A8A4] dark:placeholder:text-[#736A69] focus:outline-none focus:ring-2 focus:ring-[#b3352b]/30 dark:focus:ring-[#D96A54]/30"
+              className="w-full min-h-[44px] rounded-xl bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.07] px-3 text-[12px] font-num text-[#14171A] dark:text-[#ECEFEA] placeholder:text-[#A0A8A4] dark:placeholder:text-[#736A69] focus:outline-none focus:ring-2 focus:ring-[#41546E]/30 dark:focus:ring-[#8FA1B8]/30"
             />
             <p className="text-[10.5px] leading-relaxed text-[#828A86] dark:text-[#877E7D]">
               默认 {DEFAULT_DEEPSEEK_BASE_URL} · 如需使用中转服务，填写其 /v1 地址即可。
@@ -212,7 +212,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
 
       <div className="pt-3 border-t border-black/[0.05] dark:border-white/[0.06] space-y-2.5">
         <div className="flex items-start gap-2 text-[10.5px] leading-relaxed text-[#6E6564] dark:text-[#9A908E]">
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#b3352b] dark:text-[#D96A54]" />
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#41546E] dark:text-[#8FA1B8]" />
           <span>
             Key 仅保存在本机浏览器，不会写入学习备份；生成请求只发送给你配置的 DeepSeek 接口。
           </span>
@@ -223,7 +223,7 @@ export const AiEngineSettingsSection: React.FC<AiEngineSettingsSectionProps> = (
           disabled={!dirty && !savedFlash}
           className={`w-full min-h-[44px] rounded-xl text-[13px] font-semibold flex items-center justify-center gap-1.5 transition-colors ${
             savedFlash
-              ? 'bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#E0785F]'
+              ? 'bg-[#E9EBEF] dark:bg-[#232A33] text-[#41546E] dark:text-[#93A5BB]'
               : dirty
                 ? 'folio-cta-primary active:scale-[0.99]'
                 : 'bg-black/[0.045] dark:bg-white/[0.06] text-[#9AA29E] dark:text-[#766C6B] cursor-not-allowed'

@@ -112,12 +112,12 @@ interface ExportPayload {
 function AppLoadingFallback({ label = '正在加载…' }: { label?: string }) {
   return (
     <div
-      className="min-h-dvh flex flex-col items-center justify-center gap-4 bg-[#F6F4EE] dark:bg-[#0E1210]"
+      className="min-h-dvh flex flex-col items-center justify-center gap-4 bg-[#F6F2E9] dark:bg-[#12151A]"
       role="status"
       aria-live="polite"
       aria-label={label}
     >
-      <FolioLogo className="w-14 h-14 rounded-[15px] animate-logo-breathe shadow-[0_12px_28px_-10px_rgba(71, 24, 17, 0.45)]" />
+      <FolioLogo className="w-14 h-14 rounded-[15px] animate-logo-breathe shadow-[0_12px_28px_-10px_rgba(38, 52, 70, 0.45)]" />
       <span className="text-sm text-[#776F6E] dark:text-[#9B908E]">{label}</span>
     </div>
   );

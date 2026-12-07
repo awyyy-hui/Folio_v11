@@ -230,7 +230,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                                 selectedListNumbers: [...learnedListNumbers],
                               }))
                             }
-                            className="min-h-[44px] text-[#b3352b] dark:text-[#E0785F] hover:underline font-semibold whitespace-nowrap"
+                            className="min-h-[44px] text-[#41546E] dark:text-[#93A5BB] hover:underline font-semibold whitespace-nowrap"
                           >
                             全选已学
                           </button>
@@ -268,7 +268,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                               onClick={() => setChunkIndex(idx)}
                               className={`min-h-[44px] px-2.5 rounded-xl text-xs font-num whitespace-nowrap shrink-0 transition-colors ${
                                 active
-                                  ? 'bg-[#F9E9E5] dark:bg-[#2e1512] text-[#b3352b] dark:text-[#E0785F] font-semibold'
+                                  ? 'bg-[#E9EBEF] dark:bg-[#232A33] text-[#41546E] dark:text-[#93A5BB] font-semibold'
                                   : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#646B72] dark:text-[#8E989E]'
                               }`}
                             >
@@ -292,9 +292,9 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                             onClick={() => handleToggleListNumber(list.listNumber)}
                             className={`min-h-[44px] rounded-xl text-xs font-num transition-colors flex flex-col items-center justify-center leading-tight ${
                               selected
-                                ? 'bg-[#b3352b] dark:bg-[#A93226] text-white font-semibold'
+                                ? 'bg-[#41546E] dark:bg-[#3A4C63] text-white font-semibold'
                                 : isLearned
-                                  ? 'bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#D96A54] font-medium'
+                                  ? 'bg-[#E9EBEF] dark:bg-[#232A33] text-[#41546E] dark:text-[#8FA1B8] font-medium'
                                   : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#363D44] dark:text-[#CFD7D3]'
                             }`}
                           >
@@ -337,7 +337,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                     onClick={() => handleSelectFamiliarityPreset(preset.min, preset.max)}
                     className={`min-h-[44px] px-3 rounded-xl text-xs whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#b3352b] dark:bg-[#A93226] text-white font-semibold'
+                        ? 'bg-[#41546E] dark:bg-[#3A4C63] text-white font-semibold'
                         : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#363D44] dark:text-[#CFD7D3]'
                     }`}
                   >
@@ -364,7 +364,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                   value={minInput}
                   onChange={(e) => setMinInput(e.target.value)}
                   onBlur={() => setMinInput(String(effectiveDraft.minFamiliarity))}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#b3352b]/40 dark:focus:border-[#E0785F]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#b3352b]/10 transition-colors"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#41546E]/40 dark:focus:border-[#93A5BB]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#41546E]/10 transition-colors"
                 />
               </div>
 
@@ -388,7 +388,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                   value={maxInput}
                   onChange={(e) => setMaxInput(e.target.value)}
                   onBlur={() => setMaxInput(String(effectiveDraft.maxFamiliarity))}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#b3352b]/40 dark:focus:border-[#E0785F]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#b3352b]/10 transition-colors"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#41546E]/40 dark:focus:border-[#93A5BB]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#41546E]/10 transition-colors"
                 />
               </div>
             </div>

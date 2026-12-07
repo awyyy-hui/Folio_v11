@@ -202,7 +202,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
 
   return (
     <div
-      className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] transition-colors animate-page-enter"
+      className="min-h-dvh flex flex-col bg-[#F6F2E9] dark:bg-[#12151A] transition-colors animate-page-enter"
       onClick={() => {
         if (openSwipeWordId !== null) setOpenSwipeWordId(null);
       }}
@@ -214,13 +214,13 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
             type="button"
             onClick={() => setShowBookPicker(true)}
             aria-label={`切换词书，当前 ${bookMeta.shortName}`}
-            className="min-h-[44px] px-1.5 -ml-1.5 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.06] flex items-center gap-1.5 min-w-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3352b]"
+            className="min-h-[44px] px-1.5 -ml-1.5 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.06] flex items-center gap-1.5 min-w-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#41546E]"
           >
             <BookTierEmblem
               bookId={bookId}
               className="w-4 h-4 text-[#B87D2F] dark:text-[#E6B971] shrink-0"
             />
-            <h1 className="folio-section-title text-[17px] text-[#161C19] dark:text-[#EEF1EE] truncate">
+            <h1 className="folio-section-title text-[17px] text-[#262420] dark:text-[#EDEAE3] truncate">
               词表 · {bookMeta.shortName}
             </h1>
             <ChevronDown className="w-4 h-4 text-[#6A605F] dark:text-[#9B908E] shrink-0" />
@@ -240,7 +240,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
                 </>
               ) : (
                 <>
-                  <Eye className="w-3.5 h-3.5 text-[#b3352b] dark:text-[#E0785F]" />
+                  <Eye className="w-3.5 h-3.5 text-[#41546E] dark:text-[#93A5BB]" />
                   <span>全显</span>
                 </>
               )}
@@ -255,7 +255,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
               aria-label="打开筛选条件面板"
               className={`min-h-[44px] px-2.5 rounded-xl text-xs font-medium flex items-center gap-1 whitespace-nowrap transition-colors ${
                 activeFilterCount > 0
-                  ? 'bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#E0785F] font-semibold ring-1 ring-[#b3352b]/25 dark:ring-[#D96A54]/30'
+                  ? 'bg-[#E9EBEF] dark:bg-[#232A33] text-[#41546E] dark:text-[#93A5BB] font-semibold ring-1 ring-[#41546E]/25 dark:ring-[#8FA1B8]/30'
                   : 'bg-[#FFFDF9] dark:bg-[#171E1B] border border-black/[0.07] dark:border-white/[0.08] text-[#2A312E] dark:text-[#D5DDD9]'
               }`}
             >
@@ -284,8 +284,8 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
                   onClick={() => handleSortSelect(opt.id)}
                   className={`relative z-10 min-h-[40px] px-1.5 text-xs whitespace-nowrap rounded-[13px] flex items-center justify-center gap-0.5 transition-colors ${
                     active
-                      ? 'text-[#161C19] dark:text-[#EEF1EE] font-semibold'
-                      : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#161C19] dark:hover:text-[#EEF1EE]'
+                      ? 'text-[#262420] dark:text-[#EDEAE3] font-semibold'
+                      : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#262420] dark:hover:text-[#EDEAE3]'
                   }`}
                 >
                   {active && (
@@ -300,12 +300,12 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
                   {active &&
                     (filter.sortOrder === 'asc' ? (
                       <ArrowUp
-                        className="relative z-10 w-3 h-3 text-[#b3352b] dark:text-[#E0785F] shrink-0"
+                        className="relative z-10 w-3 h-3 text-[#41546E] dark:text-[#93A5BB] shrink-0"
                         aria-label="升序"
                       />
                     ) : (
                       <ArrowDown
-                        className="relative z-10 w-3 h-3 text-[#b3352b] dark:text-[#E0785F] shrink-0"
+                        className="relative z-10 w-3 h-3 text-[#41546E] dark:text-[#93A5BB] shrink-0"
                         aria-label="降序"
                       />
                     ))}
@@ -358,7 +358,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="text-xs font-semibold text-[#b3352b] dark:text-[#D96A54] hover:underline shrink-0 whitespace-nowrap"
+              className="text-xs font-semibold text-[#41546E] dark:text-[#8FA1B8] hover:underline shrink-0 whitespace-nowrap"
             >
               重置
             </button>
@@ -371,7 +371,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
               type="button"
               whileTap={{ scale: 0.98 }}
               onClick={() => onStartQuiz(filterDescriptor, filteredWords)}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] border border-[#b3352b]/10 dark:border-[#D96A54]/16 hover:bg-[#EDE0DE] dark:hover:bg-[#3D2521] text-xs font-semibold text-[#b3352b] dark:text-[#E0785F] flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
+              className="min-h-[44px] px-3 rounded-xl bg-[#E9EBEF] dark:bg-[#232A33] border border-[#41546E]/10 dark:border-[#8FA1B8]/16 hover:bg-[#EDE0DE] dark:hover:bg-[#3D2521] text-xs font-semibold text-[#41546E] dark:text-[#93A5BB] flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />
               <span>自测当前词表</span>
@@ -408,7 +408,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="min-h-[44px] px-4 rounded-xl bg-[#b3352b] dark:bg-[#B3352B] text-white text-xs font-semibold transition-colors"
+                    className="min-h-[44px] px-4 rounded-xl bg-[#41546E] dark:bg-[#41546E] text-white text-xs font-semibold transition-colors"
                   >
                     清除筛选条件
                   </button>
@@ -456,7 +456,7 @@ export const AllWordsView: React.FC<AllWordsViewProps> = ({
                 <button
                   type="button"
                   onClick={handleLoadMore}
-                  className="w-full min-h-[48px] rounded-2xl folio-card hover:bg-[#FAFBF9] dark:hover:bg-[#1C211F] text-xs font-semibold text-[#b3352b] dark:text-[#D96A54] transition-colors font-num"
+                  className="w-full min-h-[48px] rounded-2xl folio-card hover:bg-[#FAFBF9] dark:hover:bg-[#1C211F] text-xs font-semibold text-[#41546E] dark:text-[#8FA1B8] transition-colors font-num"
                 >
                   加载更多单词（已显示 {visibleItems.length} / {filteredItems.length}）
                 </button>

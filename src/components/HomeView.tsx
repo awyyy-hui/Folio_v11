@@ -191,12 +191,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
       heroRingCircumference;
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] relative transition-colors animate-page-enter">
+    <div className="min-h-dvh flex flex-col bg-[#F6F2E9] dark:bg-[#12151A] relative transition-colors animate-page-enter">
       {/* Editorial Top Masthead: Brand + Quick Theme Toggle + Search */}
       <header className="sticky top-0 z-30 min-h-[52px] px-4 folio-glass-bar flex items-center justify-between gap-2">
         <h1 className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
-          <FolioLogo className="w-[28px] h-[28px] shrink-0 rounded-[8px] shadow-[0_3px_10px_-3px_rgba(71, 24, 17, 0.4)]" />
-          <span className="font-display text-[21.5px] font-semibold tracking-[-0.03em] text-[#161C19] dark:text-[#EEF1EE] leading-none">
+          <FolioLogo className="w-[28px] h-[28px] shrink-0 rounded-[8px] shadow-[0_3px_10px_-3px_rgba(38, 52, 70, 0.4)]" />
+          <span className="font-display text-[21.5px] font-semibold tracking-[-0.03em] text-[#262420] dark:text-[#EDEAE3] leading-none">
             Folio
           </span>
         </h1>
@@ -207,9 +207,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onClick={onToggleTheme}
             whileTap={{ scale: 0.92 }}
             aria-label={isDark ? '切换为浅色纸感模式' : '切换为深色护眼模式'}
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3352b] dark:focus-visible:ring-[#D96A54]"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#41546E] dark:focus-visible:ring-[#8FA1B8]"
           >
-            <span className="w-9 h-9 rounded-full bg-[#FFFDF9] dark:bg-[#171E1B] border border-black/[0.07] dark:border-white/[0.09] hover:border-[#b3352b]/25 dark:hover:border-[#D96A54]/30 text-[#443C3B] dark:text-[#D5DDD9] flex items-center justify-center shadow-[0_1px_2px_rgba(34, 18, 15, 0.05)] transition-colors">
+            <span className="w-9 h-9 rounded-full bg-[#FFFDF9] dark:bg-[#171E1B] border border-black/[0.07] dark:border-white/[0.09] hover:border-[#41546E]/25 dark:hover:border-[#8FA1B8]/30 text-[#443C3B] dark:text-[#D5DDD9] flex items-center justify-center shadow-[0_1px_2px_rgba(30, 32, 28, 0.05)] transition-colors">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={isDark ? 'sun' : 'moon'}
@@ -234,9 +234,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onClick={onOpenSearch}
             whileTap={{ scale: 0.92 }}
             aria-label="搜索单词或释义"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3352b] dark:focus-visible:ring-[#D96A54]"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#41546E] dark:focus-visible:ring-[#8FA1B8]"
           >
-            <span className="w-9 h-9 rounded-full bg-[#FFFDF9] dark:bg-[#171E1B] border border-black/[0.07] dark:border-white/[0.09] hover:border-[#b3352b]/25 dark:hover:border-[#D96A54]/30 text-[#443C3B] dark:text-[#D5DDD9] flex items-center justify-center shadow-[0_1px_2px_rgba(34, 18, 15, 0.05)] transition-colors">
+            <span className="w-9 h-9 rounded-full bg-[#FFFDF9] dark:bg-[#171E1B] border border-black/[0.07] dark:border-white/[0.09] hover:border-[#41546E]/25 dark:hover:border-[#8FA1B8]/30 text-[#443C3B] dark:text-[#D5DDD9] flex items-center justify-center shadow-[0_1px_2px_rgba(30, 32, 28, 0.05)] transition-colors">
               <Search className="w-[15.5px] h-[15.5px]" strokeWidth={1.95} />
             </span>
           </motion.button>
@@ -255,10 +255,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   type="button"
                   onClick={() => onSelectBook(id)}
                   aria-pressed={active}
-                  className={`relative z-10 min-h-[44px] px-1.5 flex items-center justify-center gap-1.5 text-[12.5px] whitespace-nowrap rounded-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3352b] dark:focus-visible:ring-[#D96A54] ${
+                  className={`relative z-10 min-h-[44px] px-1.5 flex items-center justify-center gap-1.5 text-[12.5px] whitespace-nowrap rounded-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#41546E] dark:focus-visible:ring-[#8FA1B8] ${
                     active
-                      ? 'text-[#b3352b] dark:text-[#EEF3F0] font-semibold'
-                      : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#161C19] dark:hover:text-[#EEF1EE] font-medium'
+                      ? 'text-[#41546E] dark:text-[#EEF3F0] font-semibold'
+                      : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#262420] dark:hover:text-[#EDEAE3] font-medium'
                   }`}
                 >
                   {active && (
@@ -539,14 +539,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex items-center gap-1.5 text-xs">
-                      <span className="font-semibold text-[#161C19] dark:text-[#EEF1EE]">
+                      <span className="font-semibold text-[#262420] dark:text-[#EDEAE3]">
                         考研目标日
                       </span>
                       <span className="font-num text-[11.5px] text-[#877E7D] dark:text-[#9A908E]">
                         {examCountdown.examDate}
                       </span>
                     </div>
-                    <div className="text-[11.5px] text-[#68605F] dark:text-[#A49A98] leading-snug font-num">
+                    <div className="text-[11.5px] text-[#6E6A61] dark:text-[#A49A98] leading-snug font-num">
                       {examCountdown.status === 'completed'
                         ? '本词书首轮新学已完成，稳步巩固复习'
                         : examCountdown.status === 'onTrack' && examCountdown.estimatedFinishDate
@@ -571,7 +571,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     type="button"
                     onClick={onOpenSettings}
                     aria-label="修改考研日期"
-                    className="min-h-[44px] px-2.5 rounded-xl text-xs font-medium text-[#7C7473] dark:text-[#988F8E] hover:text-[#b3352b] dark:hover:text-[#D96A54] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] whitespace-nowrap shrink-0 transition-colors"
+                    className="min-h-[44px] px-2.5 rounded-xl text-xs font-medium text-[#7C7473] dark:text-[#988F8E] hover:text-[#41546E] dark:hover:text-[#8FA1B8] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] whitespace-nowrap shrink-0 transition-colors"
                   >
                     修改
                   </button>
@@ -586,11 +586,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClick={onOpenCalendar}
                 whileTap={{ scale: 0.99 }}
                 data-testid="home-rhythm-card"
-                className="w-full folio-card rounded-2xl px-4 py-3.5 text-left hover:bg-[#FFFFFF] dark:hover:bg-[#19201D] transition-colors space-y-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3352b]"
+                className="w-full folio-card rounded-2xl px-4 py-3.5 text-left hover:bg-[#FFFFFF] dark:hover:bg-[#19201D] transition-colors space-y-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#41546E]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-baseline gap-2 min-w-0">
-                    <span className="folio-section-title text-[15px] text-[#161C19] dark:text-[#EEF1EE] whitespace-nowrap">
+                    <span className="folio-section-title text-[15px] text-[#262420] dark:text-[#EDEAE3] whitespace-nowrap">
                       本周节奏
                     </span>
                     <span className="text-xs text-[#6E6564] dark:text-[#9B908E] font-num truncate">
@@ -601,7 +601,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           : '今日尚未打卡，开启第一组吧'}
                     </span>
                   </div>
-                  <span className="text-[11.5px] font-medium text-[#b3352b] dark:text-[#E0785F] flex items-center gap-0.5 whitespace-nowrap shrink-0">
+                  <span className="text-[11.5px] font-medium text-[#41546E] dark:text-[#93A5BB] flex items-center gap-0.5 whitespace-nowrap shrink-0">
                     <span>日历</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </span>
@@ -619,9 +619,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         <span
                           className={`w-8 h-8 rounded-full flex items-center justify-center transition-[background-color,border-color,color,box-shadow] ${
                             isDone
-                              ? 'bg-gradient-to-b from-[#5B2017] to-[#421710] dark:from-[#80352A] dark:to-[#65281F] text-white shadow-[0_4px_10px_-4px_rgba(71, 24, 17, 0.45)]'
+                              ? 'bg-gradient-to-b from-[#5B2017] to-[#421710] dark:from-[#80352A] dark:to-[#65281F] text-white shadow-[0_4px_10px_-4px_rgba(38, 52, 70, 0.45)]'
                               : isTodayCell
-                                ? 'bg-[#F9E9E5] dark:bg-[#2E1512] border-[1.6px] border-dashed border-[#b3352b]/55 dark:border-[#D96A54]/60 text-[#b3352b] dark:text-[#E0785F]'
+                                ? 'bg-[#E9EBEF] dark:bg-[#232A33] border-[1.6px] border-dashed border-[#41546E]/55 dark:border-[#8FA1B8]/60 text-[#41546E] dark:text-[#93A5BB]'
                                 : 'bg-[#EFECE3] dark:bg-[#2B2322] ring-1 ring-inset ring-black/[0.04] dark:ring-white/[0.07] text-transparent'
                           }`}
                         >
@@ -634,7 +634,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         <span
                           className={`text-[10.5px] font-num leading-none ${
                             isTodayCell
-                              ? 'font-semibold text-[#b3352b] dark:text-[#E0785F]'
+                              ? 'font-semibold text-[#41546E] dark:text-[#93A5BB]'
                               : 'text-[#736B6A] dark:text-[#887E7C]'
                           }`}
                         >
@@ -666,7 +666,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <button
                     type="button"
                     onClick={onOpenCalendar}
-                    className="text-xs font-medium text-[#b3352b] dark:text-[#D96A54] hover:underline whitespace-nowrap shrink-0"
+                    className="text-xs font-medium text-[#41546E] dark:text-[#8FA1B8] hover:underline whitespace-nowrap shrink-0"
                   >
                     查看全部排期
                   </button>
@@ -692,28 +692,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
                         type="button"
                         whileTap={{ scale: 0.992 }}
                         onClick={() => onOpenList(list.id)}
-                        className="w-full min-h-[66px] px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-[#FAF8F3] dark:hover:bg-[#1B221F] active:bg-[#F1F6F3] transition-colors"
+                        className="w-full min-h-[66px] px-4 py-3 text-left flex items-center justify-between gap-3 hover:bg-[#FAF8F3] dark:hover:bg-[#1F2630] active:bg-[#F1F6F3] transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0 flex-1">
                           <span
                             className={`w-10 h-10 rounded-[13px] font-num text-xs font-semibold flex items-center justify-center shrink-0 border ${
                               statusInfo.overdue
                                 ? 'bg-[#FCF3E7] dark:bg-[#2F2316] border-[#E6B971]/35 text-[#B46E1E] dark:text-[#E6B971]'
-                                : 'bg-[#F9E9E5] dark:bg-[#2E1512] border-[#b3352b]/12 dark:border-[#D96A54]/18 text-[#b3352b] dark:text-[#E0785F]'
+                                : 'bg-[#E9EBEF] dark:bg-[#232A33] border-[#41546E]/12 dark:border-[#8FA1B8]/18 text-[#41546E] dark:text-[#93A5BB]'
                             }`}
                           >
                             L{list.listNumber}
                           </span>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-baseline gap-2">
-                              <span className="text-[15px] font-semibold text-[#161C19] dark:text-[#EEF1EE]">
+                              <span className="text-[15px] font-semibold text-[#262420] dark:text-[#EDEAE3]">
                                 List {list.listNumber}
                               </span>
                               <span
                                 className={`text-xs font-medium truncate ${
                                   statusInfo.overdue
                                     ? 'text-[#B46E1E] dark:text-[#E6B971]'
-                                    : 'text-[#b3352b] dark:text-[#E0785F]'
+                                    : 'text-[#41546E] dark:text-[#93A5BB]'
                                 }`}
                               >
                                 {statusInfo.text}
@@ -725,7 +725,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                               </span>
                               <span className="w-12 h-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden shrink-0">
                                 <span
-                                  className="block h-full rounded-full bg-[#b3352b] dark:bg-[#D96A54]"
+                                  className="block h-full rounded-full bg-[#41546E] dark:bg-[#8FA1B8]"
                                   style={{ width: `${masteryRatio}%` }}
                                 />
                               </span>
@@ -748,12 +748,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   onClick={() => setIsAllListsExpanded((prev) => !prev)}
                   aria-expanded={isAllListsExpanded}
                   aria-controls="all-lists-directory-panel"
-                  className="w-full min-h-[54px] px-4 py-3.5 hover:bg-[#FAF8F3] dark:hover:bg-[#1B221F] flex items-center justify-between gap-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3352b]"
+                  className="w-full min-h-[54px] px-4 py-3.5 hover:bg-[#FAF8F3] dark:hover:bg-[#1F2630] flex items-center justify-between gap-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#41546E]"
                 >
                   <div className="flex items-baseline gap-2 min-w-0">
                     <h2
                       id="section-all-lists"
-                      className="folio-section-title text-[15px] text-[#161C19] dark:text-[#EEF1EE] whitespace-nowrap"
+                      className="folio-section-title text-[15px] text-[#262420] dark:text-[#EDEAE3] whitespace-nowrap"
                     >
                       全部 List 目录
                     </h2>
@@ -802,10 +802,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenList(list.id)}
-                            className="flex-1 min-w-0 px-4 py-3 text-left hover:bg-[#FAF8F3] dark:hover:bg-[#1B221F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3352b]"
+                            className="flex-1 min-w-0 px-4 py-3 text-left hover:bg-[#FAF8F3] dark:hover:bg-[#1F2630] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#41546E]"
                           >
                             <div className="flex items-baseline gap-2">
-                              <span className="text-[14.5px] font-semibold text-[#161C19] dark:text-[#EEF1EE]">
+                              <span className="text-[14.5px] font-semibold text-[#262420] dark:text-[#EDEAE3]">
                                 List {list.listNumber}
                               </span>
                               <span
@@ -813,7 +813,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                                   statusInfo.overdue
                                     ? 'text-[#B46E1E] dark:text-[#E6B971] font-medium'
                                     : statusInfo.highlight
-                                      ? 'text-[#b3352b] dark:text-[#E0785F] font-medium'
+                                      ? 'text-[#41546E] dark:text-[#93A5BB] font-medium'
                                       : 'text-[#88807F] dark:text-[#9A908E]'
                                 }`}
                               >
@@ -828,7 +828,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                               {list.status === 'learned' && (
                                 <span className="w-14 h-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden shrink-0">
                                   <span
-                                    className="block h-full rounded-full bg-[#b3352b] dark:bg-[#D96A54]"
+                                    className="block h-full rounded-full bg-[#41546E] dark:bg-[#8FA1B8]"
                                     style={{ width: `${masteryRatio}%` }}
                                   />
                                 </span>
@@ -842,7 +842,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                               onClick={() => onExportList(list)}
                               aria-label={`导出或打印 List ${list.listNumber}`}
                               title={`导出 / 打印 List ${list.listNumber}`}
-                              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#6E6564] dark:text-[#988F8E] hover:text-[#b3352b] dark:hover:text-[#E0785F] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
+                              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#6E6564] dark:text-[#988F8E] hover:text-[#41546E] dark:hover:text-[#93A5BB] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
                             >
                               <Download className="w-[17px] h-[17px]" />
                             </button>
@@ -850,7 +850,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                               type="button"
                               onClick={() => onOpenList(list.id)}
                               aria-label={`打开 List ${list.listNumber}`}
-                              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#A79F9E] dark:text-[#706766] hover:text-[#161C19] dark:hover:text-[#EEF1EE]"
+                              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#A79F9E] dark:text-[#706766] hover:text-[#262420] dark:hover:text-[#EDEAE3]"
                             >
                               <ChevronRight className="w-4 h-4" />
                             </button>
@@ -862,7 +862,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setVisibleListCount((c) => c + LIST_PAGE_SIZE)}
-                        className="w-full min-h-[48px] px-4 py-3 text-center text-xs font-semibold text-[#b3352b] dark:text-[#E0785F] hover:bg-[#F3F8F5] dark:hover:bg-[#281b19] transition-colors font-num"
+                        className="w-full min-h-[48px] px-4 py-3 text-center text-xs font-semibold text-[#41546E] dark:text-[#93A5BB] hover:bg-[#F3F8F5] dark:hover:bg-[#281b19] transition-colors font-num"
                       >
                         展开更多 List（已显示 {visibleLists.length} / {progress.lists.length}）
                       </button>
@@ -878,7 +878,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenSettings}
-                  className="min-h-[44px] px-3 text-xs text-[#726968] dark:text-[#8E8584] hover:text-[#b3352b] dark:hover:text-[#E0785F] transition-colors"
+                  className="min-h-[44px] px-3 text-xs text-[#726968] dark:text-[#8E8584] hover:text-[#41546E] dark:hover:text-[#93A5BB] transition-colors"
                 >
                   设定考研倒计时，自动反推每日背词量 →
                 </button>

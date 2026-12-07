@@ -70,7 +70,7 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="folio-section-title text-[19px] text-[#161C19] dark:text-[#EEF1EE]">
+          <h2 className="folio-section-title text-[19px] text-[#262420] dark:text-[#EDEAE3]">
             {mode === 'initial' ? `设定「${book.name}」计划` : `调整「${book.name}」每日词量`}
           </h2>
           {mode === 'edit' && onCancel && (
@@ -113,7 +113,7 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
                 className={`min-h-[52px] rounded-2xl text-center transition-colors ${
                   active
                     ? 'folio-cta-primary font-semibold'
-                    : 'bg-[#F2EFE7] dark:bg-white/[0.06] text-[#161C19] dark:text-[#EEF1EE] hover:bg-[#E9E4D8] dark:hover:bg-white/[0.09]'
+                    : 'bg-[#F1EDE2] dark:bg-white/[0.06] text-[#262420] dark:text-[#EDEAE3] hover:bg-[#E9E4D8] dark:hover:bg-white/[0.09]'
                 } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
               >
                 <span className="font-display text-lg font-semibold">{num}</span>
@@ -148,7 +148,7 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
             }}
             className={`w-full min-h-[46px] px-3.5 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border text-[15px] font-num text-[#14171A] dark:text-[#ECEFEA] placeholder:font-sans placeholder:text-[#98A0A8] dark:placeholder:text-[#786F6E] focus:outline-none transition-colors ${
               selectedPreset === 'custom'
-                ? 'border-[#b3352b]/50 dark:border-[#B86B5F]/50 bg-white dark:bg-[#171A19] ring-4 ring-[#b3352b]/10'
+                ? 'border-[#41546E]/50 dark:border-[#B86B5F]/50 bg-white dark:bg-[#171A19] ring-4 ring-[#41546E]/10'
                 : 'border-transparent'
             }`}
           />
@@ -222,7 +222,7 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="调整每日背词量"
-        className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#151B18] border-t sm:border border-black/[0.07] dark:border-white/[0.09] px-5 pt-3 pb-6 shadow-2xl"
+        className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#181D24] border-t sm:border border-black/[0.07] dark:border-white/[0.09] px-5 pt-3 pb-6 shadow-2xl"
       >
         <div className="w-10 h-1 rounded-full bg-black/15 dark:bg-white/15 mx-auto mb-4 sm:hidden" />
         {formBody}

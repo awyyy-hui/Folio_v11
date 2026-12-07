@@ -5,7 +5,7 @@ interface FolioLogoProps {
 }
 
 /**
- * Folio 品牌标识：朱砂绒面底板上的层叠棉纸折页与铜金书签 glint。
+ * Folio 品牌标识：墨蓝绒面底板上的层叠棉纸折页与铜金书签 glint。
  * 使用 useId 保证同一页面渲染多处标识时 SVG 渐变与滤镜 id 绝不冲突。
  */
 export const FolioLogo: React.FC<FolioLogoProps> = ({ className = 'w-7 h-7' }) => {
@@ -28,9 +28,9 @@ export const FolioLogo: React.FC<FolioLogoProps> = ({ className = 'w-7 h-7' }) =
     >
       <defs>
         <radialGradient id={bgId} cx="30%" cy="18%" r="90%">
-          <stop offset="0%" stopColor="#C23A2E" />
-          <stop offset="52%" stopColor="#9E2F24" />
-          <stop offset="100%" stopColor="#5C1A12" />
+          <stop offset="0%" stopColor="#4A5E7C" />
+          <stop offset="52%" stopColor="#41546E" />
+          <stop offset="100%" stopColor="#2E3D4F" />
         </radialGradient>
         <linearGradient id={spineId} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#BDB4A2" />
@@ -79,7 +79,7 @@ export const FolioLogo: React.FC<FolioLogoProps> = ({ className = 'w-7 h-7' }) =
         height="252"
         rx="58"
         fill="none"
-        stroke="#F6E8CC"
+        stroke="#EDE8D8"
         strokeOpacity="0.16"
         strokeWidth="2"
       />

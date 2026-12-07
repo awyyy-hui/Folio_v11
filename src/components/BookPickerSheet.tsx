@@ -100,7 +100,7 @@ export const BookPickerSheet: React.FC<BookPickerSheetProps> = ({
                   <div
                     className={`text-[14.5px] font-semibold truncate ${
                       active
-                        ? 'text-[#b3352b] dark:text-[#D96A54]'
+                        ? 'text-[#41546E] dark:text-[#8FA1B8]'
                         : 'text-[#161918] dark:text-[#EAECEB]'
                     }`}
                   >
@@ -117,7 +117,7 @@ export const BookPickerSheet: React.FC<BookPickerSheetProps> = ({
                 </span>
                 {active && (
                   <Check
-                    className="w-4 h-4 text-[#b3352b] dark:text-[#D96A54] shrink-0"
+                    className="w-4 h-4 text-[#41546E] dark:text-[#8FA1B8] shrink-0"
                     strokeWidth={2.4}
                   />
                 )}

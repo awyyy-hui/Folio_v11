@@ -56,7 +56,7 @@ export const AboutSheet: React.FC<AboutSheetProps> = ({ onClose, onNotify }) => 
         {/* Feedback */}
         <section className="px-5 py-4 space-y-2.5">
           <div className="flex items-center gap-2">
-            <Mail className="w-4 h-4 shrink-0 text-[#b3352b] dark:text-[#D96A54]" />
+            <Mail className="w-4 h-4 shrink-0 text-[#41546E] dark:text-[#8FA1B8]" />
             <h3 className="text-[13px] font-semibold text-[#161918] dark:text-[#EAECEB]">
               意见反馈
             </h3>
@@ -75,7 +75,7 @@ export const AboutSheet: React.FC<AboutSheetProps> = ({ onClose, onNotify }) => 
               type="button"
               onClick={() => void copyEmail()}
               aria-label="复制反馈邮箱"
-              className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-[#b3352b] dark:bg-[#B3352B] text-white text-[12px] font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
+              className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-[#41546E] dark:bg-[#41546E] text-white text-[12px] font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5" strokeWidth={2.6} />

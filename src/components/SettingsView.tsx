@@ -119,7 +119,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] transition-colors animate-page-enter">
+    <div className="min-h-dvh flex flex-col bg-[#F6F2E9] dark:bg-[#12151A] transition-colors animate-page-enter">
       {/* Frosted Sticky Top Bar */}
       <header className="sticky top-0 z-30 min-h-[52px] px-2.5 folio-glass-bar flex items-center gap-1">
         <button
@@ -130,7 +130,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="folio-section-title text-[17px] text-[#161C19] dark:text-[#EEF1EE] truncate">
+        <h1 className="folio-section-title text-[17px] text-[#262420] dark:text-[#EDEAE3] truncate">
           偏好设置
         </h1>
       </header>
@@ -292,7 +292,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               type="button"
               onClick={handleTestSpeech}
-              className="min-h-[44px] px-3 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] hover:bg-[#F3DAD5] dark:hover:bg-[#3A1712] text-xs font-semibold text-[#b3352b] dark:text-[#D96A54] flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              className="min-h-[44px] px-3 rounded-xl bg-[#E9EBEF] dark:bg-[#232A33] hover:bg-[#DDE1E7] dark:hover:bg-[#2E3742] text-xs font-semibold text-[#41546E] dark:text-[#8FA1B8] flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Volume2 className="w-3.5 h-3.5 shrink-0" />
               <span>试听</span>
@@ -350,7 +350,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     className={`min-h-[44px] px-1.5 rounded-xl text-xs whitespace-nowrap transition-colors ${
                       active
                         ? 'folio-cta-primary font-semibold'
-                        : 'bg-[#F2EFE7] dark:bg-white/[0.06] text-[#3A424A] dark:text-[#C5CDC9] hover:bg-[#E9E4D8] dark:hover:bg-white/[0.09]'
+                        : 'bg-[#F1EDE2] dark:bg-white/[0.06] text-[#3A424A] dark:text-[#C5CDC9] hover:bg-[#E9E4D8] dark:hover:bg-white/[0.09]'
                     }`}
                   >
                     {opt.label}
@@ -411,7 +411,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   className={`min-h-[44px] px-3 rounded-xl text-xs font-num whitespace-nowrap transition-colors ${
                     active
                       ? 'folio-cta-primary font-semibold'
-                      : 'bg-[#F2EFE7] dark:bg-white/[0.06] text-[#363D44] dark:text-[#C5CDC9] hover:bg-[#E9E4D8] dark:hover:bg-white/[0.09]'
+                      : 'bg-[#F1EDE2] dark:bg-white/[0.06] text-[#363D44] dark:text-[#C5CDC9] hover:bg-[#E9E4D8] dark:hover:bg-white/[0.09]'
                   }`}
                 >
                   {preset.label}（{preset.date}）
@@ -540,7 +540,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {preferences.examDate && daysToExam !== null && (
-            <div className="text-xs text-[#b3352b] dark:text-[#D96A54] font-medium font-num">
+            <div className="text-xs text-[#41546E] dark:text-[#8FA1B8] font-medium font-num">
               {daysToExam > 0
                 ? `距离 ${preferences.examDate} 还有 ${daysToExam} 天`
                 : daysToExam === 0
@@ -655,7 +655,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="确认重置词书进度"
-            className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#151B18] border-t sm:border border-black/[0.07] dark:border-white/[0.09] px-5 pt-5 pb-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-t-3xl sm:rounded-2xl bg-[#FFFDF9] dark:bg-[#181D24] border-t sm:border border-black/[0.07] dark:border-white/[0.09] px-5 pt-5 pb-6 shadow-2xl space-y-4"
           >
             <div className="flex items-start gap-3">
               <span className="w-10 h-10 rounded-xl bg-[#FDF0EE] dark:bg-[#321B1A] text-[#C53030] dark:text-[#F8B4B4] flex items-center justify-center shrink-0">

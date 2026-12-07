@@ -62,7 +62,7 @@ export const ExportSheet: React.FC<ExportSheetProps> = ({
           <button
             type="button"
             onClick={() => onOpenPrint('reference')}
-            className="w-full min-h-[48px] px-4 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] hover:bg-[#F3DAD5] dark:hover:bg-[#3A1712] text-[#b3352b] dark:text-[#D96A54] text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[48px] px-4 rounded-xl bg-[#E9EBEF] dark:bg-[#232A33] hover:bg-[#DDE1E7] dark:hover:bg-[#2E3742] text-[#41546E] dark:text-[#8FA1B8] text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
           >
             <FileText className="w-4 h-4 shrink-0" />
             <span>A4 对照打印版（双栏含释义）</span>

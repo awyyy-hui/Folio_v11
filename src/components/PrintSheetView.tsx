@@ -52,9 +52,9 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#F5F5F2] dark:bg-[#111312] print-shell">
+    <div className="min-h-dvh flex flex-col bg-[#F6F2E9] dark:bg-[#12151A] print-shell">
       {/* Screen-only Frosted Sticky Controls */}
-      <header className="no-print sticky top-0 z-30 pt-safe bg-[#F5F5F2]/88 dark:bg-[#111312]/88 backdrop-blur-xl border-b border-black/[0.05] dark:border-white/[0.06]">
+      <header className="no-print sticky top-0 z-30 pt-safe bg-[#F6F2E9]/88 dark:bg-[#12151A]/88 backdrop-blur-xl border-b border-black/[0.05] dark:border-white/[0.06]">
         <div className="min-h-[52px] px-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1 min-w-0">
             <button
@@ -84,7 +84,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
             <button
               type="button"
               onClick={handlePrint}
-              className="min-h-[44px] px-3 rounded-xl bg-[#b3352b] dark:bg-[#A93226] hover:bg-[#7A241B] text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[44px] px-3 rounded-xl bg-[#41546E] dark:bg-[#3A4C63] hover:bg-[#33445C] text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>打印 / PDF</span>
@@ -176,7 +176,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
                       <span key={sIdx}>
                         {sIdx > 0 && <span className="text-[#9FA6AE]">；</span>}
                         {seg.pos && (
-                          <span className="font-semibold text-[#b3352b] mr-0.5">
+                          <span className="font-semibold text-[#41546E] mr-0.5">
                             {seg.pos}
                           </span>
                         )}

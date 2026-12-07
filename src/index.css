@@ -44,19 +44,19 @@
       "ColorOS Sans", "PingFang SC",
       "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 
-    --folio-canvas: #F6F4EE;
-    --folio-desk: #E8E4DA;
+    --folio-canvas: #F6F2E9;
+    --folio-desk: #E9E5D8;
     --folio-surface: #FFFDF9;
-    --folio-surface-subtle: #F2EFE7;
-    --folio-ink: #161C19;
-    --folio-muted: #68605F;
-    --folio-pine: #B3352B;
-    --folio-pine-deep: #8E2A21;
+    --folio-surface-subtle: #F1EDE2;
+    --folio-ink: #262420;
+    --folio-muted: #6E6A61;
+    --folio-pine: #41546E;
+    --folio-pine-deep: #33445C;
     --folio-brass: #B87D2F;
     /* Bottom-tab colors, derived from --folio-pine / --folio-muted so the tab
        bar follows the theme token instead of hardcoded hex in BottomTabBar. */
-    --folio-tab-active: #B3352B;
-    --folio-tab-inactive: #6B6261;
+    --folio-tab-active: #41546E;
+    --folio-tab-inactive: #6E6A63;
   }
 
   html {
@@ -67,17 +67,17 @@
   }
 
   html.dark {
-    --folio-canvas: #0E1210;
-    --folio-desk: #080A09;
-    --folio-surface: #151B18;
-    --folio-surface-subtle: #1B221F;
-    --folio-ink: #EEF1EE;
-    --folio-muted: #A09593;
-    --folio-pine: #D96A54;
-    --folio-pine-deep: #7A241B;
+    --folio-canvas: #12151A;
+    --folio-desk: #0C0F13;
+    --folio-surface: #181D24;
+    --folio-surface-subtle: #1F2630;
+    --folio-ink: #EDEAE3;
+    --folio-muted: #9AA0A8;
+    --folio-pine: #8FA1B8;
+    --folio-pine-deep: #33445C;
     --folio-brass: #E6B971;
-    --folio-tab-active: #E0785F;
-    --folio-tab-inactive: #968b89;
+    --folio-tab-active: #93A5BB;
+    --folio-tab-inactive: #8B939C;
 
     background-color: var(--folio-desk);
     color: var(--folio-ink);
@@ -95,14 +95,14 @@
 .folio-studio-backdrop {
   background-color: #E7E3D9;
   background-image:
-    radial-gradient(62% 48% at 50% 0%, rgba(255, 252, 244, 0.85) 0%, rgba(231, 227, 217, 0) 70%),
-    radial-gradient(45% 40% at 85% 95%, rgba(71, 24, 17, 0.05) 0%, transparent 70%);
+    radial-gradient(62% 48% at 50% 0%, rgba(255, 252, 244, 0.85) 0%, rgba(233, 229, 216, 0) 70%),
+    radial-gradient(45% 40% at 85% 95%, rgba(38, 52, 70, 0.05) 0%, transparent 70%);
 }
 
 .dark .folio-studio-backdrop {
-  background-color: #080A09;
+  background-color: #0C0F13;
   background-image:
-    radial-gradient(58% 44% at 50% 0%, rgba(82, 37, 30, 0.18) 0%, rgba(8, 10, 9, 0) 68%),
+    radial-gradient(58% 44% at 50% 0%, rgba(51, 68, 92, 0.18) 0%, rgba(8, 10, 9, 0) 68%),
     radial-gradient(42% 38% at 20% 95%, rgba(230, 185, 113, 0.05) 0%, transparent 70%);
 }
 
@@ -110,8 +110,8 @@
 .folio-app-shell {
   background-color: var(--folio-canvas);
   box-shadow:
-    0 0 0 1px rgba(38, 22, 20, 0.06),
-    0 24px 80px -24px rgba(34, 18, 15, 0.18);
+    0 0 0 1px rgba(38, 36, 32, 0.06),
+    0 24px 80px -24px rgba(30, 32, 28, 0.18);
 }
 
 .dark .folio-app-shell {
@@ -175,15 +175,15 @@ html[data-word-font="sans"] .folio-word-text {
 /* Cotton-Paper Card Surface with Subtle Top Catchlight */
 .folio-card {
   background-color: #FFFDF9;
-  border: 1px solid rgba(38, 22, 20, 0.065);
+  border: 1px solid rgba(38, 36, 32, 0.065);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 1px 2px rgba(34, 18, 15, 0.035),
-    0 10px 24px -16px rgba(34, 18, 15, 0.10);
+    0 1px 2px rgba(30, 32, 28, 0.035),
+    0 10px 24px -16px rgba(30, 32, 28, 0.10);
 }
 
 .dark .folio-card {
-  background-color: #151B18;
+  background-color: #181D24;
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.045),
@@ -198,14 +198,14 @@ html[data-word-font="sans"] .folio-word-text {
    grows the bar instead of squeezing its content. */
 .folio-glass-bar {
   padding-top: env(safe-area-inset-top, 0px);
-  background-color: rgba(246, 244, 238, 0.86);
+  background-color: rgba(246, 242, 233, 0.86);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgba(38, 22, 20, 0.06);
+  border-bottom: 1px solid rgba(38, 36, 32, 0.06);
 }
 
 .dark .folio-glass-bar {
-  background-color: rgba(14, 18, 16, 0.86);
+  background-color: rgba(12, 15, 19, 0.86);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
@@ -214,15 +214,15 @@ html[data-word-font="sans"] .folio-word-text {
   background-color: rgba(255, 253, 249, 0.88);
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
-  border: 1px solid rgba(38, 22, 20, 0.08);
+  border: 1px solid rgba(38, 36, 32, 0.08);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 12px 32px -12px rgba(34, 18, 15, 0.18),
-    0 2px 6px rgba(34, 18, 15, 0.06);
+    0 12px 32px -12px rgba(30, 32, 28, 0.18),
+    0 2px 6px rgba(30, 32, 28, 0.06);
 }
 
 .dark .folio-dock {
-  background-color: rgba(21, 27, 24, 0.88);
+  background-color: rgba(18, 21, 26, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -231,10 +231,10 @@ html[data-word-font="sans"] .folio-word-text {
 
 /* Unified Segmented Control Track & Active Thumb */
 .folio-segment-track {
-  background-color: rgba(38, 22, 20, 0.055);
+  background-color: rgba(38, 36, 32, 0.055);
   border-radius: 16px;
   padding: 3px;
-  box-shadow: inset 0 1px 2px rgba(34, 18, 15, 0.04);
+  box-shadow: inset 0 1px 2px rgba(30, 32, 28, 0.04);
 }
 
 .dark .folio-segment-track {
@@ -246,8 +246,8 @@ html[data-word-font="sans"] .folio-word-text {
   background-color: #FFFDF9;
   border-radius: 13px;
   box-shadow:
-    0 1px 3px rgba(34, 18, 15, 0.09),
-    0 3px 10px -4px rgba(34, 18, 15, 0.08),
+    0 1px 3px rgba(30, 32, 28, 0.09),
+    0 3px 10px -4px rgba(30, 32, 28, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
@@ -259,38 +259,38 @@ html[data-word-font="sans"] .folio-word-text {
     0 2px 8px rgba(0, 0, 0, 0.36);
 }
 
-/* Cinnabar Primary CTA */
+/* Ink Primary CTA: restrained paper-and-ink button, no saturated color wash */
 .folio-cta-primary {
-  background: linear-gradient(180deg, #C23A2E 0%, #9E2F24 100%);
+  background: linear-gradient(180deg, #322E29 0%, #262420 100%);
   color: #FFFDF9;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 10px 24px -10px rgba(58, 20, 14, 0.56);
+    0 10px 24px -10px rgba(30, 28, 25, 0.56);
 }
 
 .folio-cta-primary:hover {
-  background: linear-gradient(180deg, #A93226 0%, #7A241B 100%);
+  background: linear-gradient(180deg, #1B1917 0%, #141210 100%);
 }
 
 .dark .folio-cta-primary {
-  background: linear-gradient(180deg, #C65A45 0%, #A93226 100%);
-  color: #F6FBF8;
+  background: linear-gradient(180deg, #F2EEE5 0%, #EDEAE3 100%);
+  color: #12151A;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 10px 24px -10px rgba(0, 0, 0, 0.65);
 }
 
 .dark .folio-cta-primary:hover {
-  background: linear-gradient(180deg, #D96A54 0%, #B3352B 100%);
+  background: linear-gradient(180deg, #E2DCCF 0%, #D8D2C4 100%);
 }
 
 /* Warm Porcelain Ivory CTA for Dark Hardcover Plates */
 .folio-cta-ivory {
   background: linear-gradient(180deg, #FFFDF9 0%, #F4EFE4 100%);
-  color: #7A241B;
+  color: #33445C;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 10px 24px -10px rgba(18, 6, 4, 0.52);
+    0 10px 24px -10px rgba(24, 28, 36, 0.52);
 }
 
 .folio-cta-ivory:hover {
@@ -300,11 +300,11 @@ html[data-word-font="sans"] .folio-word-text {
 /* Translucent Vellum Tracing-Paper Veil for Masked Meanings */
 .folio-mask-grain {
   background-image:
-    linear-gradient(135deg, rgba(246, 244, 238, 0.42) 0%, rgba(255, 253, 249, 0.16) 50%, rgba(235, 231, 221, 0.34) 100%),
+    linear-gradient(135deg, rgba(246, 242, 233, 0.42) 0%, rgba(255, 253, 249, 0.16) 50%, rgba(238, 234, 224, 0.34) 100%),
     repeating-linear-gradient(
       135deg,
-      rgba(71, 24, 17, 0.026) 0px,
-      rgba(71, 24, 17, 0.026) 1px,
+      rgba(38, 52, 70, 0.026) 0px,
+      rgba(38, 52, 70, 0.026) 1px,
       transparent 1px,
       transparent 9px
     );
@@ -312,7 +312,7 @@ html[data-word-font="sans"] .folio-word-text {
 
 .dark .folio-mask-grain {
   background-image:
-    linear-gradient(135deg, rgba(21, 27, 24, 0.48) 0%, rgba(39, 31, 30, 0.22) 50%, rgba(16, 21, 19, 0.44) 100%),
+    linear-gradient(135deg, rgba(18, 21, 26, 0.48) 0%, rgba(35, 38, 44, 0.22) 50%, rgba(12, 15, 19, 0.44) 100%),
     repeating-linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.022) 0px,
@@ -340,7 +340,7 @@ html[data-font-size="large"] .folio-meaning-clamp {
 .folio-book-cover {
   background:
     radial-gradient(120% 95% at 96% 2%, rgba(230, 185, 113, 0.16) 0%, rgba(223, 172, 164, 0.08) 38%, rgba(223, 172, 164, 0) 64%),
-    linear-gradient(155deg, #A93226 0%, #7A241B 52%, #4A130C 100%);
+    linear-gradient(155deg, #3A4C63 0%, #33445C 52%, #4A130C 100%);
   box-shadow:
     0 20px 44px -18px rgba(38, 13, 9, 0.58),
     0 2px 6px rgba(38, 13, 9, 0.18),

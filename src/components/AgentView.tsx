@@ -119,7 +119,7 @@ function getPendingPassage(profile: AgentProfile): AgentPassage | null {
 const TAG_STYLES: Record<AgentErrorTag, string> = {
   V: 'bg-[#FDF0EE] dark:bg-[#351D1B] text-[#B42318] dark:text-[#F49C96]',
   C: 'bg-[#FBF2E6] dark:bg-[#2F2316] text-[#8A5A1A] dark:text-[#E5B067]',
-  S: 'bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#D96A54]',
+  S: 'bg-[#E9EBEF] dark:bg-[#232A33] text-[#41546E] dark:text-[#8FA1B8]',
   N: 'bg-[#EAF0F7] dark:bg-[#1A2530] text-[#28506F] dark:text-[#8FBBDD]',
   O: 'bg-[#F1EEF8] dark:bg-[#241F31] text-[#4B3A78] dark:text-[#B7A6E8]',
   R: 'bg-[#EEF5EC] dark:bg-[#2A1D1B] text-[#6B3D36] dark:text-[#CFA19A]',

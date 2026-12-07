@@ -110,7 +110,7 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
             <span
               className={`text-[10.5px] leading-tight ${
                 m.achieved
-                  ? 'font-semibold text-[#161C19] dark:text-[#EEF1EE]'
+                  ? 'font-semibold text-[#262420] dark:text-[#EDEAE3]'
                   : 'font-medium text-[#867D7C] dark:text-[#877E7D]'
               }`}
             >
@@ -121,7 +121,7 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
                 className={`h-full rounded-full transition-[width,background-color] duration-300 ${
                   m.achieved
                     ? 'bg-[#B87D2F] dark:bg-[#E6B971]'
-                    : 'bg-[#b3352b]/55 dark:bg-[#D96A54]/55'
+                    : 'bg-[#41546E]/55 dark:bg-[#8FA1B8]/55'
                 }`}
                 style={{ width: `${Math.round(m.ratio * 100)}%` }}
               />

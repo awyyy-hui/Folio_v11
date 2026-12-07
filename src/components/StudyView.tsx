@@ -172,7 +172,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
   return (
     <div
-      className="min-h-dvh flex flex-col bg-[#F6F4EE] dark:bg-[#0E1210] transition-colors animate-page-enter"
+      className="min-h-dvh flex flex-col bg-[#F6F2E9] dark:bg-[#12151A] transition-colors animate-page-enter"
       onClick={() => {
         if (openSwipeWordId !== null) setOpenSwipeWordId(null);
       }}
@@ -190,7 +190,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
               <ArrowLeft className="w-[19px] h-[19px]" />
             </button>
             <div className="min-w-0 flex flex-col justify-center">
-              <h1 className="font-display text-[18.5px] font-semibold tracking-[-0.02em] text-[#161C19] dark:text-[#EEF1EE] whitespace-nowrap leading-tight">
+              <h1 className="font-display text-[18.5px] font-semibold tracking-[-0.02em] text-[#262420] dark:text-[#EDEAE3] whitespace-nowrap leading-tight">
                 List {list.listNumber}
               </h1>
               <span className="text-[11px] text-[#6E6564] dark:text-[#9B908E] truncate font-num leading-tight mt-0.5">
@@ -211,7 +211,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                 )
               }
               aria-label={`开始 List ${list.listNumber} 快速自测`}
-              className="min-h-[44px] min-w-[44px] px-2.5 max-[379px]:px-1.5 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] border border-[#b3352b]/10 dark:border-[#D96A54]/16 hover:bg-[#EEE1DF] dark:hover:bg-[#3D2521] text-xs font-semibold text-[#b3352b] dark:text-[#E0785F] flex items-center justify-center gap-1 whitespace-nowrap transition-colors"
+              className="min-h-[44px] min-w-[44px] px-2.5 max-[379px]:px-1.5 rounded-xl bg-[#E9EBEF] dark:bg-[#232A33] border border-[#41546E]/10 dark:border-[#8FA1B8]/16 hover:bg-[#EEE1DF] dark:hover:bg-[#3D2521] text-xs font-semibold text-[#41546E] dark:text-[#93A5BB] flex items-center justify-center gap-1 whitespace-nowrap transition-colors"
             >
               <ClipboardCheck className="w-3.5 h-3.5 shrink-0" />
               <span className="max-[379px]:hidden">自测</span>
@@ -234,7 +234,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
               onClick={() => onExportList(list)}
               aria-label="导出或打印当前 List"
               title={`导出 / 打印 List ${list.listNumber}`}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#5B5352] dark:text-[#A79D9C] hover:text-[#b3352b] dark:hover:text-[#E0785F] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#5B5352] dark:text-[#A79D9C] hover:text-[#41546E] dark:hover:text-[#93A5BB] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
             >
               <Download className="w-[16px] h-[16px]" />
             </button>
@@ -254,8 +254,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
               onClick={() => handleSortClick('default')}
               className={`relative z-10 min-h-[40px] px-2 text-xs whitespace-nowrap rounded-[13px] transition-colors ${
                 sortMode === 'default'
-                  ? 'text-[#161C19] dark:text-[#EEF1EE] font-semibold'
-                  : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#161C19] dark:hover:text-[#EEF1EE]'
+                  ? 'text-[#262420] dark:text-[#EDEAE3] font-semibold'
+                  : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#262420] dark:hover:text-[#EDEAE3]'
               }`}
             >
               {sortMode === 'default' && (
@@ -274,8 +274,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
               onClick={() => handleSortClick('shuffle')}
               className={`relative z-10 min-h-[40px] px-2 text-xs whitespace-nowrap inline-flex items-center justify-center gap-1 rounded-[13px] transition-colors ${
                 sortMode === 'shuffle'
-                  ? 'text-[#b3352b] dark:text-[#E0785F] font-semibold'
-                  : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#161C19] dark:hover:text-[#EEF1EE]'
+                  ? 'text-[#41546E] dark:text-[#93A5BB] font-semibold'
+                  : 'text-[#6B6362] dark:text-[#9B908E] hover:text-[#262420] dark:hover:text-[#EDEAE3]'
               }`}
             >
               {sortMode === 'shuffle' && (
@@ -300,8 +300,8 @@ export const StudyView: React.FC<StudyViewProps> = ({
             aria-label={allVisibleRevealed ? '隐藏本组全部释义' : '显示本组全部释义'}
             className={`min-h-[44px] px-2.5 rounded-xl text-xs font-medium inline-flex items-center gap-1 whitespace-nowrap shrink-0 border transition-colors ${
               allVisibleRevealed
-                ? 'bg-[#F9E9E5] dark:bg-[#2E1512] border-[#b3352b]/15 dark:border-[#D96A54]/22 text-[#b3352b] dark:text-[#E0785F]'
-                : 'bg-[#FFFDF9] dark:bg-[#161D1A] border-black/[0.06] dark:border-white/[0.08] text-[#5F5655] dark:text-[#A49A98] hover:text-[#161C19] dark:hover:text-[#EEF1EE]'
+                ? 'bg-[#E9EBEF] dark:bg-[#232A33] border-[#41546E]/15 dark:border-[#8FA1B8]/22 text-[#41546E] dark:text-[#93A5BB]'
+                : 'bg-[#FFFDF9] dark:bg-[#161D1A] border-black/[0.06] dark:border-white/[0.08] text-[#5F5655] dark:text-[#A49A98] hover:text-[#262420] dark:hover:text-[#EDEAE3]'
             }`}
           >
             {allVisibleRevealed ? (
@@ -314,7 +314,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
 
           <span className="text-[11.5px] text-[#6E6564] dark:text-[#9B908E] whitespace-nowrap shrink-0 font-num">
             掌握{' '}
-            <strong className="font-semibold text-[#b3352b] dark:text-[#E0785F]">
+            <strong className="font-semibold text-[#41546E] dark:text-[#93A5BB]">
               {masteredWords.length}/{listWords.length}
             </strong>
           </span>
@@ -326,7 +326,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
             initial={false}
             animate={{ scaleX: masteryPct / 100 }}
             transition={{ type: 'spring', stiffness: 280, damping: 32 }}
-            className="h-full origin-left bg-gradient-to-r from-[#b3352b] via-[#6B271C] to-[#C8923E] dark:from-[#9A483B] dark:via-[#D96A54] dark:to-[#E6B971]"
+            className="h-full origin-left bg-gradient-to-r from-[#41546E] via-[#6B271C] to-[#C8923E] dark:from-[#7C8DA6] dark:via-[#8FA1B8] dark:to-[#E6B971]"
           />
         </div>
       </header>
@@ -334,7 +334,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
       {/* Elevated Word List Stream */}
       <main className="flex-1 px-2.5 pt-2.5">
         {showTip && (
-          <div className="mb-2.5 px-3.5 py-2 rounded-2xl bg-[#F5EDEC] dark:bg-[#271816] border border-[#b3352b]/10 dark:border-[#D96A54]/14 text-[11.5px] text-[#4D1E17] dark:text-[#D4A29A] flex items-center justify-between gap-2">
+          <div className="mb-2.5 px-3.5 py-2 rounded-2xl bg-[#F5EDEC] dark:bg-[#271816] border border-[#41546E]/10 dark:border-[#8FA1B8]/14 text-[11.5px] text-[#4D1E17] dark:text-[#D4A29A] flex items-center justify-between gap-2">
             <span>
               点开释义会自动发音；显义后点单词可重听并 +1。左划或点圆形数字可调整熟记度。
             </span>
@@ -419,19 +419,19 @@ export const StudyView: React.FC<StudyViewProps> = ({
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full bg-[#b3352b]/[0.07] dark:bg-[#D96A54]/[0.09] blur-2xl"
+                className="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full bg-[#41546E]/[0.07] dark:bg-[#8FA1B8]/[0.09] blur-2xl"
               />
 
               <div className="relative flex items-start gap-3.5">
                 <span aria-hidden="true" className="relative mt-0.5 shrink-0">
                   {isFirstCompletion && (
                     <>
-                      <span className="folio-celebrate-halo absolute inset-0 rounded-full border-2 border-[#A7584C] dark:border-[#D08478]" />
+                      <span className="folio-celebrate-halo absolute inset-0 rounded-full border-2 border-[#5C6E7C] dark:border-[#8FA1B8]" />
                       <Sparkles className="folio-celebrate-spark absolute -right-2.5 -top-2.5 z-10 size-5 text-[#B87D2F] dark:text-[#E6B971]" />
                     </>
                   )}
                   <span
-                    className={`relative flex size-12 items-center justify-center rounded-2xl bg-[#F9E9E5] text-[#b3352b] dark:bg-[#2E1512] dark:text-[#E0785F] border border-[#b3352b]/10 dark:border-[#D96A54]/16 ${
+                    className={`relative flex size-12 items-center justify-center rounded-2xl bg-[#E9EBEF] text-[#41546E] dark:bg-[#232A33] dark:text-[#93A5BB] border border-[#41546E]/10 dark:border-[#8FA1B8]/16 ${
                       isFirstCompletion ? 'folio-celebrate-badge' : ''
                     }`}
                   >
@@ -446,7 +446,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                   <h2
                     ref={completionHeading}
                     tabIndex={-1}
-                    className="font-display text-[16.5px] font-semibold text-[#161C19] dark:text-[#EEF1EE]"
+                    className="font-display text-[16.5px] font-semibold text-[#262420] dark:text-[#EDEAE3]"
                   >
                     {isFirstCompletion
                       ? `新词打卡成功！已学 ${listWords.length} 个新词`
@@ -459,7 +459,7 @@ export const StudyView: React.FC<StudyViewProps> = ({
                             : '还没到下次复习日'}
                   </h2>
                   {nextScheduleText && (
-                    <p className="mt-1.5 text-xs font-medium text-[#b3352b] dark:text-[#E0785F] font-num">
+                    <p className="mt-1.5 text-xs font-medium text-[#41546E] dark:text-[#93A5BB] font-num">
                       {nextScheduleText}
                     </p>
                   )}
