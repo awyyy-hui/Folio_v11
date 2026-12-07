@@ -3,7 +3,6 @@ package com.folio.kaoyan;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
-import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -147,7 +146,10 @@ public class FolioTtsPlugin extends Plugin implements TextToSpeech.OnInitListene
      */
     @PluginMethod
     public void openTtsSettings(PluginCall call) {
-        Intent intent = new Intent(Settings.ACTION_TEXT_TO_SPEECH_SETTINGS);
+        // NOTE: there is no Settings.ACTION_TEXT_TO_SPEECH_SETTINGS constant
+        // in the Android SDK (run #4 failed to compile on it), so the TTS
+        // settings screen is opened by its action string instead.
+        Intent intent = new Intent("android.settings.TEXT_TO_SPEECH_SETTINGS");
         PackageManager pm = getActivity().getPackageManager();
         if (pm.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY) == null) {
             call.reject("系统没有可用的语音设置页面");
