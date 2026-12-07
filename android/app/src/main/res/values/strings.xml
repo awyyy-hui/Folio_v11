@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Folio</string>
-    <string name="title_activity_main">Folio</string>
-    <string name="package_name">com.folio.kaoyan</string>
-    <string name="custom_url_scheme">com.folio.kaoyan</string>
+    <string name="app_name">Folio v11</string>
+    <string name="title_activity_main">Folio v11</string>
+    <string name="package_name">com.folio.kaoyan.v11</string>
+    <string name="custom_url_scheme">com.folio.kaoyan.v11</string>
 </resources>

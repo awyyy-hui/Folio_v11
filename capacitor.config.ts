@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.folio.kaoyan',
+  appId: 'com.folio.kaoyan.v11',
   appName: 'Folio',
   webDir: 'dist',
   server: {

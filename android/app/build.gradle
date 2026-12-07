@@ -11,7 +11,7 @@ android {
     namespace = "com.folio.kaoyan"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.folio.kaoyan"
+        applicationId "com.folio.kaoyan.v11"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 3
         versionName "1.0.2"
