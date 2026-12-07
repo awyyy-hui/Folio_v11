@@ -40,12 +40,17 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      # NOTE: do not use android-actions/setup-android here. v3 fails on this
+      # repo's runner image: it asks sdkmanager to install the obsolete
+      # "tools" package (gone from the public repo) and its license prompt
+      # gets "N" in non-interactive mode, so sdkmanager exits 1 before any
+      # build step runs (run #1, 2026-12-07). The runner image already ships
+      # cmdline-tools, so accept the licenses and install the packages
+      # directly.
       - name: Set up Android SDK (API 36)
-        uses: android-actions/setup-android@v3
-        with:
-          api-level: 36
-          build-tools: 36.0.0
-          target: default
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Install dependencies
         # No lockfile is committed (pnpm project without pnpm-lock.yaml);
