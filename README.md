@@ -4,6 +4,15 @@
 
 底部导航固定为四个页面：刷词、词表、教练、我的。复习日历不再是独立 tab，改由首页「本周节奏」卡片进入，页面左上角可返回首页。
 
+## 更新日志
+
+### 2026-12-06 · P0：OPPO/ColorOS 适配 + UI 打磨 + 性能
+
+- **OPPO/ColorOS 适配**：`viewport-fit=cover` + 安全区（挖孔屏/手势导航不再顶住顶栏和底部导航）；状态栏/导航栏改为透明、由 EdgeToEdge 接管，深色模式不再冲突；中文字体回落链加入 OPPO Sans / ColorOS Sans；词行左滑在屏幕左右 24px 边缘内让给系统返回手势；TTS 缺英文语音包时提示去系统设置安装。
+- **UI**：底部导航字号 10.5px → 11px，颜色收进 `--folio-tab-active/inactive` 主题 token；`transition-all` 残留清零。
+- **性能**：教练/自测/打印/日历/设置页懒加载，vendor 单独分包；学习进度写盘 400ms 防抖合并，切后台时立即落盘。
+- 构建：新增 `.github/workflows/android-debug.yml`，推 main 后由 GitHub Actions 自动打 debug APK 并发 Release（本地云电脑跑 Gradle 会失败，见下）。
+
 ## 本地运行
 
 **环境要求：** Node.js 20+
@@ -103,5 +112,6 @@ pnpm android:apk      # 产出 android/app/build/outputs/apk/debug/app-debug.apk
 说明：
 - Android 版本使用 `VITE_AI_DIRECT=true`，AI 请求由 WebView 直连 DeepSeek（DeepSeek 已支持 CORS），无需自建服务器。
 - 发布版需在 `android/app/build.gradle` 配置签名后执行 `./gradlew assembleRelease`。
-- 调试包可直接安装：`adb install -r release/Folio-1.0.3-debug.apk`（仓库内已生成一份）。
+- **推荐直接拿现成的包**：推 main 后 GitHub Actions 会自动构建并发布到 [Releases](https://github.com/awyyy-hui/Folio_v11/releases)，下载 `app-debug.apk` 安装即可（首次安装需允许浏览器/文件应用“安装未知应用”）。
+- 注意：项目声明 `compileSdk/targetSdk = 37`，但 Google 公开 SDK 仓库目前最高只有 API 36，CI 会在构建时临时把 37 改成 36（仅构建机上改，不改仓库代码），应用本身用不到 API 37 的新接口。
 - 支持深链直达页面：`index.html?view=agent|calendar|allWords|profile`。
