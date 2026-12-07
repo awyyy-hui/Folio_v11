@@ -206,15 +206,15 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 onClick={() => setAutoAdvance((v) => !v)}
                 className={`min-h-[44px] px-2.5 rounded-xl text-[11px] font-medium flex items-center gap-1 transition-colors whitespace-nowrap ${
                   autoAdvance
-                    ? 'bg-[#EAF4EF] dark:bg-[#192F26] text-[#114736] dark:text-[#74D5AA]'
-                    : 'bg-black/[0.045] dark:bg-white/[0.06] text-[#6B746F] dark:text-[#8A9490]'
+                    ? 'bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#E0785F]'
+                    : 'bg-black/[0.045] dark:bg-white/[0.06] text-[#746C6B] dark:text-[#948B8A]'
                 }`}
               >
                 <Zap className="w-3 h-3 shrink-0" />
                 <span>{autoAdvance ? '答对自切' : '手动切题'}</span>
               </button>
             )}
-            <span className="text-xs font-num font-semibold text-[#5C6661] dark:text-[#98A49E]">
+            <span className="text-xs font-num font-semibold text-[#665D5C] dark:text-[#A49A98]">
               {currentIndex + 1} / {questions.length}
             </span>
           </div>
@@ -242,10 +242,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 <h2 className="font-display text-[21px] font-semibold tracking-[-0.02em] text-[#161C19] dark:text-[#EEF1EE]">
                   考研词汇笔试自测
                 </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#68726D] dark:text-[#8E9B95]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#726968] dark:text-[#9B908E]">
                   聚焦考研阅读与写作需求：答对熟记度 +1，答错自动 -1 并归入错词汇总。
                 </p>
-                <div className="mt-2.5 text-xs text-[#555F5A] dark:text-[#9CA8A2] font-num">
+                <div className="mt-2.5 text-xs text-[#5F5655] dark:text-[#A89E9C] font-num">
                   {bookMeta.shortName} · {sourceTitle} · 共 {targetWords.length} 词
                 </div>
               </div>
@@ -263,28 +263,28 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     onClick={() => setMode('choice')}
                     className={`min-h-[92px] p-3.5 rounded-2xl text-left flex flex-col justify-between transition-[background-color,box-shadow] ${
                       mode === 'choice'
-                        ? 'bg-[#EAF4EF] dark:bg-[#182E25] ring-1.5 ring-[#114736] dark:ring-[#6BD0A3] shadow-[0_6px_16px_-10px_rgba(17,71,54,0.3)]'
+                        ? 'bg-[#F9E9E5] dark:bg-[#2E1512] ring-1.5 ring-[#b3352b] dark:ring-[#D96A54] shadow-[0_6px_16px_-10px_rgba(71, 24, 17, 0.3)]'
                         : 'bg-[#F3F0E8] dark:bg-white/[0.04] hover:bg-[#ECE8DD] dark:hover:bg-white/[0.07]'
                     }`}
                   >
                     <BookOpenCheck
                       className={`w-5 h-5 ${
                         mode === 'choice'
-                          ? 'text-[#114736] dark:text-[#74D5AA]'
-                          : 'text-[#646E69] dark:text-[#8A9490]'
+                          ? 'text-[#b3352b] dark:text-[#E0785F]'
+                          : 'text-[#6E6564] dark:text-[#948B8A]'
                       }`}
                     />
                     <div>
                       <div
                         className={`text-sm font-semibold ${
                           mode === 'choice'
-                            ? 'text-[#0E3B2D] dark:text-[#A8E6CA]'
+                            ? 'text-[#3B140E] dark:text-[#E6B0A8]'
                             : 'text-[#161C19] dark:text-[#EEF1EE]'
                         }`}
                       >
                         看英选义
                       </div>
-                      <div className="mt-0.5 text-[11px] text-[#646E69] dark:text-[#8E9B95]">
+                      <div className="mt-0.5 text-[11px] text-[#6E6564] dark:text-[#9B908E]">
                         阅读速认四选一
                       </div>
                     </div>
@@ -297,28 +297,28 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     onClick={() => setMode('spelling')}
                     className={`min-h-[92px] p-3.5 rounded-2xl text-left flex flex-col justify-between transition-[background-color,box-shadow] ${
                       mode === 'spelling'
-                        ? 'bg-[#EAF4EF] dark:bg-[#182E25] ring-1.5 ring-[#114736] dark:ring-[#6BD0A3] shadow-[0_6px_16px_-10px_rgba(17,71,54,0.3)]'
+                        ? 'bg-[#F9E9E5] dark:bg-[#2E1512] ring-1.5 ring-[#b3352b] dark:ring-[#D96A54] shadow-[0_6px_16px_-10px_rgba(71, 24, 17, 0.3)]'
                         : 'bg-[#F3F0E8] dark:bg-white/[0.04] hover:bg-[#ECE8DD] dark:hover:bg-white/[0.07]'
                     }`}
                   >
                     <PenTool
                       className={`w-5 h-5 ${
                         mode === 'spelling'
-                          ? 'text-[#114736] dark:text-[#74D5AA]'
-                          : 'text-[#646E69] dark:text-[#8A9490]'
+                          ? 'text-[#b3352b] dark:text-[#E0785F]'
+                          : 'text-[#6E6564] dark:text-[#948B8A]'
                       }`}
                     />
                     <div>
                       <div
                         className={`text-sm font-semibold ${
                           mode === 'spelling'
-                            ? 'text-[#0E3B2D] dark:text-[#A8E6CA]'
+                            ? 'text-[#3B140E] dark:text-[#E6B0A8]'
                             : 'text-[#161C19] dark:text-[#EEF1EE]'
                         }`}
                       >
                         看中拼英
                       </div>
-                      <div className="mt-0.5 text-[11px] text-[#646E69] dark:text-[#8E9B95]">
+                      <div className="mt-0.5 text-[11px] text-[#6E6564] dark:text-[#9B908E]">
                         写作精准拼写
                       </div>
                     </div>
@@ -372,7 +372,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     <div className="text-xs font-semibold text-[#28302C] dark:text-[#D5DDD9]">
                       答对自动切下一题
                     </div>
-                    <div className="text-[11px] text-[#737D78] dark:text-[#8E9A94] mt-0.5">
+                    <div className="text-[11px] text-[#7D7473] dark:text-[#9A908E] mt-0.5">
                       答错时仍保持停顿以便核对释义
                     </div>
                   </div>
@@ -384,7 +384,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     onClick={() => setAutoAdvance((v) => !v)}
                     className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
                       autoAdvance
-                        ? 'bg-[#114736] dark:bg-[#2F8564]'
+                        ? 'bg-[#b3352b] dark:bg-[#853A2F]'
                         : 'bg-black/[0.15] dark:bg-white/[0.16]'
                     }`}
                   >
@@ -418,7 +418,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     width: `${Math.round(((currentIndex + 1) / questions.length) * 100)}%`,
                   }}
                   transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#114736] to-[#2B8261] dark:from-[#3B9A73] dark:to-[#6BD0A3]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#b3352b] to-[#82372B] dark:from-[#9A483B] dark:to-[#D96A54]"
                 />
               </div>
 
@@ -433,7 +433,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 >
                   {/* Word Prompt Card */}
                   <div className="folio-card rounded-[24px] p-5 space-y-3">
-                    <div className="flex items-center justify-between text-xs text-[#7C8580] dark:text-[#8E9A94]">
+                    <div className="flex items-center justify-between text-xs text-[#857D7C] dark:text-[#9A908E]">
                       <span>
                         {mode === 'choice' ? '请选择对应的中文释义' : '请根据释义拼写英文单词'}
                       </span>
@@ -455,7 +455,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                           whileTap={{ scale: 0.95 }}
                           onClick={() => handlePronounce(currentQuestion.word.word)}
                           aria-label={`朗读 ${currentQuestion.word.word}`}
-                          className="min-h-[44px] px-3.5 rounded-xl bg-[#F3F0E8] dark:bg-white/[0.06] hover:bg-[#EAF4EF] dark:hover:bg-[#192F26] text-xs font-medium text-[#525B56] dark:text-[#98A49E] hover:text-[#114736] dark:hover:text-[#74D5AA] flex items-center gap-1.5 transition-colors"
+                          className="min-h-[44px] px-3.5 rounded-xl bg-[#F3F0E8] dark:bg-white/[0.06] hover:bg-[#F9E9E5] dark:hover:bg-[#2E1512] text-xs font-medium text-[#5B5352] dark:text-[#A49A98] hover:text-[#b3352b] dark:hover:text-[#E0785F] flex items-center gap-1.5 transition-colors"
                         >
                           <Volume2 className="w-3.5 h-3.5" />
                           <span>朗读发音</span>
@@ -466,9 +466,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
                         <div className="text-[16px] leading-relaxed text-[#161C19] dark:text-[#EEF1EE]">
                           {parseMeaningSegments(currentQuestion.word.meaning).map((seg, idx) => (
                             <span key={idx}>
-                              {idx > 0 && <span className="text-[#9AA39E] dark:text-[#5F6965]">；</span>}
+                              {idx > 0 && <span className="text-[#A39B9A] dark:text-[#69605F]">；</span>}
                               {seg.pos && (
-                                <span className="italic font-semibold text-[#135B44] dark:text-[#74D5AA] mr-1">
+                                <span className="italic font-semibold text-[#5B1D13] dark:text-[#E0785F] mr-1">
                                   {seg.pos}
                                 </span>
                               )}
@@ -478,7 +478,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                         </div>
 
                         <div className="flex items-center justify-between pt-1">
-                          <span className="text-xs text-[#78827D] dark:text-[#8E9A94] font-num">
+                          <span className="text-xs text-[#827978] dark:text-[#9A908E] font-num">
                             {currentQuestion.word.word.length} 个字母
                             {showSpellingHint
                               ? ` · 提示：${buildSpellingHint(currentQuestion.word.word)}`
@@ -488,7 +488,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                             <button
                               type="button"
                               onClick={() => setShowSpellingHint(true)}
-                              className="min-h-[44px] px-3 rounded-xl bg-[#EAF4EF] dark:bg-[#192F26] text-xs font-semibold text-[#114736] dark:text-[#74D5AA] flex items-center gap-1 transition-colors"
+                              className="min-h-[44px] px-3 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] text-xs font-semibold text-[#b3352b] dark:text-[#E0785F] flex items-center gap-1 transition-colors"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>首尾提示</span>
@@ -509,13 +509,15 @@ export const QuizView: React.FC<QuizViewProps> = ({
                         let cardStyle =
                           'folio-card hover:bg-[#FFFFFF] dark:hover:bg-[#1B221F] text-[#161C19] dark:text-[#E8EDE9]';
                         let badgeStyle =
-                          'bg-[#F2EFE7] dark:bg-white/[0.08] text-[#58625D] dark:text-[#98A49E]';
-                        let posColor = 'text-[#135B44] dark:text-[#74D5AA]';
+                          'bg-[#F2EFE7] dark:bg-white/[0.08] text-[#625958] dark:text-[#A49A98]';
+                        let posColor = 'text-[#5B1D13] dark:text-[#E0785F]';
 
                         if (showTruth) {
+                          // 语义色例外：答对反馈保留克制绿，与答错红（#C53030）和
+                          // 品牌朱砂区分开；若改成朱砂，答对/答错将无法分辨。
                           if (opt.isCorrect) {
                             cardStyle =
-                              'bg-[#EAF4EE] dark:bg-[#172D23] ring-1.5 ring-[#114736] dark:ring-[#6BD0A3] text-[#0D392B] dark:text-[#A8E6CA] font-medium';
+                              'bg-[#EAF4EF] dark:bg-[#172D23] ring-1.5 ring-[#114736] dark:ring-[#6BD0A3] text-[#0D392B] dark:text-[#A8E6CA] font-medium';
                             badgeStyle =
                               'bg-[#114736] dark:bg-[#6BD0A3] text-white dark:text-[#0D2119]';
                             posColor = 'text-[#0D392B] dark:text-[#8CE0BA]';
@@ -527,8 +529,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
                             posColor = 'text-[#8E1C1C] dark:text-[#F8B4B4]';
                           } else {
                             cardStyle =
-                              'bg-[#FFFDF9]/55 dark:bg-[#151B18]/50 border border-black/[0.04] dark:border-white/[0.04] text-[#8E969E] dark:text-[#5F6965]';
-                            posColor = 'text-[#8E969E] dark:text-[#5F6965]';
+                              'bg-[#FFFDF9]/55 dark:bg-[#151B18]/50 border border-black/[0.04] dark:border-white/[0.04] text-[#8E969E] dark:text-[#69605F]';
+                            posColor = 'text-[#8E969E] dark:text-[#69605F]';
                           }
                         }
 
@@ -568,7 +570,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 aria-hidden="true"
-                                className="w-4 h-4 shrink-0 mt-1 text-[#114736] dark:text-[#74D5AA]"
+                                className="w-4 h-4 shrink-0 mt-1 text-[#b3352b] dark:text-[#E0785F]"
                               >
                                 <path
                                   d="M5 12.5L9.8 17.2L19 7.8"
@@ -603,7 +605,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                         value={spellingInput}
                         onChange={(e) => setSpellingInput(e.target.value)}
                         placeholder="输入英文单词拼写…"
-                        className="w-full min-h-[54px] px-4 rounded-2xl folio-card text-[18px] font-semibold tracking-wide text-[#161C19] dark:text-[#F2F5F3] placeholder:font-normal placeholder:text-[#98A0A8] dark:placeholder:text-[#69736F] focus:outline-none focus:ring-2 focus:ring-[#114736]/35 dark:focus:ring-[#6BD0A3]/40"
+                        className="w-full min-h-[54px] px-4 rounded-2xl folio-card text-[18px] font-semibold tracking-wide text-[#161C19] dark:text-[#F2F5F3] placeholder:font-normal placeholder:text-[#98A0A8] dark:placeholder:text-[#736A69] focus:outline-none focus:ring-2 focus:ring-[#b3352b]/35 dark:focus:ring-[#D96A54]/40"
                       />
 
                       {answeredResult === null ? (
@@ -611,7 +613,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                           <button
                             type="button"
                             onClick={handleGiveUpSpelling}
-                            className="min-h-[48px] px-4 rounded-xl bg-black/[0.045] dark:bg-white/[0.07] hover:bg-black/[0.08] text-xs font-medium text-[#4F575F] dark:text-[#B4BEB9] whitespace-nowrap transition-colors"
+                            className="min-h-[48px] px-4 rounded-xl bg-black/[0.045] dark:bg-white/[0.07] hover:bg-black/[0.08] text-xs font-medium text-[#4F575F] dark:text-[#BEB5B4] whitespace-nowrap transition-colors"
                           >
                             不会，看答案
                           </button>
@@ -627,7 +629,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                         <div
                           className={`rounded-2xl px-4 py-3.5 text-sm ring-1 flex items-center justify-between gap-2 ${
                             answeredResult === 'correct'
-                              ? 'ring-[#114736]/30 dark:ring-[#6BD0A3]/35 bg-[#EAF4EE] dark:bg-[#172D23] text-[#0D392B] dark:text-[#A8E6CA]'
+                              ? 'ring-[#b3352b]/30 dark:ring-[#D96A54]/35 bg-[#F4EBEA] dark:bg-[#2D1A17] text-[#39130D] dark:text-[#E6B0A8]'
                               : 'ring-[#C53030]/30 dark:ring-[#E57373]/35 bg-[#FDF0EE] dark:bg-[#321B1A] text-[#8E1C1C] dark:text-[#F8B4B4]'
                           }`}
                         >
@@ -679,7 +681,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           /* Summary Phase with Radial Accuracy Ring */
           <div className="space-y-4">
             <section className="folio-card rounded-[24px] p-6 text-center space-y-3">
-              <div className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#646E69] dark:text-[#8E9B95]">
+              <div className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#6E6564] dark:text-[#9B908E]">
                 {accuracy >= 80 && (
                   <MasterySealIcon className="w-4 h-4 text-[#B87D2F] dark:text-[#E6B971]" />
                 )}
@@ -706,19 +708,19 @@ export const QuizView: React.FC<QuizViewProps> = ({
                       strokeLinecap={accuracy < 5 ? 'butt' : 'round'}
                       strokeDasharray={ringCircumference}
                       strokeDashoffset={ringOffset}
-                      className="stroke-[#114736] dark:stroke-[#6BD0A3] transition-[stroke-dashoffset] duration-500 ease-out"
+                      className="stroke-[#b3352b] dark:stroke-[#D96A54] transition-[stroke-dashoffset] duration-500 ease-out"
                     />
                   )}
                 </svg>
                 <div
                   data-testid="quiz-summary-accuracy"
-                  className="absolute inset-0 flex items-center justify-center font-display text-[32px] font-semibold text-[#114736] dark:text-[#74D5AA] tabular-nums leading-none"
+                  className="absolute inset-0 flex items-center justify-center font-display text-[32px] font-semibold text-[#b3352b] dark:text-[#E0785F] tabular-nums leading-none"
                 >
                   {accuracy}%
                 </div>
               </div>
 
-              <div className="text-xs text-[#5C6661] dark:text-[#98A49E] font-num">
+              <div className="text-xs text-[#665D5C] dark:text-[#A49A98] font-num">
                 答对 {correctCount} 词 · 答错 {wrongWords.length} 词 · 共 {totalAnswered} 题
               </div>
             </section>
@@ -739,17 +741,17 @@ export const QuizView: React.FC<QuizViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handlePronounce(w.word)}
-                        className="text-left text-[14.5px] font-semibold text-[#161C19] dark:text-[#EEF1EE] w-[36%] shrink-0 break-words flex items-center gap-1 hover:text-[#114736] dark:hover:text-[#74D5AA] transition-colors"
+                        className="text-left text-[14.5px] font-semibold text-[#161C19] dark:text-[#EEF1EE] w-[36%] shrink-0 break-words flex items-center gap-1 hover:text-[#b3352b] dark:hover:text-[#E0785F] transition-colors"
                       >
                         <span className="truncate">{w.word}</span>
                         <Volume2 className="w-3 h-3 shrink-0 opacity-45" />
                       </button>
-                      <span className="text-xs text-[#555F5A] dark:text-[#9EA8A4] leading-relaxed flex-1">
+                      <span className="text-xs text-[#5F5655] dark:text-[#A89F9E] leading-relaxed flex-1">
                         {parseMeaningSegments(w.meaning).map((seg, sIdx) => (
                           <span key={sIdx}>
-                            {sIdx > 0 && <span className="text-[#A4ACB4] dark:text-[#5F6965]">；</span>}
+                            {sIdx > 0 && <span className="text-[#A4ACB4] dark:text-[#69605F]">；</span>}
                             {seg.pos && (
-                              <span className="italic font-semibold text-[#135B44] dark:text-[#74D5AA] mr-0.5">
+                              <span className="italic font-semibold text-[#5B1D13] dark:text-[#E0785F] mr-0.5">
                                 {seg.pos}
                               </span>
                             )}

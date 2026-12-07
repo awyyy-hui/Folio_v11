@@ -47,7 +47,7 @@ export const AboutSheet: React.FC<AboutSheetProps> = ({ onClose, onNotify }) => 
         <h2 className="folio-section-title text-[16px] text-[#161918] dark:text-[#EAECEB]">
           关于 Folio
         </h2>
-        <p className="mt-1 text-[11.5px] leading-relaxed text-[#646E69] dark:text-[#8A9490]">
+        <p className="mt-1 text-[11.5px] leading-relaxed text-[#6E6564] dark:text-[#948B8A]">
           一个人的小项目。问题、想法、词书纠错都欢迎直接写信。
         </p>
       </div>
@@ -56,12 +56,12 @@ export const AboutSheet: React.FC<AboutSheetProps> = ({ onClose, onNotify }) => 
         {/* Feedback */}
         <section className="px-5 py-4 space-y-2.5">
           <div className="flex items-center gap-2">
-            <Mail className="w-4 h-4 shrink-0 text-[#124938] dark:text-[#6EC49F]" />
+            <Mail className="w-4 h-4 shrink-0 text-[#b3352b] dark:text-[#D96A54]" />
             <h3 className="text-[13px] font-semibold text-[#161918] dark:text-[#EAECEB]">
               意见反馈
             </h3>
           </div>
-          <p className="text-[11.5px] leading-relaxed text-[#646E69] dark:text-[#8A9490]">
+          <p className="text-[11.5px] leading-relaxed text-[#6E6564] dark:text-[#948B8A]">
             描述得越具体越好：哪一页、点了什么、期望看到什么。附上截图会更快定位。
           </p>
           <div className="flex items-center gap-2">
@@ -75,7 +75,7 @@ export const AboutSheet: React.FC<AboutSheetProps> = ({ onClose, onNotify }) => 
               type="button"
               onClick={() => void copyEmail()}
               aria-label="复制反馈邮箱"
-              className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-[#124938] dark:bg-[#236B50] text-white text-[12px] font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
+              className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-[#b3352b] dark:bg-[#B3352B] text-white text-[12px] font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5" strokeWidth={2.6} />
@@ -92,14 +92,14 @@ export const AboutSheet: React.FC<AboutSheetProps> = ({ onClose, onNotify }) => 
           <h3 className="text-[13px] font-semibold text-[#161918] dark:text-[#EAECEB]">
             请我喝杯咖啡
           </h3>
-          <p className="text-[11.5px] leading-relaxed text-[#646E69] dark:text-[#8A9490]">
+          <p className="text-[11.5px] leading-relaxed text-[#6E6564] dark:text-[#948B8A]">
             Folio 完全免费、无广告，也不会上传你的学习数据。如果它帮到了你，可以扫码支持一下服务器和后续更新。
           </p>
 
           <div className="flex flex-col items-center gap-2 pt-1">
             <div className="w-[196px] h-[196px] rounded-2xl overflow-hidden bg-white border border-black/[0.07] dark:border-white/[0.09] flex items-center justify-center">
               {qrFailed ? (
-                <span className="px-4 text-center text-[11px] leading-relaxed text-[#98A09B] dark:text-[#6F7975]">
+                <span className="px-4 text-center text-[11px] leading-relaxed text-[#98A09B] dark:text-[#79706F]">
                   收款码暂未配置
                 </span>
               ) : (
@@ -113,7 +113,7 @@ export const AboutSheet: React.FC<AboutSheetProps> = ({ onClose, onNotify }) => 
                 />
               )}
             </div>
-            <span className="text-[11px] text-[#828A86] dark:text-[#8E9A94]">
+            <span className="text-[11px] text-[#828A86] dark:text-[#9A908E]">
               微信扫一扫 · 金额随意
             </span>
           </div>

@@ -117,8 +117,8 @@ function AppLoadingFallback({ label = '正在加载…' }: { label?: string }) {
       aria-live="polite"
       aria-label={label}
     >
-      <FolioLogo className="w-14 h-14 rounded-[15px] animate-logo-breathe shadow-[0_12px_28px_-10px_rgba(17,71,54,0.45)]" />
-      <span className="text-sm text-[#6E7772] dark:text-[#8E9B95]">{label}</span>
+      <FolioLogo className="w-14 h-14 rounded-[15px] animate-logo-breathe shadow-[0_12px_28px_-10px_rgba(71, 24, 17, 0.45)]" />
+      <span className="text-sm text-[#776F6E] dark:text-[#9B908E]">{label}</span>
     </div>
   );
 }
@@ -841,7 +841,7 @@ export default function App() {
             aria-live="polite"
             className={`no-print pointer-events-none fixed ${
               primaryTab ? 'bottom-[86px]' : 'bottom-6'
-            } left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-4 py-2.5 rounded-2xl bg-[#0F2A20]/94 dark:bg-[#1D2D26]/95 border border-white/[0.11] backdrop-blur-md text-[#FFFDF9] text-xs font-medium shadow-[0_14px_34px_-10px_rgba(9,32,24,0.48)] text-center leading-relaxed ${
+            } left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-4 py-2.5 rounded-2xl bg-[#2A130F]/94 dark:bg-[#2D1F1D]/95 border border-white/[0.11] backdrop-blur-md text-[#FFFDF9] text-xs font-medium shadow-[0_14px_34px_-10px_rgba(32, 12, 9, 0.48)] text-center leading-relaxed ${
               toastLeaving ? 'animate-toast-out' : 'animate-toast-in'
             }`}
           >

@@ -119,10 +119,10 @@ function getPendingPassage(profile: AgentProfile): AgentPassage | null {
 const TAG_STYLES: Record<AgentErrorTag, string> = {
   V: 'bg-[#FDF0EE] dark:bg-[#351D1B] text-[#B42318] dark:text-[#F49C96]',
   C: 'bg-[#FBF2E6] dark:bg-[#2F2316] text-[#8A5A1A] dark:text-[#E5B067]',
-  S: 'bg-[#EAF4EF] dark:bg-[#1B3128] text-[#124938] dark:text-[#6EC49F]',
+  S: 'bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#D96A54]',
   N: 'bg-[#EAF0F7] dark:bg-[#1A2530] text-[#28506F] dark:text-[#8FBBDD]',
   O: 'bg-[#F1EEF8] dark:bg-[#241F31] text-[#4B3A78] dark:text-[#B7A6E8]',
-  R: 'bg-[#EEF5EC] dark:bg-[#1D2A1B] text-[#3C6B36] dark:text-[#A2CF9A]',
+  R: 'bg-[#EEF5EC] dark:bg-[#2A1D1B] text-[#6B3D36] dark:text-[#CFA19A]',
   T: 'bg-[#F6F0E9] dark:bg-[#2B241C] text-[#7A5327] dark:text-[#D9B489]',
   M: 'bg-[#F7EFEF] dark:bg-[#2E2020] text-[#8C3A3A] dark:text-[#E0A2A2]',
   E: 'bg-[#F0F0EC] dark:bg-[#232523] text-[#4A514E] dark:text-[#B6BDB9]',

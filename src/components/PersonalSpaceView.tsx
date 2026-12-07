@@ -42,17 +42,17 @@ interface PersonalSpaceViewProps {
 
 const BUCKET_COLORS: Record<string, string> = {
   weak: 'bg-[#DCDFD9] dark:bg-[#2F3734]',
-  learning: 'bg-[#94C5AE] dark:bg-[#2A5E4B]',
-  familiar: 'bg-[#368567] dark:bg-[#3A8466]',
-  mastered: 'bg-[#124938] dark:bg-[#5FB892]',
+  learning: 'bg-[#C59B94] dark:bg-[#5E312A]',
+  familiar: 'bg-[#854136] dark:bg-[#84443A]',
+  mastered: 'bg-[#b3352b] dark:bg-[#B86B5F]',
 };
 
 const HEATMAP_CELL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
   0: 'bg-[#E6E6DF] dark:bg-[#242B28]',
-  1: 'bg-[#C4E1D2] dark:bg-[#1B392E]',
-  2: 'bg-[#7EC0A2] dark:bg-[#255946]',
-  3: 'bg-[#348264] dark:bg-[#387F63]',
-  4: 'bg-[#114434] dark:bg-[#5FB892]',
+  1: 'bg-[#E1C8C4] dark:bg-[#391F1B]',
+  2: 'bg-[#C0877E] dark:bg-[#592c25]',
+  3: 'bg-[#823e34] dark:bg-[#7F4138]',
+  4: 'bg-[#441811] dark:bg-[#B86B5F]',
 };
 
 interface StatRingProps {
@@ -155,7 +155,7 @@ const StatRing: React.FC<StatRingProps> = ({
             strokeLinecap={clamped < 5 ? 'butt' : 'round'}
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
-            className="stroke-[#124938] dark:stroke-[#5FB892] transition-colors duration-500"
+            className="stroke-[#b3352b] dark:stroke-[#B86B5F] transition-colors duration-500"
           />
         )}
       </svg>
@@ -166,7 +166,7 @@ const StatRing: React.FC<StatRingProps> = ({
         >
           {displayValue.toFixed(decimals)}
         </span>
-        <span className="mt-0.5 text-[10.5px] font-num text-[#68726D] dark:text-[#848E8A]">
+        <span className="mt-0.5 text-[10.5px] font-num text-[#726968] dark:text-[#8E8584]">
           {unitText}
         </span>
       </div>
@@ -348,7 +348,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
       <main className="flex-1 px-4 pt-4 pb-28 space-y-4">
         {/* Custom Wordbook Selector Trigger */}
         <section className="space-y-1.5">
-          <span className="block text-[11.5px] font-medium text-[#646E69] dark:text-[#8E9B95] px-0.5">
+          <span className="block text-[11.5px] font-medium text-[#6E6564] dark:text-[#9B908E] px-0.5">
             统计词书（四本独立记录）
           </span>
           <button
@@ -366,7 +366,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                 {bookMeta.name}（{totalWords} 词）
               </span>
             </span>
-            <ChevronDown className="w-4 h-4 text-[#646E69] dark:text-[#8E9A94] shrink-0" />
+            <ChevronDown className="w-4 h-4 text-[#6E6564] dark:text-[#9A908E] shrink-0" />
           </button>
         </section>
 
@@ -408,7 +408,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                   <div className="mt-1.5 text-xs text-white/70">今日新学词数</div>
                 </div>
                 <div className="pl-4 text-center">
-                  <div className="font-display text-[38px] font-semibold leading-none text-[#A4E4C6] tabular-nums">
+                  <div className="font-display text-[38px] font-semibold leading-none text-[#E4ADA4] tabular-nums">
                     {todayLog.reviewed}
                   </div>
                   <div className="mt-1.5 text-xs text-white/70">今日复习词数</div>
@@ -424,7 +424,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                     </strong>{' '}
                     天
                   </span>
-                  <span className="text-[#A4E4C6] font-medium">
+                  <span className="text-[#E4ADA4] font-medium">
                     {examCountdown.estimatedFinishDate
                       ? `预计 ${examCountdown.estimatedFinishDate.slice(5)} 刷完`
                       : `建议 ${examCountdown.recommendedDailyTarget} 词/天`}
@@ -436,7 +436,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                   <button
                     type="button"
                     onClick={onOpenSettings}
-                    className="min-h-[44px] inline-flex items-center px-1 -mx-1 text-[#A4E4C6] font-medium hover:underline"
+                    className="min-h-[44px] inline-flex items-center px-1 -mx-1 text-[#E4ADA4] font-medium hover:underline"
                   >
                     去设置 →
                   </button>
@@ -459,7 +459,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                 <div className="text-[13px] font-semibold text-[#161918] dark:text-[#EAECEB]">
                   平均熟记值
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#68726D] dark:text-[#8E9A94]">
+                <div className="mt-0.5 text-[11px] text-[#726968] dark:text-[#9A908E]">
                   仅统计已学 List
                 </div>
               </div>
@@ -476,7 +476,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                 <div className="text-[13px] font-semibold text-[#161918] dark:text-[#EAECEB]">
                   List 进度
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#68726D] dark:text-[#8E9A94] font-num truncate">
+                <div className="mt-0.5 text-[11px] text-[#726968] dark:text-[#9A908E] font-num truncate">
                   {progress.dailyTarget
                     ? `${progress.dailyTarget} 词/天 · ${totalWords} 词`
                     : `${bookMeta.shortName}未设计划`}
@@ -499,7 +499,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
             >
               熟记度分布
             </h2>
-            <span className="text-[11.5px] text-[#68726D] dark:text-[#8E9A94] font-num">
+            <span className="text-[11.5px] text-[#726968] dark:text-[#9A908E] font-num">
               全书 {totalWords} 词
             </span>
           </div>
@@ -520,14 +520,14 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
           <div className="grid grid-cols-4 gap-2 pt-0.5">
             {distribution.map((b) => (
               <div key={b.id} className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-[11px] text-[#5C6461] dark:text-[#A2ADA8]">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#5C6461] dark:text-[#ADA3A2]">
                   <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${BUCKET_COLORS[b.id]}`} />
                   <span>{b.label}</span>
                 </div>
                 <div className="font-num text-[14.5px] font-bold text-[#161918] dark:text-[#EAECEB]">
                   {b.count}
                 </div>
-                <div className="font-num text-[11px] text-[#646E69] dark:text-[#8E9A94]">
+                <div className="font-num text-[11px] text-[#6E6564] dark:text-[#9A908E]">
                   {b.rangeLabel} · {b.percent}%
                 </div>
               </div>
@@ -551,7 +551,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
             <div
               role="group"
               aria-label={`当日新学加复习：0 词至 ${HEATMAP_MAX_LEVEL_MIN_WORDS} 词及以上`}
-              className="flex items-center gap-1 text-[11px] text-[#646E69] dark:text-[#8E9A94] font-num"
+              className="flex items-center gap-1 text-[11px] text-[#6E6564] dark:text-[#9A908E] font-num"
             >
               <span aria-hidden="true">0</span>
               {([0, 1, 2, 3, 4] as const).map((lvl) => (
@@ -610,7 +610,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
             </div>
           </div>
 
-          <div className="text-[11.5px] text-[#646E69] dark:text-[#94A09A] font-num min-h-[18px]">
+          <div className="text-[11.5px] text-[#6E6564] dark:text-[#A09694] font-num min-h-[18px]">
             {pressedHeatmapDay
               ? `${pressedHeatmapDay.date}：${pressedHeatmapDay.total} 词`
               : selectedHeatmapDay
@@ -636,7 +636,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
             >
               四本词书进度总览
             </h2>
-            <span className="text-[11px] text-[#68726D] dark:text-[#8E9A94]">
+            <span className="text-[11px] text-[#726968] dark:text-[#9A908E]">
               点按切换统计
             </span>
           </div>
@@ -654,7 +654,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                   }}
                   className={`w-full px-4 py-3 text-left space-y-2 transition-colors ${
                     active
-                      ? 'bg-[#EDF5F1] dark:bg-[#1A2923]'
+                      ? 'bg-[#EDF5F1] dark:bg-[#291C1A]'
                       : 'hover:bg-black/[0.02] dark:hover:bg-white/[0.025]'
                   }`}
                 >
@@ -662,16 +662,16 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                     <span
                       className={`text-[13.5px] font-semibold ${
                         active
-                          ? 'text-[#124938] dark:text-[#6EC49F]'
+                          ? 'text-[#b3352b] dark:text-[#D96A54]'
                           : 'text-[#161918] dark:text-[#EAECEB]'
                       }`}
                     >
                       {row.shortName}
-                      <span className="ml-1.5 font-normal text-[#68726D] dark:text-[#8E9A94] font-num text-[11.5px]">
+                      <span className="ml-1.5 font-normal text-[#726968] dark:text-[#9A908E] font-num text-[11.5px]">
                         {row.totalWords}词
                       </span>
                     </span>
-                    <span className="text-[11px] text-[#5C6461] dark:text-[#9CA6A1] font-num">
+                    <span className="text-[11px] text-[#5C6461] dark:text-[#A69D9C] font-num">
                       {row.totalLists > 0
                         ? `${row.learnedLists}/${row.totalLists}组 · 掌握 ${row.masteredCount} · 均熟 ${row.avg.toFixed(1)}`
                         : `未设计划 · 掌握 ${row.masteredCount}`}
@@ -679,7 +679,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#124938] dark:bg-[#5FB892] transition-colors duration-300"
+                      className="h-full rounded-full bg-[#b3352b] dark:bg-[#B86B5F] transition-colors duration-300"
                       style={{ width: `${row.pct}%` }}
                     />
                   </div>
@@ -701,7 +701,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
             >
               本地数据备份与恢复
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#646E69] dark:text-[#8E9894]">
+            <p className="mt-1 text-xs leading-relaxed text-[#6E6564] dark:text-[#988F8E]">
               所有进度与偏好设置均离线保存在本地数据库（IndexedDB）。定期导出 JSON 备份可防换机丢数据；单本重置请前往右上角「偏好设置」。
             </p>
           </div>
@@ -740,7 +740,7 @@ export const PersonalSpaceView: React.FC<PersonalSpaceViewProps> = ({
               role="status"
               className={`text-xs font-medium pt-1 ${
                 importStatus.type === 'success'
-                  ? 'text-[#124938] dark:text-[#6EC49F]'
+                  ? 'text-[#b3352b] dark:text-[#D96A54]'
                   : 'text-[#B42318] dark:text-[#F49C96]'
               }`}
             >

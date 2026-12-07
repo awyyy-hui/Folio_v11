@@ -117,7 +117,7 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
                 } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
               >
                 <span className="font-display text-lg font-semibold">{num}</span>
-                <span className={`text-xs ml-1 ${active ? 'text-white/80' : 'text-[#646E69] dark:text-[#8E989E]'}`}>
+                <span className={`text-xs ml-1 ${active ? 'text-white/80' : 'text-[#6E6564] dark:text-[#8E989E]'}`}>
                   词/天
                 </span>
               </button>
@@ -128,7 +128,7 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
         <div className="pt-1">
           <label
             htmlFor={`custom-target-${mode}`}
-            className="block text-xs text-[#646E69] dark:text-[#8E989E] mb-1.5"
+            className="block text-xs text-[#6E6564] dark:text-[#8E989E] mb-1.5"
           >
             或自定义数量（1 ~ {totalWords}）
           </label>
@@ -146,9 +146,9 @@ export const PlanSetupPanel: React.FC<PlanSetupPanelProps> = ({
               setCustomInput(e.target.value);
               setError('');
             }}
-            className={`w-full min-h-[46px] px-3.5 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border text-[15px] font-num text-[#14171A] dark:text-[#ECEFEA] placeholder:font-sans placeholder:text-[#98A0A8] dark:placeholder:text-[#6E7874] focus:outline-none transition-colors ${
+            className={`w-full min-h-[46px] px-3.5 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border text-[15px] font-num text-[#14171A] dark:text-[#ECEFEA] placeholder:font-sans placeholder:text-[#98A0A8] dark:placeholder:text-[#786F6E] focus:outline-none transition-colors ${
               selectedPreset === 'custom'
-                ? 'border-[#124938]/50 dark:border-[#5FB892]/50 bg-white dark:bg-[#171A19] ring-4 ring-[#124938]/10'
+                ? 'border-[#b3352b]/50 dark:border-[#B86B5F]/50 bg-white dark:bg-[#171A19] ring-4 ring-[#b3352b]/10'
                 : 'border-transparent'
             }`}
           />

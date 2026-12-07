@@ -142,8 +142,8 @@ export const WordRowCard = memo(function WordRowCard({
 
   const badgeFill = isMastered
     ? theme === 'dark'
-      ? '#215B44'
-      : '#114736'
+      ? '#5B2921'
+      : '#b3352b'
     : familiarity === 0
       ? theme === 'dark'
         ? '#1D2420'
@@ -154,15 +154,15 @@ export const WordRowCard = memo(function WordRowCard({
     ? '#FFFDF9'
     : familiarity === 0
       ? theme === 'dark'
-        ? '#9AA5A0'
-        : '#5F6A65'
+        ? '#A59B9A'
+        : '#6A605F'
       : famColors.text;
 
   const ringStrokeColor = isMastered
     ? '#E6B971'
     : theme === 'dark'
-      ? '#6BD0A3'
-      : '#145C45';
+      ? '#D96A54'
+      : '#5C1E14';
 
   const renderFamiliarityRing = () => (
     <button
@@ -176,14 +176,14 @@ export const WordRowCard = memo(function WordRowCard({
         event.stopPropagation();
         onSwipeOpenChange(word.id);
       }}
-      className="size-11 shrink-0 inline-flex items-center justify-center rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#114736] dark:focus-visible:ring-[#6BD0A3] transition-colors"
+      className="size-11 shrink-0 inline-flex items-center justify-center rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3352b] dark:focus-visible:ring-[#D96A54] transition-colors"
     >
       <span
         className={`relative w-[29px] h-[29px] rounded-full inline-flex items-center justify-center shrink-0 transition-transform duration-200 ${
           bumpAnim ? 'animate-bump' : ''
         } ${
           isMastered
-            ? 'ring-[1.5px] ring-[#E6B971]/70 shadow-[0_2px_8px_-3px_rgba(17,71,54,0.45)]'
+            ? 'ring-[1.5px] ring-[#E6B971]/70 shadow-[0_2px_8px_-3px_rgba(71, 24, 17, 0.45)]'
             : ''
         }`}
         style={{ backgroundColor: badgeFill, color: badgeText }}
@@ -231,7 +231,7 @@ export const WordRowCard = memo(function WordRowCard({
             aria-hidden="true"
             className={`pointer-events-none absolute -top-1 left-1/2 text-[10.5px] font-num font-bold animate-float-plus motion-reduce:hidden ${
               floatDelta.positive
-                ? 'text-[#114736] dark:text-[#74D5AA]'
+                ? 'text-[#b3352b] dark:text-[#E0785F]'
                 : 'text-[#B87D2F] dark:text-[#E6B971]'
             }`}
           >
@@ -249,7 +249,7 @@ export const WordRowCard = memo(function WordRowCard({
         className="inline-flex items-end gap-[2px] h-3 shrink-0 ml-0.5"
       >
         <span
-          className="w-[2px] h-2 rounded-full bg-[#114736] dark:bg-[#6BD0A3] folio-sound-bar"
+          className="w-[2px] h-2 rounded-full bg-[#b3352b] dark:bg-[#D96A54] folio-sound-bar"
           style={{ animationDelay: '0ms' }}
         />
         <span
@@ -257,7 +257,7 @@ export const WordRowCard = memo(function WordRowCard({
           style={{ animationDelay: '120ms' }}
         />
         <span
-          className="w-[2px] h-2 rounded-full bg-[#114736] dark:bg-[#6BD0A3] folio-sound-bar"
+          className="w-[2px] h-2 rounded-full bg-[#b3352b] dark:bg-[#D96A54] folio-sound-bar"
           style={{ animationDelay: '240ms' }}
         />
       </span>
@@ -277,21 +277,21 @@ export const WordRowCard = memo(function WordRowCard({
           isRevealed ? '' : 'folio-meaning-clamp'
         } ${isRevealed ? 'opacity-100' : 'opacity-22 blur-[5px] select-none'} ${
           isMastered
-            ? 'text-[#646E69] dark:text-[#8E9A94]'
+            ? 'text-[#6E6564] dark:text-[#9A908E]'
             : 'text-[#28302C] dark:text-[#D2DAD6]'
         }`}
       >
         {meaningSegments.map((seg, idx) => (
           <span key={idx}>
             {idx > 0 && (
-              <span className="text-[#727C77] dark:text-[#6F7A75] mx-[1px]">；</span>
+              <span className="text-[#7C7372] dark:text-[#7A706F] mx-[1px]">；</span>
             )}
             {seg.pos && (
               <span
                 className={`italic font-medium mr-1 tracking-[-0.01em] ${
                   isMastered
-                    ? 'text-[#5F7A6E] dark:text-[#7FA394]'
-                    : 'text-[#135B44] dark:text-[#74D5AA]'
+                    ? 'text-[#7D6B63] dark:text-[#B99A8D]'
+                    : 'text-[#5B1D13] dark:text-[#E0785F]'
                 }`}
               >
                 {seg.pos}
@@ -341,9 +341,9 @@ export const WordRowCard = memo(function WordRowCard({
                   aria-label={
                     isRevealed ? `朗读 ${word.word} 并熟记度加1` : `朗读 ${word.word}`
                   }
-                  className={`flex-1 min-w-0 min-h-[44px] text-left flex items-center gap-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#114736] ${
+                  className={`flex-1 min-w-0 min-h-[44px] text-left flex items-center gap-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3352b] ${
                     isMastered
-                      ? 'text-[#646E69] dark:text-[#8E9A94]'
+                      ? 'text-[#6E6564] dark:text-[#9A908E]'
                       : 'text-[#161C19] dark:text-[#EEF1EE]'
                   }`}
                 >
@@ -351,7 +351,7 @@ export const WordRowCard = memo(function WordRowCard({
                     {word.word}
                   </span>
                   {metaLabel && (
-                    <span className="font-num text-[11px] font-normal text-[#737E7A] dark:text-[#8B958F] shrink-0">
+                    <span className="font-num text-[11px] font-normal text-[#7E7473] dark:text-[#958C8B] shrink-0">
                       {metaLabel}
                     </span>
                   )}
@@ -365,7 +365,7 @@ export const WordRowCard = memo(function WordRowCard({
                     onClick={() => onInspect(word)}
                     aria-label={`AI 精讲 ${word.word}`}
                     title={`AI 精讲 ${word.word}`}
-                    className="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-[#78827D] dark:text-[#8B958F] hover:text-[#114736] dark:hover:text-[#74D5AA] hover:bg-[#EAF4EF] dark:hover:bg-[#192F26] transition-colors shrink-0"
+                    className="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-[#827978] dark:text-[#958C8B] hover:text-[#b3352b] dark:hover:text-[#E0785F] hover:bg-[#F9E9E5] dark:hover:bg-[#2E1512] transition-colors shrink-0"
                   >
                     <Sparkles className="w-4 h-4" />
                   </button>
@@ -379,7 +379,7 @@ export const WordRowCard = memo(function WordRowCard({
               onClick={handleMeaningButtonClick}
               aria-expanded={isRevealed}
               aria-label={isRevealed ? `隐藏 ${word.word} 释义` : `显示 ${word.word} 释义`}
-              className="relative w-full min-h-[44px] px-3 py-2 text-left flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#114736]"
+              className="relative w-full min-h-[44px] px-3 py-2 text-left flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b3352b]"
             >
               {renderMeaningContent()}
             </button>
@@ -400,9 +400,9 @@ export const WordRowCard = memo(function WordRowCard({
                   ? `朗读 ${word.word} 并熟记度加1`
                   : `朗读 ${word.word}`
               }
-              className={`w-[37%] min-w-[116px] shrink-0 pl-1.5 pr-2 py-2.5 text-left flex items-center justify-between gap-1.5 min-h-[62px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#114736] ${
+              className={`w-[37%] min-w-[116px] shrink-0 pl-1.5 pr-2 py-2.5 text-left flex items-center justify-between gap-1.5 min-h-[62px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3352b] ${
                 isMastered
-                  ? 'text-[#646E69] dark:text-[#8E9A94] hover:bg-black/[0.015] dark:hover:bg-white/[0.02]'
+                  ? 'text-[#6E6564] dark:text-[#9A908E] hover:bg-black/[0.015] dark:hover:bg-white/[0.02]'
                   : 'text-[#161C19] dark:text-[#EEF1EE] hover:bg-black/[0.02] dark:hover:bg-white/[0.03] active:bg-black/[0.04]'
               }`}
             >
@@ -411,7 +411,7 @@ export const WordRowCard = memo(function WordRowCard({
                   {word.word}
                 </span>
                 {metaLabel && (
-                  <span className="block mt-0.5 font-num text-[10.5px] font-normal leading-none text-[#737E7A] dark:text-[#8B958F]">
+                  <span className="block mt-0.5 font-num text-[10.5px] font-normal leading-none text-[#7E7473] dark:text-[#958C8B]">
                     {metaLabel}
                   </span>
                 )}
@@ -428,7 +428,7 @@ export const WordRowCard = memo(function WordRowCard({
                 aria-label={
                   isRevealed ? `隐藏 ${word.word} 释义` : `显示 ${word.word} 释义`
                 }
-                className="relative flex-1 min-w-0 self-stretch px-2.5 pr-3 py-2.5 text-left flex items-center min-h-[62px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#114736] hover:bg-black/[0.012] dark:hover:bg-white/[0.018]"
+                className="relative flex-1 min-w-0 self-stretch px-2.5 pr-3 py-2.5 text-left flex items-center min-h-[62px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3352b] hover:bg-black/[0.012] dark:hover:bg-white/[0.018]"
               >
                 {renderMeaningContent()}
               </button>
@@ -440,7 +440,7 @@ export const WordRowCard = memo(function WordRowCard({
                   onClick={() => onInspect(word)}
                   aria-label={`AI 精讲 ${word.word}`}
                   title={`AI 精讲 ${word.word}`}
-                  className="w-11 shrink-0 self-stretch flex items-center justify-center border-l border-black/[0.045] dark:border-white/[0.055] text-[#78827D] dark:text-[#8B958F] hover:text-[#114736] dark:hover:text-[#74D5AA] hover:bg-[#EAF4EF] dark:hover:bg-[#192F26] transition-colors"
+                  className="w-11 shrink-0 self-stretch flex items-center justify-center border-l border-black/[0.045] dark:border-white/[0.055] text-[#827978] dark:text-[#958C8B] hover:text-[#b3352b] dark:hover:text-[#E0785F] hover:bg-[#F9E9E5] dark:hover:bg-[#2E1512] transition-colors"
                 >
                   <Sparkles className="w-4 h-4" />
                 </button>
@@ -467,7 +467,7 @@ export const WordRowCard = memo(function WordRowCard({
           disabled={familiarity <= MIN_FAMILIARITY}
           aria-label={`熟记度减1 ${word.word}`}
           onClick={(event) => runAction(event, onDecrementFamiliarity)}
-          className={`${ACTION_BUTTON_CLASS} bg-[#4C5752] enabled:hover:bg-[#3F4A45] enabled:active:bg-[#333D39] border-r border-white/[0.1]`}
+          className={`${ACTION_BUTTON_CLASS} bg-[#574D4C] enabled:hover:bg-[#4A403F] enabled:active:bg-[#3D3433] border-r border-white/[0.1]`}
         >
           <MinusCircle aria-hidden="true" className="size-4 shrink-0" />
           <span className="whitespace-nowrap">
@@ -479,7 +479,7 @@ export const WordRowCard = memo(function WordRowCard({
           disabled={isMastered}
           aria-label={`完全掌握 ${word.word}`}
           onClick={(event) => runAction(event, onMasterWord)}
-          className={`${ACTION_BUTTON_CLASS} bg-[#114736] enabled:hover:bg-[#0C382A] enabled:active:bg-[#082A1F] dark:bg-[#1F5C45] dark:enabled:hover:bg-[#194D39]`}
+          className={`${ACTION_BUTTON_CLASS} bg-[#b3352b] enabled:hover:bg-[#38120C] enabled:active:bg-[#290D09] dark:bg-[#5C271F] dark:enabled:hover:bg-[#4D2019]`}
         >
           <CheckCircle2 aria-hidden="true" className="size-4 shrink-0" />
           <span className="whitespace-nowrap">

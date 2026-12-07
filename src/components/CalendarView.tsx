@@ -94,7 +94,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             type="button"
             onClick={onBack}
             aria-label="返回首页"
-            className="min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center rounded-xl text-[#4B5350] dark:text-[#BAC3BF] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors shrink-0"
+            className="min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center rounded-xl text-[#4B5350] dark:text-[#C3BBBA] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors shrink-0"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -114,7 +114,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             className="w-3.5 h-3.5 text-[#B87D2F] dark:text-[#E6B971] shrink-0"
           />
           <span>{bookMeta.shortName}</span>
-          <ChevronDown className="w-3.5 h-3.5 text-[#5F6A65] dark:text-[#8E9B95]" />
+          <ChevronDown className="w-3.5 h-3.5 text-[#6A605F] dark:text-[#9B908E]" />
         </button>
       </header>
 
@@ -131,7 +131,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 type="button"
                 onClick={handlePrevMonth}
                 aria-label="上个月"
-                className="min-h-[44px] min-w-[44px] -ml-1.5 flex items-center justify-center rounded-xl text-[#4B5350] dark:text-[#BAC3BF] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
+                className="min-h-[44px] min-w-[44px] -ml-1.5 flex items-center justify-center rounded-xl text-[#4B5350] dark:text-[#C3BBBA] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -142,7 +142,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 type="button"
                 onClick={handleNextMonth}
                 aria-label="下个月"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#4B5350] dark:text-[#BAC3BF] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#4B5350] dark:text-[#C3BBBA] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -152,19 +152,19 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               <button
                 type="button"
                 onClick={handleJumpToday}
-                className="min-h-[44px] px-2.5 rounded-xl bg-[#EAF4EF] dark:bg-[#1B3128] text-[#124938] dark:text-[#6EC49F] text-xs font-semibold whitespace-nowrap transition-colors"
+                className="min-h-[44px] px-2.5 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#D96A54] text-xs font-semibold whitespace-nowrap transition-colors"
               >
                 回到今日
               </button>
             ) : (
-              <span className="text-[11px] font-num text-[#68726D] dark:text-[#848E8A]">
+              <span className="text-[11px] font-num text-[#726968] dark:text-[#8E8584]">
                 1·2·4·7·15·30 天
               </span>
             )}
           </div>
 
           {/* Weekday Headers */}
-          <div className="grid grid-cols-7 text-center text-[11px] font-medium text-[#68726D] dark:text-[#7E8884]">
+          <div className="grid grid-cols-7 text-center text-[11px] font-medium text-[#726968] dark:text-[#887F7E]">
             {WEEKDAYS.map((w) => (
               <div key={w} className="py-1">
                 {w}
@@ -192,12 +192,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     isSelected
                       ? 'text-white font-semibold'
                       : cell.isToday
-                        ? 'bg-[#E9F4EE] dark:bg-[#192F26] ring-1 ring-inset ring-[#114736]/30 dark:ring-[#6BD0A3]/35 text-[#0E3B2D] dark:text-[#8CE0BA] font-semibold'
+                        ? 'bg-[#F4EAE9] dark:bg-[#2E1512] ring-1 ring-inset ring-[#b3352b]/30 dark:ring-[#D96A54]/35 text-[#3B140E] dark:text-[#E0978C] font-semibold'
                         : hasScheduled
-                          ? 'bg-[#F3F6F4] dark:bg-[#19211E] text-[#161C19] dark:text-[#EEF1EE] hover:bg-[#EAF4EF] dark:hover:bg-[#1F2E28]'
+                          ? 'bg-[#F3F6F4] dark:bg-[#19211E] text-[#161C19] dark:text-[#EEF1EE] hover:bg-[#F9E9E5] dark:hover:bg-[#2E211F]'
                           : cell.inCurrentMonth
                             ? 'text-[#161C19] dark:text-[#DEE4E1] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
-                            : 'text-[#B8BFBC] dark:text-[#4F5854] hover:bg-black/[0.025] dark:hover:bg-white/[0.03]'
+                            : 'text-[#B8BFBC] dark:text-[#58504F] hover:bg-black/[0.025] dark:hover:bg-white/[0.03]'
                   }`}
                 >
                   {isSelected && (
@@ -205,7 +205,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       layoutId="calendar-selected-day"
                       transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-b from-[#175B45] to-[#104232] dark:from-[#27795A] dark:to-[#1D6147] shadow-[0_6px_14px_-6px_rgba(14,58,44,0.5)]"
+                      className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-b from-[#5B2017] to-[#421710] dark:from-[#793227] dark:to-[#61261D] shadow-[0_6px_14px_-6px_rgba(58, 20, 14, 0.5)]"
                     />
                   )}
                   {/* Top-right Check Indicator when studied */}
@@ -214,8 +214,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       aria-hidden="true"
                       className={`absolute z-10 top-1 right-1 flex items-center justify-center ${
                         isSelected
-                          ? 'text-[#B7EAD3]'
-                          : 'text-[#114736] dark:text-[#74D5AA]'
+                          ? 'text-[#EABEB7]'
+                          : 'text-[#b3352b] dark:text-[#E0785F]'
                       }`}
                     >
                       <Check className="w-2.5 h-2.5" strokeWidth={3} />
@@ -233,7 +233,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           ? 'text-[#F2CE8A] font-semibold'
                           : cell.overdueCount > 0
                             ? 'text-[#B46E1E] dark:text-[#E6B971] font-semibold'
-                            : 'text-[#114736] dark:text-[#74D5AA] font-semibold'
+                            : 'text-[#b3352b] dark:text-[#E0785F] font-semibold'
                       }`}
                     >
                       {cell.scheduledCount}L
@@ -245,9 +245,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
 
           {/* Quiet Legend */}
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#68726D] dark:text-[#8E9A94] border-t border-black/[0.05] dark:border-white/[0.06]">
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#726968] dark:text-[#9A908E] border-t border-black/[0.05] dark:border-white/[0.06]">
             <span className="inline-flex items-center gap-1">
-              <Check className="w-3 h-3 text-[#124938] dark:text-[#6EC49F]" strokeWidth={2.6} />
+              <Check className="w-3 h-3 text-[#b3352b] dark:text-[#D96A54]" strokeWidth={2.6} />
               <span>右上角勾 = 当日已打卡</span>
             </span>
             <span>底部 L = 待复习 List 数</span>
@@ -267,7 +267,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               {selectedDetail.date}
               {selectedDetail.date === today ? '（今日）' : ''}
             </h2>
-            <span className="text-xs text-[#6E7672] dark:text-[#8E9894] font-num">
+            <span className="text-xs text-[#6E7672] dark:text-[#988F8E] font-num">
               {selectedDetail.learned + selectedDetail.reviewed > 0
                 ? `已学 ${selectedDetail.learned} · 复习 ${selectedDetail.reviewed} 词`
                 : '暂无打卡记录'}
@@ -293,7 +293,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     key={list.id}
                     type="button"
                     onClick={() => onOpenList(activeBookId, list.id)}
-                    className="w-full min-h-[58px] px-4 py-3 text-left flex items-center justify-between gap-2 hover:bg-[#F5FAF7] dark:hover:bg-[#192822] transition-colors"
+                    className="w-full min-h-[58px] px-4 py-3 text-left flex items-center justify-between gap-2 hover:bg-[#F5FAF7] dark:hover:bg-[#281b19] transition-colors"
                   >
                     <div className="min-w-0">
                       <div className="flex items-baseline gap-2">
@@ -304,17 +304,17 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           className={`text-xs font-medium ${
                             isOverdue
                               ? 'text-[#B46E1E] dark:text-[#E5B067]'
-                              : 'text-[#124938] dark:text-[#6EC49F]'
+                              : 'text-[#b3352b] dark:text-[#D96A54]'
                           }`}
                         >
                           第 {round} 轮复习{isOverdue ? '（已顺延）' : ''}
                         </span>
                       </div>
-                      <div className="mt-0.5 text-[11.5px] text-[#68726D] dark:text-[#8E9A94] font-num">
+                      <div className="mt-0.5 text-[11.5px] text-[#726968] dark:text-[#9A908E] font-num">
                         {list.wordIds.length} 词 · 均熟 {avg.toFixed(1)}
                       </div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-[#124938] dark:text-[#6EC49F] shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-[#b3352b] dark:text-[#D96A54] shrink-0" />
                   </button>
                 );
               })}
@@ -334,7 +334,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             >
               未来 7 天复习负载
             </h2>
-            <span className="text-[11px] text-[#68726D] dark:text-[#8E9A94]">
+            <span className="text-[11px] text-[#726968] dark:text-[#9A908E]">
               点按柱体查看当日
             </span>
           </div>
@@ -358,7 +358,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   <span
                     className={`text-[11px] font-num leading-none h-3 ${
                       day.listCount > 0
-                        ? 'font-semibold text-[#124938] dark:text-[#6EC49F]'
+                        ? 'font-semibold text-[#b3352b] dark:text-[#D96A54]'
                         : 'text-transparent'
                     }`}
                   >
@@ -373,8 +373,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         transition={{ type: 'spring', stiffness: 320, damping: 28 }}
                         className={`w-full rounded-t-md rounded-b-[2px] transition-colors ${
                           active
-                            ? 'bg-gradient-to-t from-[#114736] to-[#237B5C] dark:from-[#3A8F6D] dark:to-[#74D5AA]'
-                            : 'bg-[#77B59B] dark:bg-[#3A7D62]'
+                            ? 'bg-gradient-to-t from-[#b3352b] to-[#7B2F23] dark:from-[#8F453A] dark:to-[#E0785F]'
+                            : 'bg-[#B57F77] dark:bg-[#7D433A]'
                         }`}
                       />
                     ) : (
@@ -385,8 +385,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   <span
                     className={`text-[10.5px] font-num leading-none px-1.5 py-0.5 rounded-md whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#124938] dark:bg-[#236B50] text-white font-semibold'
-                        : 'text-[#646E69] dark:text-[#8E9A94]'
+                        ? 'bg-[#b3352b] dark:bg-[#B3352B] text-white font-semibold'
+                        : 'text-[#6E6564] dark:text-[#9A908E]'
                     }`}
                   >
                     {day.label}

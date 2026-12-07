@@ -56,7 +56,7 @@ export const BookPickerSheet: React.FC<BookPickerSheetProps> = ({
               type="button"
               onClick={onClose}
               aria-label="关闭词书选择"
-              className="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-xl text-[#6F7673] dark:text-[#949E99] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
+              className="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-xl text-[#6F7673] dark:text-[#9E9594] hover:bg-black/[0.045] dark:hover:bg-white/[0.07] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -83,7 +83,7 @@ export const BookPickerSheet: React.FC<BookPickerSheetProps> = ({
                 aria-pressed={active}
                 className={`w-full min-h-[64px] px-5 py-3 text-left flex items-center justify-between gap-3 transition-colors ${
                   active
-                    ? 'bg-[#EDF5F1] dark:bg-[#1B2B24]'
+                    ? 'bg-[#EDF5F1] dark:bg-[#2B1D1B]'
                     : 'hover:bg-black/[0.025] dark:hover:bg-white/[0.03]'
                 }`}
               >
@@ -100,13 +100,13 @@ export const BookPickerSheet: React.FC<BookPickerSheetProps> = ({
                   <div
                     className={`text-[14.5px] font-semibold truncate ${
                       active
-                        ? 'text-[#124938] dark:text-[#6EC49F]'
+                        ? 'text-[#b3352b] dark:text-[#D96A54]'
                         : 'text-[#161918] dark:text-[#EAECEB]'
                     }`}
                   >
                     {meta.name}
                   </div>
-                  <div className="mt-0.5 text-xs text-[#767D7A] dark:text-[#8A9490] font-num">
+                  <div className="mt-0.5 text-xs text-[#767D7A] dark:text-[#948B8A] font-num">
                     {totalWords} 词
                     <span className="mx-1.5" aria-hidden="true">·</span>
                     {totalLists > 0
@@ -117,7 +117,7 @@ export const BookPickerSheet: React.FC<BookPickerSheetProps> = ({
                 </span>
                 {active && (
                   <Check
-                    className="w-4 h-4 text-[#124938] dark:text-[#6EC49F] shrink-0"
+                    className="w-4 h-4 text-[#b3352b] dark:text-[#D96A54] shrink-0"
                     strokeWidth={2.4}
                   />
                 )}

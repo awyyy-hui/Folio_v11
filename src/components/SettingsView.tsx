@@ -151,10 +151,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {/* Theme Switch */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#5C646C] dark:text-[#98A29E]">
+              <span className="text-xs font-medium text-[#5C646C] dark:text-[#A29998]">
                 外观主题
               </span>
-              <span className="text-xs text-[#828A92] dark:text-[#848E8A]">
+              <span className="text-xs text-[#828A92] dark:text-[#8E8584]">
                 {preferences.theme === 'dark' ? '暖炭深色' : '纸感浅色'}
               </span>
             </div>
@@ -179,7 +179,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     className={`min-h-[44px] px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
                       active
                         ? 'folio-segment-active text-[#14171A] dark:text-[#F2F5F3] font-semibold'
-                        : 'text-[#646B72] dark:text-[#8E9893] hover:text-[#14171A] dark:hover:text-[#ECEFEA]'
+                        : 'text-[#646B72] dark:text-[#988F8E] hover:text-[#14171A] dark:hover:text-[#ECEFEA]'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -193,10 +193,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {/* Font Size Switch */}
           <div className="space-y-2 pt-3 border-t border-black/[0.05] dark:border-white/[0.06]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#5C646C] dark:text-[#98A29E]">
+              <span className="text-xs font-medium text-[#5C646C] dark:text-[#A29998]">
                 刷词字号
               </span>
-              <span className="text-xs text-[#828A92] dark:text-[#848E8A]">
+              <span className="text-xs text-[#828A92] dark:text-[#8E8584]">
                 {preferences.fontSize === 'large' ? '大字上下双层' : '标准紧凑单行'}
               </span>
             </div>
@@ -221,7 +221,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     className={`min-h-[44px] px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
                       active
                         ? 'folio-segment-active text-[#14171A] dark:text-[#F2F5F3] font-semibold'
-                        : 'text-[#646B72] dark:text-[#8E9893] hover:text-[#14171A] dark:hover:text-[#ECEFEA]'
+                        : 'text-[#646B72] dark:text-[#988F8E] hover:text-[#14171A] dark:hover:text-[#ECEFEA]'
                     }`}
                   >
                     <Type className="w-3.5 h-3.5 shrink-0" />
@@ -235,10 +235,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {/* Word Headword Font Switch (Serif vs Sans) */}
           <div className="space-y-2 pt-3 border-t border-black/[0.05] dark:border-white/[0.06]">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#5C646C] dark:text-[#98A29E]">
+              <span className="text-xs font-medium text-[#5C646C] dark:text-[#A29998]">
                 英文词头字体
               </span>
-              <span className="text-xs text-[#828A92] dark:text-[#848E8A]">
+              <span className="text-xs text-[#828A92] dark:text-[#8E8584]">
                 {preferences.wordFont === 'serif' ? '书卷衬线 · 词典韵味' : '现代无衬线 · 利落清晰'}
               </span>
             </div>
@@ -263,7 +263,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     className={`min-h-[44px] px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors ${
                       active
                         ? 'folio-segment-active text-[#14171A] dark:text-[#F2F5F3] font-semibold'
-                        : 'text-[#646B72] dark:text-[#8E9893] hover:text-[#14171A] dark:hover:text-[#ECEFEA]'
+                        : 'text-[#646B72] dark:text-[#988F8E] hover:text-[#14171A] dark:hover:text-[#ECEFEA]'
                     }`}
                   >
                     <span className={`${opt.sampleClass} text-[13px] font-semibold leading-none`}>
@@ -292,7 +292,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               type="button"
               onClick={handleTestSpeech}
-              className="min-h-[44px] px-3 rounded-xl bg-[#EAF3EE] dark:bg-[#182B22] hover:bg-[#DCECE4] dark:hover:bg-[#1F372C] text-xs font-semibold text-[#124938] dark:text-[#6EC49F] flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              className="min-h-[44px] px-3 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] hover:bg-[#F3DAD5] dark:hover:bg-[#3A1712] text-xs font-semibold text-[#b3352b] dark:text-[#D96A54] flex items-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Volume2 className="w-3.5 h-3.5 shrink-0" />
               <span>试听</span>
@@ -300,7 +300,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           <div className="space-y-2">
-            <span className="block text-xs font-medium text-[#5C646C] dark:text-[#98A29E]">
+            <span className="block text-xs font-medium text-[#5C646C] dark:text-[#A29998]">
               口音偏好
             </span>
             <div
@@ -324,7 +324,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     className={`min-h-[44px] px-2.5 rounded-xl text-xs whitespace-nowrap transition-colors ${
                       active
                         ? 'folio-segment-active text-[#14171A] dark:text-[#F2F5F3] font-semibold'
-                        : 'text-[#646B72] dark:text-[#8E9893] hover:text-[#14171A] dark:hover:text-[#ECEFEA] font-medium'
+                        : 'text-[#646B72] dark:text-[#988F8E] hover:text-[#14171A] dark:hover:text-[#ECEFEA] font-medium'
                     }`}
                   >
                     {opt.label}
@@ -335,7 +335,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           <div className="space-y-2 pt-3 border-t border-black/[0.05] dark:border-white/[0.06]">
-            <span className="block text-xs font-medium text-[#5C646C] dark:text-[#98A29E]">
+            <span className="block text-xs font-medium text-[#5C646C] dark:text-[#A29998]">
               朗读语速
             </span>
             <div className="grid grid-cols-4 gap-1.5">
@@ -387,14 +387,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <button
                 type="button"
                 onClick={() => onUpdatePreferences({ examDate: null })}
-                className="text-xs text-[#7A828A] dark:text-[#8E9893] hover:text-[#C53030] dark:hover:text-[#E57373] transition-colors"
+                className="text-xs text-[#7A828A] dark:text-[#988F8E] hover:text-[#C53030] dark:hover:text-[#E57373] transition-colors"
               >
                 清除日期
               </button>
             )}
           </div>
 
-          <p className="text-xs leading-relaxed text-[#646E69] dark:text-[#8E9893]">
+          <p className="text-xs leading-relaxed text-[#6E6564] dark:text-[#988F8E]">
             设定目标初试日期后，首页与计划设置将自动计算预计刷完日期，并反推建议每日词量。
           </p>
 
@@ -423,7 +423,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {/* Custom Theme-Aware Date Stepper (YYYY-MM-DD) */}
           <div className="pt-2 border-t border-black/[0.05] dark:border-white/[0.06] space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#646E69] dark:text-[#8E9893]">自定义初试日期</span>
+              <span className="text-xs text-[#6E6564] dark:text-[#988F8E]">自定义初试日期</span>
               <span
                 data-testid="settings-exam-date-value"
                 className="text-xs font-num font-semibold text-[#14171A] dark:text-[#ECEFEA]"
@@ -439,7 +439,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   type="button"
                   aria-label="减少年份"
                   onClick={() => commitExamDate(pickerYear - 1, pickerMonth, pickerDay)}
-                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#98A29E]"
+                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#A29998]"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -447,13 +447,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className="text-xs font-num font-semibold text-[#14171A] dark:text-[#ECEFEA]">
                     {pickerYear}
                   </div>
-                  <div className="text-[9.5px] text-[#868E96] dark:text-[#7E8884]">年</div>
+                  <div className="text-[9.5px] text-[#868E96] dark:text-[#887F7E]">年</div>
                 </div>
                 <button
                   type="button"
                   aria-label="增加年份"
                   onClick={() => commitExamDate(pickerYear + 1, pickerMonth, pickerDay)}
-                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#98A29E]"
+                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#A29998]"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -471,7 +471,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       pickerDay,
                     )
                   }
-                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#98A29E]"
+                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#A29998]"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -479,7 +479,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className="text-xs font-num font-semibold text-[#14171A] dark:text-[#ECEFEA]">
                     {pad2(pickerMonth)}
                   </div>
-                  <div className="text-[9.5px] text-[#868E96] dark:text-[#7E8884]">月</div>
+                  <div className="text-[9.5px] text-[#868E96] dark:text-[#887F7E]">月</div>
                 </div>
                 <button
                   type="button"
@@ -491,7 +491,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       pickerDay,
                     )
                   }
-                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#98A29E]"
+                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#A29998]"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -510,7 +510,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       pickerDay <= 1 ? maxPrev : pickerDay - 1,
                     );
                   }}
-                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#98A29E]"
+                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#A29998]"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -518,7 +518,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className="text-xs font-num font-semibold text-[#14171A] dark:text-[#ECEFEA]">
                     {pad2(pickerDay)}
                   </div>
-                  <div className="text-[9.5px] text-[#868E96] dark:text-[#7E8884]">日</div>
+                  <div className="text-[9.5px] text-[#868E96] dark:text-[#887F7E]">日</div>
                 </div>
                 <button
                   type="button"
@@ -531,7 +531,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       pickerDay >= maxCur ? 1 : pickerDay + 1,
                     );
                   }}
-                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#98A29E]"
+                  className="w-7 h-7 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.08] flex items-center justify-center text-[#555D65] dark:text-[#A29998]"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -540,7 +540,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {preferences.examDate && daysToExam !== null && (
-            <div className="text-xs text-[#124938] dark:text-[#6EC49F] font-medium font-num">
+            <div className="text-xs text-[#b3352b] dark:text-[#D96A54] font-medium font-num">
               {daysToExam > 0
                 ? `距离 ${preferences.examDate} 还有 ${daysToExam} 天`
                 : daysToExam === 0
@@ -562,7 +562,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             >
               单本词书进度重置
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#646E69] dark:text-[#8E9893]">
+            <p className="mt-1 text-xs leading-relaxed text-[#6E6564] dark:text-[#988F8E]">
               仅清空指定词书的每日计划、List 状态、熟记度与打卡记录，不影响其他词书。建议先在「我的」中导出 JSON 备份。
             </p>
           </div>
@@ -582,7 +582,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <div className="text-[13.5px] font-semibold text-[#14171A] dark:text-[#ECEFEA] truncate">
                       {WORDBOOK_META[id].name}
                     </div>
-                    <div className="text-[11.5px] text-[#7E868E] dark:text-[#8E9A94] font-num">
+                    <div className="text-[11.5px] text-[#7E868E] dark:text-[#9A908E] font-num">
                       共 {WORDBOOK_WORDS[id].length} 词 · 已学 {learnedCount}/{b.lists.length} List
                     </div>
                   </div>
@@ -593,7 +593,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     className={`min-h-[44px] px-3 rounded-xl text-xs font-semibold flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors ${
                       hasData
                         ? 'bg-[#FDF0EE] dark:bg-[#321B1A] text-[#C53030] dark:text-[#F8B4B4] hover:bg-[#FCE2DF] dark:hover:bg-[#3F2120]'
-                        : 'bg-black/[0.03] dark:bg-white/[0.04] text-[#A4ACB4] dark:text-[#555F5B] cursor-not-allowed'
+                        : 'bg-black/[0.03] dark:bg-white/[0.04] text-[#A4ACB4] dark:text-[#5F5655] cursor-not-allowed'
                     }`}
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -617,7 +617,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             >
               关于与反馈
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#646E69] dark:text-[#8E9893]">
+            <p className="mt-1 text-xs leading-relaxed text-[#6E6564] dark:text-[#988F8E]">
               Folio 是一个独立开发的小工具，离线优先、无广告、不上传学习数据。
             </p>
           </div>
@@ -633,7 +633,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   意见反馈与赞赏
                 </span>
               </span>
-              <ChevronRight className="w-4 h-4 shrink-0 text-[#9AA29E] dark:text-[#6B7672]" />
+              <ChevronRight className="w-4 h-4 shrink-0 text-[#9AA29E] dark:text-[#766C6B]" />
             </button>
           </div>
         </section>
@@ -665,7 +665,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <h3 className="text-base font-semibold text-[#14171A] dark:text-[#ECEFEA]">
                   确认重置「{WORDBOOK_META[confirmResetBookId].name}」？
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#6E767E] dark:text-[#98A29E]">
+                <p className="mt-1 text-xs leading-relaxed text-[#6E767E] dark:text-[#A29998]">
                   该词书的每日计划、已学 List、单词熟记度及打卡记录将被清空且无法撤销（其余三本词书不受影响）。
                 </p>
               </div>

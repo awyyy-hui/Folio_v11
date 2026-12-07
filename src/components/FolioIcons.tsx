@@ -227,7 +227,7 @@ export const BrassRibbonIcon: React.FC<{ className?: string }> = ({
         strokeWidth="0.85"
         strokeDasharray="2 2.5"
       />
-      <path d="M2 0H26V3H2V0Z" fill="#092119" fillOpacity="0.28" />
+      <path d="M2 0H26V3H2V0Z" fill="#210c09" fillOpacity="0.28" />
     </svg>
   );
 };

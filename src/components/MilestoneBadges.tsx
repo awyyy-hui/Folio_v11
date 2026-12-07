@@ -77,7 +77,7 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
         >
           里程碑
         </h2>
-        <span className="text-[11px] text-[#828A86] dark:text-[#8E9A94] font-num">
+        <span className="text-[11px] text-[#828A86] dark:text-[#9A908E] font-num">
           {milestones.filter((m) => m.achieved).length} / {milestones.length} 已达成
         </span>
       </div>
@@ -88,7 +88,7 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
             <div
               className={`relative rounded-2xl p-1 transition-[background-color,box-shadow] duration-300 ${
                 m.achieved
-                  ? 'bg-[#F8F3E8] dark:bg-[#202923] ring-1 ring-[#C8923E]/30 dark:ring-[#E6B971]/25 shadow-[0_4px_12px_-6px_rgba(184,125,47,0.35)]'
+                  ? 'bg-[#F8F3E8] dark:bg-[#241b17] ring-1 ring-[#C8923E]/30 dark:ring-[#E6B971]/25 shadow-[0_4px_12px_-6px_rgba(184,125,47,0.35)]'
                   : ''
               }`}
             >
@@ -111,7 +111,7 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
               className={`text-[10.5px] leading-tight ${
                 m.achieved
                   ? 'font-semibold text-[#161C19] dark:text-[#EEF1EE]'
-                  : 'font-medium text-[#7C8681] dark:text-[#7D8783]'
+                  : 'font-medium text-[#867D7C] dark:text-[#877E7D]'
               }`}
             >
               {m.label}
@@ -121,12 +121,12 @@ export const MilestoneBadges: React.FC<MilestoneBadgesProps> = ({
                 className={`h-full rounded-full transition-[width,background-color] duration-300 ${
                   m.achieved
                     ? 'bg-[#B87D2F] dark:bg-[#E6B971]'
-                    : 'bg-[#114736]/55 dark:bg-[#6BD0A3]/55'
+                    : 'bg-[#b3352b]/55 dark:bg-[#D96A54]/55'
                 }`}
                 style={{ width: `${Math.round(m.ratio * 100)}%` }}
               />
             </div>
-            <span className="text-[9.5px] leading-tight text-[#8A948F] dark:text-[#737E79] font-num">
+            <span className="text-[9.5px] leading-tight text-[#948B8A] dark:text-[#7E7473] font-num">
               {m.detail}
             </span>
           </li>

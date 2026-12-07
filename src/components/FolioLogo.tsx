@@ -5,7 +5,7 @@ interface FolioLogoProps {
 }
 
 /**
- * Folio 品牌标识：深松针绒面底板上的层叠棉纸折页与铜金书签 glint。
+ * Folio 品牌标识：朱砂绒面底板上的层叠棉纸折页与铜金书签 glint。
  * 使用 useId 保证同一页面渲染多处标识时 SVG 渐变与滤镜 id 绝不冲突。
  */
 export const FolioLogo: React.FC<FolioLogoProps> = ({ className = 'w-7 h-7' }) => {
@@ -28,9 +28,9 @@ export const FolioLogo: React.FC<FolioLogoProps> = ({ className = 'w-7 h-7' }) =
     >
       <defs>
         <radialGradient id={bgId} cx="30%" cy="18%" r="90%">
-          <stop offset="0%" stopColor="#1E5541" />
-          <stop offset="52%" stopColor="#123A2C" />
-          <stop offset="100%" stopColor="#0A2119" />
+          <stop offset="0%" stopColor="#C23A2E" />
+          <stop offset="52%" stopColor="#9E2F24" />
+          <stop offset="100%" stopColor="#5C1A12" />
         </radialGradient>
         <linearGradient id={spineId} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#BDB4A2" />
@@ -48,8 +48,8 @@ export const FolioLogo: React.FC<FolioLogoProps> = ({ className = 'w-7 h-7' }) =
           <stop offset="100%" stopColor="#E4DCCB" />
         </linearGradient>
         <linearGradient id={shadeId} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#081812" stopOpacity="0.48" />
-          <stop offset="100%" stopColor="#081812" stopOpacity="0" />
+          <stop offset="0%" stopColor="#180a08" stopOpacity="0.48" />
+          <stop offset="100%" stopColor="#180a08" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={goldId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#F4D391" />

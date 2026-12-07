@@ -8,9 +8,9 @@
               <stop offset="100%" stop-color="#8F6220"/>
             </linearGradient>
             <radialGradient id="bd4-enamel" cx="50%" cy="42%" r="64%">
-              <stop offset="0%" stop-color="#206B53"/>
-              <stop offset="56%" stop-color="#114031"/>
-              <stop offset="100%" stop-color="#072017"/>
+              <stop offset="0%" stop-color="#6B2A20"/>
+              <stop offset="56%" stop-color="#401711"/>
+              <stop offset="100%" stop-color="#200a07"/>
             </radialGradient>
             <linearGradient id="bd4-gold-bright" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FFF0C4"/>

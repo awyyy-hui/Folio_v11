@@ -84,7 +84,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
             <button
               type="button"
               onClick={handlePrint}
-              className="min-h-[44px] px-3 rounded-xl bg-[#124938] dark:bg-[#1D6E52] hover:bg-[#0D392C] text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[44px] px-3 rounded-xl bg-[#b3352b] dark:bg-[#A93226] hover:bg-[#7A241B] text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>打印 / PDF</span>
@@ -106,7 +106,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
               className={`min-h-[44px] px-2 rounded-lg text-xs whitespace-nowrap transition-colors ${
                 mode === 'dictation'
                   ? 'folio-segment-active text-[#14171A] dark:text-[#ECEFEA] font-semibold'
-                  : 'text-[#646B72] dark:text-[#8E9893]'
+                  : 'text-[#646B72] dark:text-[#988F8E]'
               }`}
             >
               默写版
@@ -118,7 +118,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
               className={`min-h-[44px] px-2 rounded-lg text-xs whitespace-nowrap transition-colors ${
                 mode === 'reference'
                   ? 'folio-segment-active text-[#14171A] dark:text-[#ECEFEA] font-semibold'
-                  : 'text-[#646B72] dark:text-[#8E9893]'
+                  : 'text-[#646B72] dark:text-[#988F8E]'
               }`}
             >
               对照版
@@ -142,7 +142,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
         <article
           data-testid="print-a4-sheet"
           data-print-mode={mode}
-          className="bg-white text-[#14171A] rounded-2xl border border-black/[0.06] p-4 sm:p-5 shadow-[0_8px_24px_-8px_rgba(15,28,22,0.08)] print:border-none print:shadow-none print:rounded-none print:p-0"
+          className="bg-white text-[#14171A] rounded-2xl border border-black/[0.06] p-4 sm:p-5 shadow-[0_8px_24px_-8px_rgba(28, 17, 15, 0.08)] print:border-none print:shadow-none print:rounded-none print:p-0"
         >
           <div className="pb-2.5 mb-3 border-b-2 border-[#14171A] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
             <h2 className="text-[16.5px] font-bold tracking-tight text-[#14171A] leading-snug">
@@ -176,7 +176,7 @@ export const PrintSheetView: React.FC<PrintSheetViewProps> = ({
                       <span key={sIdx}>
                         {sIdx > 0 && <span className="text-[#9FA6AE]">；</span>}
                         {seg.pos && (
-                          <span className="font-semibold text-[#124938] mr-0.5">
+                          <span className="font-semibold text-[#b3352b] mr-0.5">
                             {seg.pos}
                           </span>
                         )}

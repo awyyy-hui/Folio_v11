@@ -65,7 +65,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         </h2>
       )}
       {description && (
-        <p className="max-w-[34ch] text-[11.5px] leading-relaxed text-[#646E69] dark:text-[#8A9490]">
+        <p className="max-w-[34ch] text-[11.5px] leading-relaxed text-[#6E6564] dark:text-[#948B8A]">
           {description}
         </p>
       )}

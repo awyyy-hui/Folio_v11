@@ -7,9 +7,9 @@
               <stop offset="100%" stop-color="#9E712D"/>
             </linearGradient>
             <radialGradient id="bd2-enamel" cx="38%" cy="28%" r="76%">
-              <stop offset="0%" stop-color="#1E634D"/>
-              <stop offset="56%" stop-color="#124334"/>
-              <stop offset="100%" stop-color="#09261D"/>
+              <stop offset="0%" stop-color="#63271E"/>
+              <stop offset="56%" stop-color="#431912"/>
+              <stop offset="100%" stop-color="#260D09"/>
             </radialGradient>
             <linearGradient id="bd2-paper-top" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#EAE4D8"/>

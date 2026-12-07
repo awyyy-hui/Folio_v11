@@ -35,7 +35,7 @@ export const ExportSheet: React.FC<ExportSheetProps> = ({
             <h2 className="text-base font-semibold text-[#14171A] dark:text-[#EEF1F0]">
               导出与 A4 打印 · {title}
             </h2>
-            <p className="text-xs text-[#646E69] dark:text-[#8E989E] mt-0.5 truncate tabular-nums">
+            <p className="text-xs text-[#6E6564] dark:text-[#8E989E] mt-0.5 truncate tabular-nums">
               共 {wordCount} 词 · {filename}
             </p>
           </div>
@@ -53,7 +53,7 @@ export const ExportSheet: React.FC<ExportSheetProps> = ({
           <button
             type="button"
             onClick={() => onOpenPrint('dictation')}
-            className="w-full min-h-[50px] px-4 rounded-xl bg-gradient-to-b from-[#165441] to-[#0F3D2E] hover:from-[#124837] hover:to-[#0C3125] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(15,61,46,0.4)] transition-colors"
+            className="w-full min-h-[50px] px-4 rounded-xl bg-gradient-to-b from-[#541e16] to-[#3D150F] hover:from-[#481912] hover:to-[#31110C] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(61, 21, 15, 0.4)] transition-colors"
           >
             <Printer className="w-4 h-4 shrink-0" />
             <span>A4 默写打印版（左英文右横线）</span>
@@ -62,7 +62,7 @@ export const ExportSheet: React.FC<ExportSheetProps> = ({
           <button
             type="button"
             onClick={() => onOpenPrint('reference')}
-            className="w-full min-h-[48px] px-4 rounded-xl bg-[#EAF3EE] dark:bg-[#182B22] hover:bg-[#DCECE4] dark:hover:bg-[#1F372C] text-[#124938] dark:text-[#6EC49F] text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[48px] px-4 rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] hover:bg-[#F3DAD5] dark:hover:bg-[#3A1712] text-[#b3352b] dark:text-[#D96A54] text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
           >
             <FileText className="w-4 h-4 shrink-0" />
             <span>A4 对照打印版（双栏含释义）</span>

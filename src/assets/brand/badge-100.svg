@@ -8,14 +8,14 @@
               <stop offset="100%" stop-color="#8C5F1F"/>
             </linearGradient>
             <radialGradient id="bd3-enamel" cx="50%" cy="40%" r="65%">
-              <stop offset="0%" stop-color="#216B53"/>
-              <stop offset="55%" stop-color="#134535"/>
-              <stop offset="100%" stop-color="#08231A"/>
+              <stop offset="0%" stop-color="#6B2B21"/>
+              <stop offset="55%" stop-color="#451a13"/>
+              <stop offset="100%" stop-color="#230C08"/>
             </radialGradient>
             <linearGradient id="bd3-ribbon" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#0F3A2C"/>
-              <stop offset="50%" stop-color="#17523F"/>
-              <stop offset="100%" stop-color="#0B2A20"/>
+              <stop offset="0%" stop-color="#3A150F"/>
+              <stop offset="50%" stop-color="#521F17"/>
+              <stop offset="100%" stop-color="#2A0F0B"/>
             </linearGradient>
             <linearGradient id="bd3-gold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FCE4AF"/>

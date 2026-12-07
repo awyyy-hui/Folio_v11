@@ -230,7 +230,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                                 selectedListNumbers: [...learnedListNumbers],
                               }))
                             }
-                            className="min-h-[44px] text-[#124938] dark:text-[#4CD49A] hover:underline font-semibold whitespace-nowrap"
+                            className="min-h-[44px] text-[#b3352b] dark:text-[#E0785F] hover:underline font-semibold whitespace-nowrap"
                           >
                             全选已学
                           </button>
@@ -244,7 +244,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                                 selectedListNumbers: [],
                               }))
                             }
-                            className="min-h-[44px] text-[#646E69] dark:text-[#8E989E] hover:text-[#14171A] dark:hover:text-[#EEF1F0] whitespace-nowrap"
+                            className="min-h-[44px] text-[#6E6564] dark:text-[#8E989E] hover:text-[#14171A] dark:hover:text-[#EEF1F0] whitespace-nowrap"
                           >
                             清空
                           </button>
@@ -268,7 +268,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                               onClick={() => setChunkIndex(idx)}
                               className={`min-h-[44px] px-2.5 rounded-xl text-xs font-num whitespace-nowrap shrink-0 transition-colors ${
                                 active
-                                  ? 'bg-[#EAF4EF] dark:bg-[#173026] text-[#124938] dark:text-[#4CD49A] font-semibold'
+                                  ? 'bg-[#F9E9E5] dark:bg-[#2e1512] text-[#b3352b] dark:text-[#E0785F] font-semibold'
                                   : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#646B72] dark:text-[#8E989E]'
                               }`}
                             >
@@ -292,9 +292,9 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                             onClick={() => handleToggleListNumber(list.listNumber)}
                             className={`min-h-[44px] rounded-xl text-xs font-num transition-colors flex flex-col items-center justify-center leading-tight ${
                               selected
-                                ? 'bg-[#124938] dark:bg-[#1D6E52] text-white font-semibold'
+                                ? 'bg-[#b3352b] dark:bg-[#A93226] text-white font-semibold'
                                 : isLearned
-                                  ? 'bg-[#EAF3EE] dark:bg-[#182B22] text-[#124938] dark:text-[#6EC49F] font-medium'
+                                  ? 'bg-[#F9E9E5] dark:bg-[#2E1512] text-[#b3352b] dark:text-[#D96A54] font-medium'
                                   : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#363D44] dark:text-[#CFD7D3]'
                             }`}
                           >
@@ -337,7 +337,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                     onClick={() => handleSelectFamiliarityPreset(preset.min, preset.max)}
                     className={`min-h-[44px] px-3 rounded-xl text-xs whitespace-nowrap transition-colors ${
                       active
-                        ? 'bg-[#124938] dark:bg-[#1D6E52] text-white font-semibold'
+                        ? 'bg-[#b3352b] dark:bg-[#A93226] text-white font-semibold'
                         : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#363D44] dark:text-[#CFD7D3]'
                     }`}
                   >
@@ -351,7 +351,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
               <div>
                 <label
                   htmlFor="fam-min-input"
-                  className="block text-[11.5px] text-[#646E69] dark:text-[#8E989E] mb-1"
+                  className="block text-[11.5px] text-[#6E6564] dark:text-[#8E989E] mb-1"
                 >
                   最低熟记值（0–20）
                 </label>
@@ -364,7 +364,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                   value={minInput}
                   onChange={(e) => setMinInput(e.target.value)}
                   onBlur={() => setMinInput(String(effectiveDraft.minFamiliarity))}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#124938]/40 dark:focus:border-[#34D399]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#124938]/10 transition-colors"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#b3352b]/40 dark:focus:border-[#E0785F]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#b3352b]/10 transition-colors"
                 />
               </div>
 
@@ -375,7 +375,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
               <div>
                 <label
                   htmlFor="fam-max-input"
-                  className="block text-[11.5px] text-[#646E69] dark:text-[#8E989E] mb-1"
+                  className="block text-[11.5px] text-[#6E6564] dark:text-[#8E989E] mb-1"
                 >
                   最高熟记值（0–20）
                 </label>
@@ -388,7 +388,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
                   value={maxInput}
                   onChange={(e) => setMaxInput(e.target.value)}
                   onBlur={() => setMaxInput(String(effectiveDraft.maxFamiliarity))}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#124938]/40 dark:focus:border-[#34D399]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#124938]/10 transition-colors"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-transparent focus:border-[#b3352b]/40 dark:focus:border-[#E0785F]/45 focus:bg-white dark:focus:bg-[#16191B] font-num text-sm text-[#14171A] dark:text-[#EEF1F0] focus:outline-none focus:ring-4 focus:ring-[#b3352b]/10 transition-colors"
                 />
               </div>
             </div>
@@ -407,7 +407,7 @@ export const AllWordsFilterSheet: React.FC<AllWordsFilterSheetProps> = ({
           <button
             type="button"
             onClick={handleConfirm}
-            className="flex-1 min-h-[48px] px-4 rounded-xl bg-gradient-to-b from-[#165441] to-[#0F3D2E] hover:from-[#124837] hover:to-[#0C3125] active:scale-[0.99] text-white text-sm font-semibold whitespace-nowrap shadow-[0_8px_20px_-6px_rgba(15,61,46,0.4)] transition-[color,background-color,border-color,transform,opacity] tabular-nums"
+            className="flex-1 min-h-[48px] px-4 rounded-xl bg-gradient-to-b from-[#541e16] to-[#3D150F] hover:from-[#481912] hover:to-[#31110C] active:scale-[0.99] text-white text-sm font-semibold whitespace-nowrap shadow-[0_8px_20px_-6px_rgba(61, 21, 15, 0.4)] transition-[color,background-color,border-color,transform,opacity] tabular-nums"
           >
             查看 {previewCount} 个单词
           </button>

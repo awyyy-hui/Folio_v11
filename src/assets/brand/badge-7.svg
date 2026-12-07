@@ -7,9 +7,9 @@
               <stop offset="100%" stop-color="#9A8A6E"/>
             </linearGradient>
             <radialGradient id="bd1-enamel" cx="38%" cy="28%" r="76%">
-              <stop offset="0%" stop-color="#1C5D49"/>
-              <stop offset="58%" stop-color="#134233"/>
-              <stop offset="100%" stop-color="#0B2A20"/>
+              <stop offset="0%" stop-color="#5D251C"/>
+              <stop offset="58%" stop-color="#421913"/>
+              <stop offset="100%" stop-color="#2A0F0B"/>
             </radialGradient>
             <linearGradient id="bd1-paper" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FDFBF7"/>
@@ -40,7 +40,7 @@
 
             <!-- 中心图形：单叶柔弧书页 + 初萌嫩芽（象征第一周起步） -->
             <!-- 柔和底影 -->
-            <ellipse cx="256" cy="340" rx="58" ry="9" fill="#061913" opacity="0.38"/>
+            <ellipse cx="256" cy="340" rx="58" ry="9" fill="#190906" opacity="0.38"/>
             <!-- 单页柔弧纸叶 -->
             <path d="M 192 204 C 228 184, 276 176, 316 180 Q 323 181, 323 189 L 323 288 Q 323 295, 316 296 C 276 292, 228 300, 192 320 Q 186 322, 186 315 L 186 212 Q 186 207, 192 204 Z" fill="url(#bd1-paper)"/>
             <path d="M 193 206 C 228 186.5, 275 178.5, 315 182.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round"/>

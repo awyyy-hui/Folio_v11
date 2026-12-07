@@ -1,26 +1,26 @@
-/* Folio's exercise book: archival cotton paper, botanical pine ink, burnished brass furniture. */
+/* Folio's exercise book: archival cotton paper, cinnabar seal ink, burnished brass furniture. */
 .coach-page {
   --coach-canvas: #f6f4ee;
   --coach-paper: #fffdf9;
   --coach-paper-inset: #f4f1e8;
   --coach-ink: #161c19;
-  --coach-muted: #5d6661;
-  --coach-line: rgba(20, 38, 30, 0.085);
-  --coach-field-line: rgba(20, 38, 30, 0.22);
-  --coach-pine: #114736;
-  --coach-soft-pine: #e8f3ed;
-  --coach-focus: #1d644d;
+  --coach-muted: #665e5d;
+  --coach-line: rgba(38, 22, 20, 0.085);
+  --coach-field-line: rgba(38, 22, 20, 0.22);
+  --coach-pine: #B3352B;
+  --coach-soft-pine: #F9E9E5;
+  --coach-focus: #64261d;
   --coach-gold: #9a6520;
   --coach-soft-gold: #faf1e1;
   --coach-red: #b42318;
   --coach-soft-red: #fdf0ee;
-  --coach-cover: #113c2d;
-  --coach-cover-edge: #0c2b20;
+  --coach-cover: #3c1711;
+  --coach-cover-edge: #2b100c;
   --coach-cover-ink: #fffdf8;
-  --coach-cover-muted: #cbe0d5;
-  --coach-art-paper: #23503f;
+  --coach-cover-muted: #e0cecb;
+  --coach-art-paper: #502923;
   --coach-art-accent: #f0c67a;
-  --coach-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(15, 34, 26, 0.035), 0 10px 24px -16px rgba(15, 34, 26, 0.11);
+  --coach-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(34, 18, 15, 0.035), 0 10px 24px -16px rgba(34, 18, 15, 0.11);
   --coach-gutter: clamp(0.875rem, 4vw, 1.25rem);
   --coach-inset: clamp(0.875rem, 4vw, 1.25rem);
   min-height: 100dvh;
@@ -35,19 +35,19 @@
   --coach-paper: #151b18;
   --coach-paper-inset: #101613;
   --coach-ink: #eef1ee;
-  --coach-muted: #93a09a;
+  --coach-muted: #a09593;
   --coach-line: rgba(255, 255, 255, 0.085);
   --coach-field-line: rgba(255, 255, 255, 0.18);
-  --coach-pine: #74d5aa;
-  --coach-soft-pine: #192f26;
-  --coach-focus: #89dfba;
+  --coach-pine: #D96A54;
+  --coach-soft-pine: #2e1512;
+  --coach-focus: #df9489;
   --coach-gold: #e6b971;
   --coach-soft-gold: #2c2416;
   --coach-red: #f8a9a3;
   --coach-soft-red: #361e1c;
-  --coach-cover: #153528;
-  --coach-cover-edge: #0f271d;
-  --coach-art-paper: #214a39;
+  --coach-cover: #351915;
+  --coach-cover-edge: #27120f;
+  --coach-art-paper: #4a2621;
   --coach-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 12px 28px -18px rgba(0, 0, 0, 0.65);
 }
 
@@ -188,7 +188,7 @@
   inset-block-end: 1.2rem;
   width: clamp(4.85rem, 28vw, 7.5rem);
   height: auto;
-  color: #dce5c9;
+  color: #e5cdc9;
 }
 
 .coach-kicker {
@@ -254,8 +254,8 @@
 }
 
 .coach-button svg, .coach-masthead svg, .coach-level svg, .coach-source svg, .coach-list-pick svg { flex-shrink: 0; }
-.coach-button--primary { background: #194c38; border-color: #194c38; color: #fffdf5; }
-.dark .coach-button--primary { background: #a5d8b8; border-color: #a5d8b8; color: #11251a; }
+.coach-button--primary { background: #4c2019; border-color: #4c2019; color: #fffdf5; }
+.dark .coach-button--primary { background: #d8aca5; border-color: #d8aca5; color: #251411; }
 .coach-button--quiet, .coach-button--icon { color: var(--coach-pine); background: var(--coach-paper-inset); border-color: var(--coach-line); }
 .coach-button--setup { padding-inline: 0.5rem; border-color: currentColor; }
 .coach-button--danger { color: var(--coach-red); }
@@ -289,8 +289,8 @@
 @media (hover: hover) {
   .coach-level:hover, .coach-source button:hover, .coach-books button:hover, .coach-list-pick:hover,
   .coach-button--quiet:hover, .coach-button--icon:hover, .coach-record:hover, .coach-rail button:hover { background: var(--coach-soft-pine); }
-  .coach-button--primary:not(:disabled):hover { background: #245d45; }
-  .dark .coach-button--primary:not(:disabled):hover { background: #bee4ca; }
+  .coach-button--primary:not(:disabled):hover { background: #5d2c24; }
+  .dark .coach-button--primary:not(:disabled):hover { background: #e4c3be; }
   .coach-button--setup:hover { background: var(--coach-paper); }
   .coach-button--danger:hover { background: var(--coach-soft-red); }
 }

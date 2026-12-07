@@ -140,7 +140,7 @@ export const SheetShell: React.FC<SheetShellProps> = ({
             ? 'none'
             : `transform ${closing ? EXIT_MS : 280}ms cubic-bezier(0.16, 1, 0.3, 1)`,
         }}
-        className={`w-full max-w-md bg-[#FFFDF9] dark:bg-[#151B18] border-t sm:border border-black/[0.07] dark:border-white/[0.09] shadow-[0_-12px_40px_-14px_rgba(9,32,24,0.28)] dark:shadow-[0_-12px_48px_-10px_rgba(0,0,0,0.75)] ${panelClassName}`}
+        className={`w-full max-w-md bg-[#FFFDF9] dark:bg-[#151B18] border-t sm:border border-black/[0.07] dark:border-white/[0.09] shadow-[0_-12px_40px_-14px_rgba(32, 12, 9, 0.28)] dark:shadow-[0_-12px_48px_-10px_rgba(0,0,0,0.75)] ${panelClassName}`}
       >
         <div
           className={`flex justify-center pt-2.5 pb-1 touch-none cursor-grab active:cursor-grabbing ${handleClassName}`}

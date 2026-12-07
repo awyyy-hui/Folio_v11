@@ -48,7 +48,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
                 onClick={() => onSelectTab(id)}
                 whileTap={{ scale: 0.93 }}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[18px] min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#114736] dark:focus-visible:ring-[#6BD0A3] ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[18px] min-h-[48px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#b3352b] dark:focus-visible:ring-[#D96A54] ${
                   active
                     ? 'text-(--folio-tab-active)'
                     : 'text-(--folio-tab-inactive) hover:text-[#1D2521] dark:hover:text-[#D8DFDC]'
@@ -60,7 +60,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
                     data-testid="bottom-tab-indicator"
                     transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-[18px] bg-[#114736]/[0.085] dark:bg-[#6BD0A3]/[0.13] border border-[#114736]/[0.07] dark:border-[#6BD0A3]/[0.14]"
+                    className="pointer-events-none absolute inset-0 rounded-[18px] bg-[#b3352b]/[0.085] dark:bg-[#D96A54]/[0.13] border border-[#b3352b]/[0.07] dark:border-[#D96A54]/[0.14]"
                   />
                 )}
 

@@ -541,55 +541,55 @@ export function buildPrintableA4Html(
 
 /**
  * 21-step eye-care familiarity color scale (0..20) with WCAG AA text contrast
- * at every step: 0 = soft stone gray, 1..5 = pale sage, 6..12 = medium botanical green,
- * 13..20 = deep forest emerald with crisp white numerals.
+ * at every step: 0 = soft stone gray, 1..5 = pale blush, 6..10 = medium cinnabar,
+ * 11..20 = deep cinnabar with crisp white numerals.
  */
 const FAMILIARITY_PALETTE: ReadonlyArray<{ bg: string; text: string }> = [
   { bg: '#ECEEEB', text: '#575C57' }, // 0
-  { bg: '#E6F4EA', text: '#1A542F' }, // 1
-  { bg: '#DCF0E2', text: '#18502C' }, // 2
-  { bg: '#D1EBDA', text: '#164B29' }, // 3
-  { bg: '#C5E5D0', text: '#144626' }, // 4
-  { bg: '#B7DFC6', text: '#124223' }, // 5
-  { bg: '#A7D8B9', text: '#103D20' }, // 6
-  { bg: '#95CFAA', text: '#0E381D' }, // 7
-  { bg: '#81C59B', text: '#0C3219' }, // 8
-  { bg: '#6DB98B', text: '#092B15' }, // 9
-  { bg: '#57AC7A', text: '#072411' }, // 10
-  { bg: '#2F8251', text: '#FFFFFF' }, // 11
-  { bg: '#2B7B4C', text: '#FFFFFF' }, // 12
-  { bg: '#277447', text: '#FFFFFF' }, // 13
-  { bg: '#236D42', text: '#FFFFFF' }, // 14
-  { bg: '#1F663D', text: '#FFFFFF' }, // 15
-  { bg: '#1C5F38', text: '#FFFFFF' }, // 16
-  { bg: '#195833', text: '#FFFFFF' }, // 17
-  { bg: '#16522F', text: '#FFFFFF' }, // 18
-  { bg: '#144C2B', text: '#FFFFFF' }, // 19
-  { bg: '#114426', text: '#FFFFFF' }, // 20
+  { bg: '#F4E8E6', text: '#54221A' }, // 1
+  { bg: '#F0DFDC', text: '#501F18' }, // 2
+  { bg: '#EBD4D1', text: '#4B1D16' }, // 3
+  { bg: '#E5C9C5', text: '#461b14' }, // 4
+  { bg: '#DFBCB7', text: '#421812' }, // 5
+  { bg: '#D8AEA7', text: '#3D1610' }, // 6
+  { bg: '#CF9D95', text: '#38140E' }, // 7
+  { bg: '#C58A81', text: '#32110C' }, // 8
+  { bg: '#B9776D', text: '#2B0E09' }, // 9
+  { bg: '#A05A4F', text: '#FFFFFF' }, // 10 (white text: dark text only 4.13:1 here)
+  { bg: '#823A2F', text: '#FFFFFF' }, // 11
+  { bg: '#7B362B', text: '#FFFFFF' }, // 12
+  { bg: '#743127', text: '#FFFFFF' }, // 13
+  { bg: '#6D2D23', text: '#FFFFFF' }, // 14
+  { bg: '#66281F', text: '#FFFFFF' }, // 15
+  { bg: '#5F251C', text: '#FFFFFF' }, // 16
+  { bg: '#582119', text: '#FFFFFF' }, // 17
+  { bg: '#521E16', text: '#FFFFFF' }, // 18
+  { bg: '#4C1B14', text: '#FFFFFF' }, // 19
+  { bg: '#441811', text: '#FFFFFF' }, // 20
 ];
 
 const DARK_FAMILIARITY_PALETTE: ReadonlyArray<{ bg: string; text: string }> = [
   { bg: '#252927', text: '#9EA6A1' }, // 0
-  { bg: '#1D2B25', text: '#84BFA3' }, // 1
-  { bg: '#1E2F28', text: '#8AC5A9' }, // 2
-  { bg: '#1F342B', text: '#91CBAF' }, // 3
-  { bg: '#20392F', text: '#98D1B5' }, // 4
-  { bg: '#213F33', text: '#A0D7BC' }, // 5
-  { bg: '#234538', text: '#A9DDC3' }, // 6
-  { bg: '#244C3D', text: '#B3E3CA' }, // 7
-  { bg: '#255342', text: '#BEE9D2' }, // 8
-  { bg: '#275A47', text: '#C9EEDA' }, // 9
-  { bg: '#28624D', text: '#D6F3E3' }, // 10
-  { bg: '#2A6952', text: '#F4F7F5' }, // 11
-  { bg: '#2C7057', text: '#F4F7F5' }, // 12
-  { bg: '#2F775C', text: '#F4F7F5' }, // 13
-  { bg: '#327D61', text: '#F4F7F5' }, // 14
-  { bg: '#368366', text: '#F4F7F5' }, // 15
-  { bg: '#39896B', text: '#F4F7F5' }, // 16
-  { bg: '#3D8F70', text: '#F4F7F5' }, // 17
-  { bg: '#419575', text: '#F4F7F5' }, // 18
-  { bg: '#459B7A', text: '#F4F7F5' }, // 19
-  { bg: '#4BA180', text: '#F4F7F5' }, // 20
+  { bg: '#2B1F1D', text: '#BF8C84' }, // 1
+  { bg: '#2F201E', text: '#C5928A' }, // 2
+  { bg: '#34221F', text: '#CB9991' }, // 3
+  { bg: '#392320', text: '#D1A098' }, // 4
+  { bg: '#3F2521', text: '#D7A7A0' }, // 5
+  { bg: '#452823', text: '#DDB0A9' }, // 6
+  { bg: '#4C2924', text: '#E3B9B3' }, // 7
+  { bg: '#532b25', text: '#E9C4BE' }, // 8
+  { bg: '#5A2E27', text: '#EECEC9' }, // 9
+  { bg: '#623028', text: '#F3DAD6' }, // 10
+  { bg: '#69322A', text: '#F4F7F5' }, // 11
+  { bg: '#70352C', text: '#F4F7F5' }, // 12
+  { bg: '#77392F', text: '#F4F7F5' }, // 13
+  { bg: '#7D3C32', text: '#F4F7F5' }, // 14
+  { bg: '#834036', text: '#F4F7F5' }, // 15
+  { bg: '#894439', text: '#F4F7F5' }, // 16
+  { bg: '#8F483D', text: '#F4F7F5' }, // 17
+  { bg: '#954c41', text: '#F4F7F5' }, // 18
+  { bg: '#9B5045', text: '#F4F7F5' }, // 19
+  { bg: '#A1564B', text: '#F4F7F5' }, // 20
 ];
 
 export function getFamiliarityColors(

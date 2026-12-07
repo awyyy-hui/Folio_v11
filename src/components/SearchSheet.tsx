@@ -98,7 +98,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
 
             <div className="relative flex-1 flex items-center">
               <Search
-                className="w-4 h-4 text-[#838A87] dark:text-[#78827E] pointer-events-none absolute left-3.5"
+                className="w-4 h-4 text-[#838A87] dark:text-[#827978] pointer-events-none absolute left-3.5"
                 aria-hidden="true"
               />
               <label htmlFor="global-search-input" className="sr-only">
@@ -113,7 +113,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="输入英文单词或中文释义…"
-                className="w-full min-h-[44px] pl-10 pr-10 rounded-xl bg-[#FFFDF9] dark:bg-[#171E1B] border border-black/[0.08] dark:border-white/[0.09] focus:border-[#114736]/55 dark:focus:border-[#6BD0A3]/55 text-[14px] text-[#161C19] dark:text-[#EEF1EE] placeholder:text-[#8D9491] dark:placeholder:text-[#707A76] focus:outline-none transition-colors"
+                className="w-full min-h-[44px] pl-10 pr-10 rounded-xl bg-[#FFFDF9] dark:bg-[#171E1B] border border-black/[0.08] dark:border-white/[0.09] focus:border-[#b3352b]/55 dark:focus:border-[#D96A54]/55 text-[14px] text-[#161C19] dark:text-[#EEF1EE] placeholder:text-[#8D9491] dark:placeholder:text-[#7A7170] focus:outline-none transition-colors"
               />
               {isSearching && (
                 <button
@@ -123,7 +123,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                     inputRef.current?.focus();
                   }}
                   aria-label="清空搜索"
-                  className="min-h-[44px] min-w-[44px] absolute right-0.5 flex items-center justify-center rounded-xl text-[#78807D] dark:text-[#8E9894] hover:text-[#161C19] dark:hover:text-[#EEF1EE]"
+                  className="min-h-[44px] min-w-[44px] absolute right-0.5 flex items-center justify-center rounded-xl text-[#78807D] dark:text-[#988F8E] hover:text-[#161C19] dark:hover:text-[#EEF1EE]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -133,7 +133,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
 
           {/* Scope Toggle & Match Count */}
           <div className="flex items-center justify-between gap-2 px-1">
-            <span className="text-xs text-[#5F6A65] dark:text-[#8E9B95] font-num">
+            <span className="text-xs text-[#6A605F] dark:text-[#9B908E] font-num">
               {isSearching ? `共匹配 ${groupedResults.length} 个词条` : '支持中英双向即时检索'}
             </span>
             <div
@@ -148,7 +148,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                 className={`relative z-10 min-h-[40px] px-2.5 text-[11.5px] whitespace-nowrap rounded-[13px] transition-colors ${
                   scope === 'all'
                     ? 'text-[#161C19] dark:text-[#EEF1EE] font-semibold'
-                    : 'text-[#5F6A65] dark:text-[#8E9B95]'
+                    : 'text-[#6A605F] dark:text-[#9B908E]'
                 }`}
               >
                 {scope === 'all' && (
@@ -168,7 +168,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                 className={`relative z-10 min-h-[40px] px-2.5 text-[11.5px] whitespace-nowrap rounded-[13px] transition-colors ${
                   scope === 'active'
                     ? 'text-[#161C19] dark:text-[#EEF1EE] font-semibold'
-                    : 'text-[#5F6A65] dark:text-[#8E9B95]'
+                    : 'text-[#6A605F] dark:text-[#9B908E]'
                 }`}
               >
                 {scope === 'active' && (
@@ -189,15 +189,15 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
         <main className="flex-1 overflow-y-auto px-3.5 py-3.5 pb-10">
           {!isSearching ? (
             <div className="py-16 text-center space-y-2">
-              <p className="text-sm font-medium text-[#525A57] dark:text-[#9AA4A0]">
+              <p className="text-sm font-medium text-[#525A57] dark:text-[#A49B9A]">
                 跨四本考研词书聚合查词
               </p>
-              <p className="text-xs text-[#838A87] dark:text-[#78827E]">
+              <p className="text-xs text-[#838A87] dark:text-[#827978]">
                 同名单词自动去重合并，保留各词书独立熟记度与所在 List 入口
               </p>
             </div>
           ) : groupedResults.length === 0 ? (
-            <div className="folio-card rounded-2xl px-5 py-10 text-center text-xs text-[#767D7A] dark:text-[#8A9490]">
+            <div className="folio-card rounded-2xl px-5 py-10 text-center text-xs text-[#767D7A] dark:text-[#948B8A]">
               未找到包含「{query.trim()}」的词条，试试缩短关键词或切换“全部词书”。
             </div>
           ) : (
@@ -222,10 +222,10 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                         aria-label={`朗读 ${group.word}`}
                         className="text-left inline-flex items-center gap-2 min-h-[44px] min-w-0 group"
                       >
-                        <span className="text-[17px] font-semibold tracking-[-0.015em] text-[#161918] dark:text-[#EAECEB] group-hover:text-[#124938] dark:group-hover:text-[#6EC49F] break-words transition-colors">
+                        <span className="text-[17px] font-semibold tracking-[-0.015em] text-[#161918] dark:text-[#EAECEB] group-hover:text-[#b3352b] dark:group-hover:text-[#D96A54] break-words transition-colors">
                           {group.word}
                         </span>
-                        <Volume2 className="w-4 h-4 text-[#8C9491] group-hover:text-[#124938] dark:group-hover:text-[#6EC49F] shrink-0 transition-colors" />
+                        <Volume2 className="w-4 h-4 text-[#8C9491] group-hover:text-[#b3352b] dark:group-hover:text-[#D96A54] shrink-0 transition-colors" />
                       </button>
 
                       {onInspectWord && group.entries[0] && (
@@ -238,7 +238,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                             )
                           }
                           aria-label={`AI 精讲 ${group.word}`}
-                          className="min-h-[44px] px-2.5 rounded-lg bg-[#EAF4EF] dark:bg-[#1B3128] hover:bg-[#DCECE4] dark:hover:bg-[#234034] text-[11.5px] font-semibold text-[#124938] dark:text-[#6EC49F] inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors"
+                          className="min-h-[44px] px-2.5 rounded-lg bg-[#F9E9E5] dark:bg-[#2E1512] hover:bg-[#F3DAD5] dark:hover:bg-[#3a1712] text-[11.5px] font-semibold text-[#b3352b] dark:text-[#D96A54] inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors"
                         >
                           <BookOpenText className="w-3.5 h-3.5 shrink-0" />
                           <span>精讲</span>
@@ -251,10 +251,10 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                       {segments.map((seg, idx) => (
                         <span key={idx}>
                           {idx > 0 && (
-                            <span className="text-[#A4ACA8] dark:text-[#606A66]">；</span>
+                            <span className="text-[#A4ACA8] dark:text-[#6A6160]">；</span>
                           )}
                           {seg.pos && (
-                            <span className="font-semibold text-[#155743] dark:text-[#6EC49F] mr-1">
+                            <span className="font-semibold text-[#571e15] dark:text-[#D96A54] mr-1">
                               {seg.pos}
                             </span>
                           )}
@@ -275,7 +275,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                             key={`${entry.bookId}-${entry.word.id}`}
                             className="py-2 first:pt-2 last:pb-0 flex items-center justify-between gap-2"
                           >
-                            <div className="min-w-0 flex items-center gap-2 text-xs text-[#5F6A65] dark:text-[#8E9894] font-num">
+                            <div className="min-w-0 flex items-center gap-2 text-xs text-[#6A605F] dark:text-[#988F8E] font-num">
                               <span className="font-semibold text-[#2E3532] dark:text-[#D5DDD9] whitespace-nowrap">
                                 {entry.bookShortName}
                               </span>
@@ -287,7 +287,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                                     onOpenList(entry.listId!, entry.bookId);
                                     onClose();
                                   }}
-                                  className="min-h-[44px] inline-flex items-center text-[#124938] dark:text-[#6EC49F] font-semibold hover:underline whitespace-nowrap"
+                                  className="min-h-[44px] inline-flex items-center text-[#b3352b] dark:text-[#D96A54] font-semibold hover:underline whitespace-nowrap"
                                 >
                                   List {entry.listNumber}
                                   {entry.listStatus === 'learned' ? '（已学）' : ''} →
@@ -318,7 +318,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                                   )
                                 }
                                 aria-label={`${entry.bookShortName} ${entry.word.word} 熟记度减1`}
-                                className="min-w-[44px] min-h-[44px] rounded-xl bg-black/[0.045] dark:bg-white/[0.07] flex items-center justify-center text-[#4F5754] dark:text-[#B2BCB8] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors"
+                                className="min-w-[44px] min-h-[44px] rounded-xl bg-black/[0.045] dark:bg-white/[0.07] flex items-center justify-center text-[#4F5754] dark:text-[#BCB3B2] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors"
                               >
                                 <Minus className="w-4 h-4" />
                               </button>
@@ -332,7 +332,7 @@ export const SearchSheet: React.FC<SearchSheetProps> = ({
                                   )
                                 }
                                 aria-label={`${entry.bookShortName} ${entry.word.word} 熟记度加1`}
-                                className="min-w-[44px] min-h-[44px] rounded-xl bg-[#E9F3EE] dark:bg-[#1B3128] flex items-center justify-center text-[#124938] dark:text-[#6EC49F] hover:bg-[#DCECE4] dark:hover:bg-[#234034] transition-colors"
+                                className="min-w-[44px] min-h-[44px] rounded-xl bg-[#F9E9E5] dark:bg-[#2E1512] flex items-center justify-center text-[#b3352b] dark:text-[#D96A54] hover:bg-[#F3DAD5] dark:hover:bg-[#3a1712] transition-colors"
                               >
                                 <Plus className="w-4 h-4" />
                               </button>
