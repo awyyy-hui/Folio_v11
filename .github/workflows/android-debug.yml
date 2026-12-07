@@ -32,8 +32,8 @@ jobs:
       # NOTE: Node 24, not 22. The Capacitor CLI (cap sync) requires
       # Node >= 24.0.0; run #3 failed with "[fatal] The Capacitor CLI
       # requires NodeJS >=24.0.0" while still on Node 22 (2026-12-07).
-      # Run #6 trigger: androidx.core/core-ktx pinned to 1.18.0
-      # (run #5 failed checkDebugAarMetadata: 1.19.1 needs compileSdk 37).
+      # Run #7 trigger: fork identity com.folio.kaoyan.v11, ink-blue re-theme, serif-F icon
+      # (install alongside the original app; re-theme commit cd8dbea).
       - name: Set up Node.js 24
         uses: actions/setup-node@v4
         with:
