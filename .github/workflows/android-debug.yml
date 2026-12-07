@@ -1,0 +1,88 @@
+# Build the debug APK and publish it as a GitHub Release.
+#
+# Triggered on push to main (workflow file itself) and manually.
+# The local dev machine cannot run Gradle reliably (daemon IPC fails under
+# its memory limits), so CI is the supported way to produce an APK.
+#
+# NOTE on SDK 37: the project declares compileSdk/targetSdk 37, but no
+# platform-37 package exists in Google's public SDK repository yet (the
+# public repo tops out at API 36 as of 2026-12-06). The workflow patches
+# variables.gradle to 36 for the CI build only; the repo keeps 37 so the
+# target can be restored once the platform ships. The app itself needs
+# nothing from API 37.
+name: Android debug APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-debug.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Android SDK (API 36)
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 36
+          build-tools: 36.0.0
+          target: default
+
+      - name: Install dependencies
+        # No lockfile is committed (pnpm project without pnpm-lock.yaml);
+        # npm with --legacy-peer-deps resolves the same tree locally.
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Patch SDK 37 -> 36 for this build only
+        run: |
+          sed -i 's/compileSdkVersion = 37/compileSdkVersion = 36/; s/targetSdkVersion = 37/targetSdkVersion = 36/' android/variables.gradle
+          grep -E 'compileSdkVersion|targetSdkVersion' android/variables.gradle
+
+      - name: Build web assets and sync to Android
+        run: npm run build:android
+
+      - name: Build debug APK
+        run: cd android && ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Folio-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.2-debug-p0.${{ github.run_number }}
+          name: Folio debug APK (P0 OPPO/UI/perf build)
+          body: |
+            Debug APK built from main by GitHub Actions, including the P0 batch:
+            OPPO/ColorOS adaptation (viewport-fit=cover, safe-area insets,
+            transparent system bars, OPPO Sans, 24px edge-gesture guard,
+            TTS settings entry), bottom tab 11px + theme tokens, and
+            lazy-loaded routes + debounced store writes.
+
+            Install on your phone: download `app-debug.apk` below and open it
+            (allow "install unknown apps" for the browser/files app once).
+            Built with compileSdk/targetSdk patched 37 -> 36, see the workflow
+            file for why.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
