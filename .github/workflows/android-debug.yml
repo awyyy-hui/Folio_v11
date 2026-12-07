@@ -29,10 +29,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 22
+      # NOTE: Node 24, not 22. The Capacitor CLI (cap sync) requires
+      # Node >= 24.0.0; run #3 failed with "[fatal] The Capacitor CLI
+      # requires NodeJS >=24.0.0" while still on Node 22 (2026-12-07).
+      - name: Set up Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
